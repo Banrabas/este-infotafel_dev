@@ -1,4 +1,4 @@
-/* Digitaler Informationspfad Este – Schriftgröße, Hell/Dunkel und Bildbetrachter */
+/* Digitaler Informationspfad Este – Schriftgröße, Hell/Dunkel, Offline-Modus und Bildbetrachter */
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -47,6 +47,67 @@
   if (mq) {
     if (mq.addEventListener) mq.addEventListener("change", syncTheme);
     else if (mq.addListener) mq.addListener(syncTheme);
+  }
+
+  /* ---------- Offline-Modus (Service Worker) ---------- */
+  function toast(text) {
+    var t = document.createElement("div");
+    t.className = "toast";
+    t.setAttribute("role", "status");
+    t.textContent = text;
+    document.body.appendChild(t);
+    setTimeout(function () { t.classList.add("out"); }, 4500);
+    setTimeout(function () { t.remove(); }, 5200);
+  }
+  var bar = document.createElement("div");
+  bar.className = "offline-bar";
+  bar.setAttribute("role", "status");
+  bar.textContent = "Offline – gespeicherte Version";
+  function netState() {
+    var off = navigator.onLine === false;
+    root.classList.toggle("is-offline", off);
+    if (off && !bar.isConnected) document.body.appendChild(bar);
+    if (!off && bar.isConnected) bar.remove();
+  }
+  window.addEventListener("online", netState);
+  window.addEventListener("offline", netState);
+  netState();
+
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    navigator.serviceWorker.register("sw.js").then(function () {
+      return navigator.serviceWorker.ready;
+    }).then(function () {
+      var seen = null;
+      try { seen = localStorage.getItem("este-offline"); } catch (e) {}
+      if (!seen) {
+        toast("✓ Der Pfad ist jetzt offline verfügbar");
+        try { localStorage.setItem("este-offline", "1"); } catch (e) {}
+      }
+    }).catch(function () {});
+  }
+
+  /* Galeriebilder auf Wunsch speichern (der Service Worker legt sie beim Abruf ab) */
+  var sg = document.getElementById("save-gallery"), st = document.getElementById("save-status");
+  if (sg && st) {
+    if (!("serviceWorker" in navigator) || location.protocol === "file:") {
+      sg.hidden = true;
+    } else {
+      sg.addEventListener("click", function () {
+        var urls = JSON.parse(sg.getAttribute("data-urls") || "[]"), done = 0, failed = 0;
+        sg.disabled = true;
+        st.textContent = "Bilder werden gespeichert … 0 von " + urls.length;
+        navigator.serviceWorker.ready.then(function () {
+          return Promise.all(urls.map(function (u) {
+            return fetch(u).then(function (r) { if (!r.ok) failed++; }, function () { failed++; })
+              .then(function () { done++; st.textContent = "Bilder werden gespeichert … " + done + " von " + urls.length; });
+          }));
+        }).then(function () {
+          st.textContent = failed ? "Einige Bilder konnten nicht gespeichert werden. Bitte mit Internet erneut versuchen."
+                                  : "✓ Alle " + urls.length + " Bilder sind gespeichert.";
+          sg.disabled = false;
+        });
+      });
+    }
   }
 
   /* ---------- Bildbetrachter ---------- */
