@@ -1,99 +1,826 @@
 # -*- coding: utf-8 -*-
-# Erzeugt die statische Website. Ausführen: python3 build.py
-import os, html
-os.makedirs("assets", exist_ok=True)
-S = [
- dict(slug="kiesbett", title="Kiesbett", short="Kinderstube der Bachforelle", c=("#CFC3A8","#8A7B63","#2E6F8E"),
-  intro="Wo die Este über sauberen Kies fließt, wird das Wasser hörbar lebendig. Das Kiesbett ist mehr als Flussboden: Es ist Filter, Versteck und Kinderstube zugleich.",
-  main=[("Was ist ein Kiesbett?","Ein Kiesbett besteht aus Steinen von etwa zwei bis 60 Millimetern Größe. Das Wasser strömt zwischen den Steinen hindurch und bringt Sauerstoff bis tief in den Untergrund."),
-        ("Wie entsteht es?","Strömung sortiert Material nach Größe. Feiner Sand wird weggetragen, gröberer Kies bleibt liegen. Nach Hochwassern wird das Bett umgelagert und bleibt dadurch locker.")],
-  why="Viele Fischarten und Kleinstlebewesen sind auf lockeren, sauerstoffreichen Kies angewiesen. Wird er durch Sand und Schlamm verstopft, ersticken Eier und Larven. Naturnahe Gewässer brauchen deshalb Kiesbänke.",
-  species=["Bachforelle","Bachneunauge","Eintagsfliegenlarven","Steinfliegenlarven","Flohkrebse","Flutender Hahnenfuß"],
-  fact="Eine einzelne Handvoll Flusskies kann über hundert winzige Wirbellose beherbergen."),
- dict(slug="laichplatz-forelle", title="Haupt-Laichplatzgebiet der Forelle", short="Hier beginnt neues Leben", c=("#9CC3C9","#3F7F8C","#1F4D3A"),
-  intro="Im Herbst und Winter zieht es Forellen an diese Stelle der Este. Hier finden sie klares, kühles Wasser und Kies in genau der richtigen Körnung.",
-  main=[("Die Laichzeit","Von Oktober bis Januar schlagen die Weibchen mit der Schwanzflosse flache Mulden in den Kies, sogenannte Laichgruben. Dort legen sie mehrere hundert Eier ab."),
-        ("Bitte Abstand halten","Die Gelege liegen dicht unter der Kiesoberfläche. Schon ein Tritt kann sie zerstören. Bleiben Sie in dieser Zeit am Ufer und lassen Sie Hunde nicht ins Wasser.")],
-  why="Der Bestand der Bachforelle hängt davon ab, dass sie sich ungestört fortpflanzen kann. Dieses Laichplatzgebiet ist für die Este ein zentraler Ort der Nachwuchssicherung.",
-  species=["Bachforelle","Elritze","Groppe","Bachneunauge","Wasserstern","Brunnenkresse"],
-  fact="Forellen kehren oft genau an den Bach zurück, in dem sie selbst geschlüpft sind."),
- dict(slug="totholz", title="Totholz", short="Abgestorben und voller Leben", c=("#B8C99A","#6B4E37","#2E5E4E"),
-  intro="Umgestürzte Bäume und Äste im Wasser sehen unordentlich aus. Tatsächlich sind sie ein Hotspot der Artenvielfalt und gewollt.",
-  main=[("Struktur im Fluss","Totholz bremst die Strömung, bildet Kolke und lenkt das Wasser. So entstehen tiefe Gumpen, flache Kiesbänke und Uferabbrüche nebeneinander."),
-        ("Nahrung und Versteck","Auf dem nassen Holz wachsen Pilze und Algen, die Insektenlarven fressen. Fische finden unter Wurzeln und Ästen Schutz vor Fressfeinden.")],
-  why="Naturnahe Fließgewässer brauchen Totholz. Ohne die Vielfalt an Strömung und Verstecken verarmt der Lebensraum. Deshalb bleibt Holz an dieser Stelle bewusst liegen.",
-  species=["Bachforelle","Eisvogel","Köcherfliegenlarven","Holzbohrende Käfer","Moose","Baumpilze"],
-  fact="Ein einziger Baumstamm im Wasser kann mehrere Jahrzehnte lang Lebensraum bieten."),
- dict(slug="eisvogel", title="Eisvogel an der Este", short="Der blaue Juwel am Ufer", c=("#7FB3D5","#1F6F8B","#E0883A"),
-  intro="Ein blauer Blitz über dem Wasser: Der Eisvogel ist selten zu sehen, aber an der Este zu Hause. Mit etwas Geduld und Ruhe haben Sie Chancen auf eine Begegnung.",
-  main=[("Jäger mit Sturzflug","Vom Ansitz aus beobachtet der Eisvogel das Wasser. Dann stürzt er hinein und fängt kleine Fische bis etwa acht Zentimeter Länge."),
-        ("Brutröhre in der Uferwand","Zum Brüten gräbt er eine bis zu einem Meter lange Röhre in steile Lehm- oder Sandwände. Abbruchkanten sind für ihn daher wertvoll.")],
-  why="Der Eisvogel zeigt an, dass ein Gewässer sauber, fischreich und strukturreich ist. Er braucht Ansitzwarten, klares Wasser und steile Ufer.",
-  species=["Eisvogel","Wasseramsel","Gebirgsstelze","Stichling","Elritze","Erlen und Weiden"],
-  fact="Das Blau seines Gefieders entsteht nicht durch Farbstoffe, sondern durch die Struktur der Federn."),
- dict(slug="springkraut", title="Das Problem des Japanischen Springkrauts", short="Ein Neophyt verdrängt Vielfalt", c=("#C9A9C4","#4F7A3C","#8C4F7E"),
-  intro="Hohe Bestände mit rosa Blüten wirken hübsch, sind aber ein Problem. Das Drüsige Springkraut aus dem Himalaya breitet sich an der Este stark aus.",
-  main=[("Wie es sich ausbreitet","Eine Pflanze bildet Hunderte Samen, die bei Berührung bis zu mehreren Metern weit geschleudert werden. Das Wasser trägt sie flussabwärts weiter."),
-        ("Was dagegen hilft","Wirksam ist wiederholtes Mähen oder Ausreißen vor der Samenreife, meist im Juni und Juli. Das Material gehört nicht in den Gartenkompost am Gewässer.")],
-  why="Das Springkraut bildet dichte Teppiche und verdrängt heimische Ufervegetation. Im Winter liegt der Boden dann kahl, und die Ufer erodieren schneller.",
-  species=["Drüsiges Springkraut","Brennnessel","Mädesüß","Wilde Biene","Hummeln","Uferbewohnende Käfer"],
-  fact="Die Samenkapseln schnellen bei der kleinsten Berührung auf, daher der Name."),
+"""
+Erzeugt die komplette statische Website „Digitaler Informationspfad Este“.
+
+    python3 build.py
+
+Alle Texte stehen in der Liste STATIONS weiter unten. Nach einer Änderung
+das Skript erneut ausführen – alle HTML-Seiten werden neu geschrieben.
+Die HTML-Dateien können aber auch direkt bearbeitet werden.
+
+Eigene Fotos:  Dateien in assets/ ersetzen (z. B. assets/kiesbett-0.jpg)
+und unten IMG_EXT = "jpg" setzen. Mit MAKE_PLACEHOLDERS = False werden
+die gezeichneten Platzhalter nicht mehr erzeugt.
+"""
+import html
+import os
+import random
+
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
+SITE = "Infopfad Este"
+IMG_EXT = "svg"            # nach dem Einsetzen echter Fotos: "jpg" oder "webp"
+MAKE_PLACEHOLDERS = True   # False, sobald echte Fotos in assets/ liegen
+
+# ---------------------------------------------------------------------------
+# INHALTE (Platzhaltertexte – vor Veröffentlichung fachlich prüfen lassen)
+# Artengruppen: fisch, insekt, vogel, pflanze, krebs, pilz, sonstige
+# lat/lon: Dezimalgrad, z. B. lat="53.4123", lon="9.6789". Leer = Platzhalter.
+# ---------------------------------------------------------------------------
+STATIONS = [
+    dict(
+        slug="kiesbett",
+        title="Kiesbett",
+        short="Die Kinderstube unter Wasser",
+        intro="Wo die Este über sauberen Kies strömt, plätschert es hörbar. "
+              "Das Kiesbett ist mehr als nur Flussboden: Es ist Filter, Versteck "
+              "und Kinderstube für viele Tiere zugleich.",
+        facts=[("Lebensraum", "Gewässersohle"), ("Korngröße", "ca. 2–64 mm"),
+               ("Größte Gefahr", "Verschlammung")],
+        main=[
+            ("Was ist ein Kiesbett?",
+             "Ein Kiesbett besteht aus gerundeten Steinen, die das Wasser über "
+             "Jahrhunderte aus dem Untergrund gelöst und geformt hat. Zwischen den "
+             "Steinen bleiben Hohlräume, durch die ständig frisches, "
+             "sauerstoffreiches Wasser fließt."),
+            ("Leben im Lückensystem",
+             "Bis in eine Tiefe von mehreren Dezimetern leben im sogenannten "
+             "Kieslückensystem winzige Krebse, Würmer und Insektenlarven. Sie "
+             "zerkleinern Laub und halten das Wasser sauber."),
+            ("Ein Boden in Bewegung",
+             "Bei Hochwasser wird der Kies umgelagert, feiner Sand wird ausgespült. "
+             "Diese natürliche Dynamik hält das Kiesbett locker und durchlässig."),
+        ],
+        why="Viele Fischarten und Kleinstlebewesen sind auf lockeren, "
+            "sauerstoffreichen Kies angewiesen. Gelangt zu viel Sand und Schlamm aus "
+            "Äckern und Gräben in den Fluss, verstopfen die Lücken – Eier und Larven "
+            "ersticken. Gewässerschutz beginnt deshalb schon am Feldrand.",
+        species=[("Bachforelle", "fisch"), ("Bachneunauge", "fisch"),
+                 ("Groppe", "fisch"), ("Eintagsfliegenlarve", "insekt"),
+                 ("Steinfliegenlarve", "insekt"), ("Bachflohkrebs", "krebs"),
+                 ("Flutender Hahnenfuß", "pflanze")],
+        fact="In einer einzigen Handvoll Flusskies können über hundert winzige "
+             "Wirbellose leben.",
+        gallery=["Das Wasser strömt durch die Lücken zwischen den Steinen.",
+                 "Querschnitt: Sauerstoff gelangt tief in den Untergrund.",
+                 "Flache Kiesbänke bei Niedrigwasser."],
+        lat="", lon="",
+    ),
+    dict(
+        slug="laichplatz-forelle",
+        title="Haupt-Laichplatzgebiet der Forelle",
+        short="Hier beginnt neues Leben",
+        intro="Im Herbst und Winter zieht es die Forellen an diesen Abschnitt der "
+              "Este. Hier finden sie klares, kühles Wasser und Kies in genau der "
+              "richtigen Körnung für ihren Nachwuchs.",
+        facts=[("Laichzeit", "Oktober – Januar"), ("Schlupf", "Frühjahr"),
+               ("Bitte", "Wasser nicht betreten")],
+        main=[
+            ("Die Laichgrube",
+             "Das Weibchen schlägt mit kräftigen Schwanzbewegungen eine flache Mulde "
+             "in den Kies. Dort legt es mehrere hundert Eier ab, die vom Männchen "
+             "befruchtet werden. Anschließend wird die Grube wieder mit Kies "
+             "bedeckt."),
+            ("Monate im Verborgenen",
+             "Die Eier entwickeln sich je nach Wassertemperatur über viele Wochen im "
+             "Kies. Nach dem Schlupf zehren die jungen Fische zunächst von ihrem "
+             "Dottersack, bevor sie im Frühjahr aus dem Kies auftauchen."),
+            ("Bitte Abstand halten",
+             "Die Gelege liegen nur wenige Zentimeter unter der Kiesoberfläche. "
+             "Schon ein Tritt kann sie zerstören. Bleiben Sie zwischen Oktober und "
+             "April am Ufer und lassen Sie Hunde nicht ins Wasser."),
+        ],
+        why="Der Bestand der Forelle hängt davon ab, dass sie sich ungestört "
+            "fortpflanzen kann. Geeignete Laichplätze sind selten geworden – dieser "
+            "Abschnitt ist daher für die gesamte Este von großer Bedeutung.",
+        species=[("Bachforelle", "fisch"), ("Meerforelle", "fisch"),
+                 ("Elritze", "fisch"), ("Groppe", "fisch"),
+                 ("Köcherfliegenlarve", "insekt"), ("Wasserstern", "pflanze"),
+                 ("Brunnenkresse", "pflanze")],
+        fact="Forellen kehren zum Laichen oft genau in den Fluss zurück, in dem sie "
+             "selbst geschlüpft sind – sie finden ihn mit ihrem Geruchssinn.",
+        gallery=["Eine Bachforelle mit ihren typischen roten Punkten.",
+                 "In der Laichgrube entwickeln sich die Eier gut geschützt im Kies.",
+                 "Flache, gut überströmte Abschnitte sind ideale Laichplätze."],
+        lat="", lon="",
+    ),
+    dict(
+        slug="totholz",
+        title="Totholz",
+        short="Abgestorben und voller Leben",
+        intro="Umgestürzte Bäume und Äste im Wasser wirken auf den ersten Blick "
+              "unordentlich. Tatsächlich sind sie ein Treffpunkt der Artenvielfalt – "
+              "und hier ganz bewusst gewollt.",
+        facts=[("Verweildauer", "mehrere Jahrzehnte"), ("Funktion", "Strömungsvielfalt"),
+               ("Bewohner", "Hunderte Arten")],
+        main=[
+            ("Struktur im Fluss",
+             "Totholz bremst die Strömung und lenkt das Wasser um. So entstehen auf "
+             "engem Raum tiefe Kolke, flache Kiesbänke, ruhige Buchten und "
+             "Uferabbrüche nebeneinander."),
+            ("Nahrung und Versteck",
+             "Auf dem nassen Holz wachsen Algen und Pilze, die von Insektenlarven "
+             "abgeweidet werden. Fische finden unter Wurzeln und Ästen Schutz vor "
+             "Fressfeinden und Hochwasser."),
+            ("Langsamer Abbau",
+             "Bis ein Stamm vollständig zersetzt ist, vergehen viele Jahre. In jedem "
+             "Stadium des Abbaus leben andere Spezialisten im und am Holz."),
+        ],
+        why="Naturnahe Fließgewässer brauchen Totholz. Ohne die Vielfalt an "
+            "Strömungen und Verstecken verarmt der Lebensraum. Deshalb bleibt Holz "
+            "an dieser Stelle liegen, solange es keine Gefahr für Brücken oder "
+            "Siedlungen darstellt.",
+        species=[("Bachforelle", "fisch"), ("Eisvogel", "vogel"),
+                 ("Köcherfliegenlarve", "insekt"), ("Holzkäfer", "insekt"),
+                 ("Baumpilze", "pilz"), ("Moose", "pflanze"), ("Schwarz-Erle", "pflanze")],
+        fact="Ein einziger Baumstamm im Wasser kann mehrere Jahrzehnte lang "
+             "Lebensraum bieten.",
+        gallery=["Ein umgestürzter Stamm lenkt die Strömung.",
+                 "Baumpilze zersetzen das Holz langsam.",
+                 "Moose und Algen überziehen das feuchte Holz."],
+        lat="", lon="",
+    ),
+    dict(
+        slug="eisvogel",
+        title="Eisvogel an der Este",
+        short="Das blaue Juwel am Ufer",
+        intro="Ein blauer Blitz über dem Wasser: Der Eisvogel ist scheu und schnell, "
+              "aber an der Este zu Hause. Mit etwas Geduld und Ruhe haben Sie gute "
+              "Chancen auf eine Begegnung.",
+        facts=[("Größe", "ca. 16 cm"), ("Nahrung", "kleine Fische"),
+               ("Brutzeit", "April – August")],
+        main=[
+            ("Jäger mit Sturzflug",
+             "Von einem Ast über dem Wasser aus beobachtet der Eisvogel seine Beute. "
+             "Dann stürzt er sich kopfüber hinein und fängt kleine Fische von bis zu "
+             "etwa sieben Zentimetern Länge."),
+            ("Brutröhre in der Uferwand",
+             "Zum Brüten gräbt das Paar eine bis zu einem Meter lange Röhre in steile "
+             "Lehm- oder Sandwände. Natürliche Uferabbrüche sind für ihn daher "
+             "besonders wertvoll."),
+            ("So erkennen Sie ihn",
+             "Achten Sie auf einen hohen, durchdringenden Pfiff „tiiit“ und einen "
+             "geraden, pfeilschnellen Flug dicht über der Wasseroberfläche."),
+        ],
+        why="Der Eisvogel zeigt an, dass ein Gewässer sauber, fischreich und "
+            "strukturreich ist. Er braucht Sitzwarten über dem Wasser, klare Sicht "
+            "auf seine Beute und naturbelassene Steilufer zum Brüten.",
+        species=[("Eisvogel", "vogel"), ("Gebirgsstelze", "vogel"),
+                 ("Elritze", "fisch"), ("Dreistachliger Stichling", "fisch"),
+                 ("Gebänderte Prachtlibelle", "insekt"), ("Schwarz-Erle", "pflanze"),
+                 ("Silber-Weide", "pflanze")],
+        fact="Das leuchtende Blau seines Gefieders entsteht nicht durch Farbstoffe, "
+             "sondern durch die feine Struktur der Federn, die das Licht bricht.",
+        gallery=["Auf der Sitzwarte: geduldig auf Beute warten.",
+                 "Sturzflug: Mit angelegten Flügeln geht es ins Wasser.",
+                 "Steile Uferwände sind ideale Brutplätze."],
+        lat="", lon="",
+    ),
+    dict(
+        slug="springkraut",
+        title="Das Problem des Japanischen Springkrauts",
+        short="Eingewandert und durchsetzungsstark",
+        intro="Hohe Bestände mit rosa Blüten wirken auf den ersten Blick hübsch. "
+              "Doch das aus Asien eingeschleppte Springkraut breitet sich an der Este "
+              "stark aus – mit Folgen für heimische Pflanzen und das Ufer.",
+        facts=[("Herkunft", "Asien"), ("Wuchshöhe", "bis 2,5 m"),
+               ("Bekämpfung", "Juni – Juli")],
+        main=[
+            ("Wie es sich ausbreitet",
+             "Eine einzige Pflanze bildet weit über tausend Samen. Die reifen Kapseln "
+             "platzen bei Berührung auf und schleudern sie mehrere Meter weit. Das "
+             "Wasser trägt sie dann flussabwärts zu neuen Standorten."),
+            ("Warum es so erfolgreich ist",
+             "Das Springkraut wächst sehr schnell und überragt heimische Pflanzen. "
+             "Mit seinem reichen Nektarangebot lockt es zudem Bienen und Hummeln von "
+             "heimischen Blüten weg."),
+            ("Was dagegen hilft",
+             "Wirksam ist das Ausreißen oder Mähen vor der Samenreife, meist im Juni "
+             "und Juli – und das mehrere Jahre hintereinander. Das Pflanzenmaterial "
+             "darf nicht am Gewässer liegen bleiben."),
+        ],
+        why="Das Springkraut bildet dichte Bestände und verdrängt die heimische "
+            "Ufervegetation. Weil die Pflanze im Herbst abstirbt, liegt der Boden im "
+            "Winter kahl – die Ufer werden bei Hochwasser leichter abgetragen.",
+        species=[("Springkraut (eingewandert)", "pflanze"), ("Große Brennnessel", "pflanze"),
+                 ("Echtes Mädesüß", "pflanze"), ("Blutweiderich", "pflanze"),
+                 ("Hummeln", "insekt"), ("Wildbienen", "insekt")],
+        fact="Der Name „Springkraut“ kommt von den Samenkapseln: Sie springen "
+             "bei der kleinsten Berührung auf.",
+        gallery=["Die Blüten erinnern an kleine Helme.",
+                 "Dichte Bestände verdrängen heimische Pflanzen am Ufer.",
+                 "Gemeinsam aktiv: Ausreißen vor der Samenreife."],
+        lat="", lon="",
+    ),
 ]
-def svg(c, seed, label):
-    a,b,d=c; o=seed*37
-    def hill(y,amp,col,op):
-        pts=" ".join(f"{x*100+o%50-25},{y-amp*((x*7+seed)%3)/2}" for x in range(0,13))
-        return f'<path d="M-50,{y} Q 200,{y-amp} 400,{y} T 800,{y} T 1250,{y} V 600 H -50Z" fill="{col}" opacity="{op}"/>'
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="{label}">'
-      f'<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF3F1"/><stop offset="1" stop-color="{a}"/></linearGradient></defs>'
-      f'<rect width="1200" height="600" fill="url(#g)"/><circle cx="{200+seed*180}" cy="130" r="55" fill="#fff" opacity=".6"/>'
-      + hill(330+seed*8,60,b,.55)+hill(400,50,d,.7)+hill(470+seed*6,40,"#1F4D3A",.85)
-      + f'<path d="M-50,540 Q 300,{500+seed*10} 650,540 T 1250,530 V 600 H -50Z" fill="{c[2]}" opacity=".9"/></svg>')
-for s in S:
-    for i in range(4): open(f"assets/{s['slug']}-{i}.svg","w",encoding="utf-8").write(svg(s["c"],i,s["title"]+" Platzhalterbild"))
-open("assets/hero.svg","w",encoding="utf-8").write(svg(("#9CC3C9","#3F7F8C","#1F4D3A"),1,"Die Este"))
 
-HEAD='''<!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{t} – Infopfad Este</title><meta name="description" content="{d}">
-<meta name="theme-color" content="#1F4D3A"><link rel="stylesheet" href="css/style.css"><link rel="icon" href="assets/hero.svg"></head><body>
+GROUP_LABEL = dict(fisch="Fisch", insekt="Insekt", vogel="Vogel", pflanze="Pflanze",
+                   krebs="Krebstier", pilz="Pilz", sonstige="Tier")
+
+# ---------------------------------------------------------------------------
+# PLATZHALTER-ILLUSTRATIONEN (SVG, 1200 × 800)
+# ---------------------------------------------------------------------------
+W, H = 1200, 800
+
+
+def svg_doc(label, body, defs=""):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
+            f'viewBox="0 0 {W} {H}" role="img" aria-label="{html.escape(label)}">'
+            f'<defs>{defs}</defs>{body}</svg>')
+
+
+def grad(gid, stops, vertical=True):
+    x2, y2 = ("0", "1") if vertical else ("1", "0")
+    s = "".join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in stops)
+    return f'<linearGradient id="{gid}" x1="0" y1="0" x2="{x2}" y2="{y2}">{s}</linearGradient>'
+
+
+MOOD = {  # Himmel oben, Himmel unten, ferne Bäume, nahe Bäume, Wiese
+    "day":   ("#BFE0EA", "#F3F0DC", "#9DBBA3", "#4E7B5E", "#8FB06D"),
+    "warm":  ("#F3D9B5", "#FBF1DA", "#B7B08A", "#5F7650", "#A6A863"),
+    "cool":  ("#CFE3E8", "#EEF2EA", "#93AFA6", "#3F6A5A", "#7FA27A"),
+}
+
+
+def treeline(rng, y, col, rmin, rmax, step):
+    out, x = [], -60
+    while x < W + 60:
+        r = rng.uniform(rmin, rmax)
+        out.append(f'<circle cx="{x:.0f}" cy="{y - r * 0.6 + rng.uniform(-8, 8):.0f}" r="{r:.0f}"/>')
+        x += step * rng.uniform(0.6, 1.2)
+    return f'<g fill="{col}">{"".join(out)}<rect x="0" y="{y-10}" width="{W}" height="{H}"/></g>'
+
+
+def landscape(rng, mood="day", horizon=380, river=True):
+    s1, s2, far, near, mead = MOOD[mood]
+    defs = grad("sky", [(0, s1), (1, s2)]) + grad("wat", [(0, "#9FCFD6"), (1, "#2F7A92")])
+    b = [f'<rect width="{W}" height="{H}" fill="url(#sky)"/>',
+         f'<circle cx="{rng.randint(150, 1050)}" cy="{rng.randint(90, 160)}" r="60" fill="#fff" opacity=".55"/>',
+         treeline(rng, horizon - 30, far, 40, 75, 70),
+         treeline(rng, horizon, near, 30, 60, 55),
+         f'<rect y="{horizon}" width="{W}" height="{H-horizon}" fill="{mead}"/>']
+    if river:
+        h = horizon
+        b.append(f'<path d="M560,{h} C520,{h+90} 300,{h+170} 180,{H} L1060,{H} '
+                 f'C930,{h+170} 700,{h+90} 640,{h} Z" fill="url(#wat)"/>')
+        for _ in range(26):
+            y = rng.uniform(h + 25, H - 10)
+            t = (y - h) / (H - h)
+            cx = 600 + rng.uniform(-1, 1) * (40 + 380 * t)
+            ln = 15 + 70 * t
+            b.append(f'<path d="M{cx-ln:.0f},{y:.0f} q{ln/2:.0f},-6 {ln:.0f},0" stroke="#fff" '
+                     f'stroke-width="{1+3*t:.1f}" fill="none" opacity=".45" stroke-linecap="round"/>')
+    return defs, "".join(b)
+
+
+def stones(rng, n, x0, x1, y0, y1, smin, smax, cols=("#B9AE98", "#9C907A", "#CFC6B2", "#857A66", "#D9CFBC", "#A79B84")):
+    out = []
+    for _ in range(n):
+        y = rng.uniform(y0, y1)
+        t = (y - y0) / max(1, (y1 - y0))
+        s = smin + (smax - smin) * t * rng.uniform(0.6, 1.1)
+        x = rng.uniform(x0, x1)
+        c = rng.choice(cols)
+        out.append(f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="{s:.0f}" ry="{s*0.62:.0f}" fill="{c}" '
+                   f'transform="rotate({rng.uniform(-25, 25):.0f} {x:.0f} {y:.0f})"/>'
+                   f'<ellipse cx="{x-s*0.25:.0f}" cy="{y-s*0.25:.0f}" rx="{s*0.35:.0f}" ry="{s*0.16:.0f}" '
+                   f'fill="#fff" opacity=".25"/>')
+    return "".join(out)
+
+
+def ripple_overlay(rng, y0, y1, n=30, op=".5"):
+    out = []
+    for _ in range(n):
+        x, y, l = rng.uniform(0, W), rng.uniform(y0, y1), rng.uniform(40, 140)
+        out.append(f'<path d="M{x:.0f},{y:.0f} q{l/2:.0f},-10 {l:.0f},0" stroke="#fff" stroke-width="3" '
+                   f'fill="none" opacity="{op}" stroke-linecap="round"/>')
+    return "".join(out)
+
+
+def trout(x, y, s, flip=False):
+    sx = -s if flip else s
+    spots = "".join(f'<circle cx="{cx}" cy="{cy}" r="5" fill="#C8432F" stroke="#F5EAD0" stroke-width="2.5"/>'
+                    for cx, cy in [(70, -8), (100, 6), (130, -14), (160, 2), (185, -10), (115, -22)])
+    dark = "".join(f'<circle cx="{cx}" cy="{cy}" r="3.5" fill="#2E2A1C"/>'
+                   for cx, cy in [(60, -20), (90, -25), (145, -26), (175, -22), (85, -4), (200, -16)])
+    return (f'<g transform="translate({x},{y}) scale({sx},{s})">'
+            '<path d="M95,-30 L120,-56 L150,-34Z" fill="#6E6A3E"/>'
+            '<path d="M120,28 L132,46 L148,26Z" fill="#B88A55"/>'
+            '<path d="M60,22 L50,44 L80,26Z" fill="#C9965C"/>'
+            '<path d="M0,0 C30,-40 150,-46 228,-14 L280,-46 L268,0 L280,46 L228,14 C150,44 30,38 0,0Z" fill="url(#fish)"/>'
+            '<path d="M200,-28 L212,-40 L218,-24Z" fill="#6E6A3E"/>'
+            f'{spots}{dark}'
+            '<path d="M38,-24 C46,-8 46,10 36,24" stroke="#4A4528" stroke-width="2.5" fill="none" opacity=".6"/>'
+            '<circle cx="20" cy="-6" r="6" fill="#1D1A10"/><circle cx="22" cy="-8" r="2" fill="#fff"/>'
+            '<path d="M2,6 L14,8" stroke="#3A3420" stroke-width="2"/></g>')
+
+
+FISH_GRAD = grad("fish", [(0, "#5F6236"), (.45, "#9C8F55"), (.7, "#D9C78F"), (1, "#F2E8C8")])
+
+
+def kingfisher(x, y, s, dive=False):
+    rot = 70 if dive else 0
+    return (f'<g transform="translate({x},{y}) rotate({rot}) scale({s})">'
+            '<path d="M44,120 L70,190 L92,180 L66,112Z" fill="#1B5E8C"/>'
+            '<ellipse cx="40" cy="78" rx="44" ry="62" fill="#1F7FB8" transform="rotate(18 40 78)"/>'
+            '<ellipse cx="30" cy="92" rx="30" ry="50" fill="#E07A2E" transform="rotate(18 30 92)"/>'
+            '<path d="M40,30 C80,40 96,90 80,130 C70,100 56,70 30,56Z" fill="#2AA6CF"/>'
+            '<path d="M52,58 L74,74 M50,74 L72,92 M48,90 L68,108" stroke="#7FD3EA" stroke-width="4" stroke-linecap="round"/>'
+            '<circle cx="12" cy="24" r="36" fill="#1F7FB8"/>'
+            '<path d="M-22,14 L-112,26 L-22,34Z" fill="#20201E"/>'
+            '<path d="M-6,22 C6,14 22,18 34,30 C22,38 4,38 -6,30Z" fill="#E07A2E"/>'
+            '<path d="M-2,40 C6,46 16,50 26,48 L18,58 C8,56 0,50 -2,40Z" fill="#fff"/>'
+            '<path d="M30,26 C40,30 44,38 40,46 L30,44Z" fill="#fff"/>'
+            '<circle cx="6" cy="14" r="6" fill="#111"/><circle cx="8" cy="12" r="2" fill="#fff"/>'
+            '<path d="M-10,-6 C10,-16 30,-10 42,4" stroke="#6CC6E2" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 10"/>'
+            '<path d="M24,138 l-6,14 M40,140 l-2,14" stroke="#D0413A" stroke-width="5" stroke-linecap="round"/></g>')
+
+
+def branch(x0, y0, x1, y1, w=16, col="#5B4330"):
+    return (f'<path d="M{x0},{y0} L{x1},{y1}" stroke="{col}" stroke-width="{w}" stroke-linecap="round"/>'
+            f'<path d="M{(x0+x1)/2:.0f},{(y0+y1)/2:.0f} l60,-50 m-20,16 l24,-6" stroke="{col}" '
+            f'stroke-width="{w*0.45:.0f}" stroke-linecap="round" fill="none"/>')
+
+
+def impatiens(rng, x, base, height, s=1.0):
+    """Eine Springkraut-Pflanze: rötlicher Stängel, lanzettliche Blätter, Blütentrauben."""
+    top = base - height
+    out = [f'<path d="M{x},{base} C{x-10},{base-height*0.5} {x+12},{top+60} {x},{top}" '
+           f'stroke="#A2485B" stroke-width="{7*s:.1f}" fill="none"/>']
+    for i in range(5):
+        yy = base - height * (0.25 + i * 0.14)
+        for d in (-1, 1):
+            out.append(f'<path d="M{x},{yy:.0f} q{d*45*s:.0f},-30 {d*95*s:.0f},-10 q{-d*50*s:.0f},18 {-d*95*s:.0f},10Z" '
+                       f'fill="#3F7A3A" opacity=".95"/>')
+    for i in range(rng.randint(4, 6)):
+        fx = x + rng.uniform(-55, 55) * s
+        fy = top + rng.uniform(-10, 70) * s
+        c = rng.choice(["#C24F98", "#D96CB0", "#B23F86", "#E58FC4"])
+        out.append(f'<g transform="translate({fx:.0f},{fy:.0f}) scale({s:.2f}) rotate({rng.uniform(-30,30):.0f})">'
+                   f'<path d="M0,-10 C18,-14 26,4 18,20 C10,30 -10,30 -16,18 C-22,6 -14,-8 0,-10Z" fill="{c}"/>'
+                   f'<path d="M-4,4 C2,0 8,2 10,8 C4,12 -2,12 -4,4Z" fill="#F7D6EA"/>'
+                   f'<path d="M0,-10 l-2,-14" stroke="#7A3A4A" stroke-width="2"/></g>')
+    return "".join(out)
+
+
+def pic_kiesbett(v, rng):
+    if v in (0, 3):
+        d, b = landscape(rng, "day" if v == 0 else "warm", 360)
+        b += stones(rng, 60, 640, 1200, 600, 800, 10, 34)
+        b += stones(rng, 50, 0, 520, 560, 800, 8, 30)
+        b += f'<path d="M0,720 Q300,690 600,720 T1200,710 V800 H0Z" fill="#A79B84" opacity=".6"/>'
+        b += stones(rng, 40, 0, 1200, 700, 820, 26, 56)
+        return d, b
+    if v == 1:  # Draufsicht unter Wasser
+        d = grad("wa", [(0, "#7DB9C4"), (1, "#3D8696")])
+        b = f'<rect width="{W}" height="{H}" fill="#8C8270"/>' + stones(rng, 260, -40, 1240, -40, 840, 26, 40)
+        b += f'<rect width="{W}" height="{H}" fill="url(#wa)" opacity=".42"/>' + ripple_overlay(rng, 0, H, 40, ".35")
+        return d, b
+    # Querschnitt
+    d = grad("wa", [(0, "#BFE3E8"), (1, "#4C97A8")])
+    b = f'<rect width="{W}" height="{H}" fill="url(#wa)"/>' + ripple_overlay(rng, 30, 360, 24, ".5")
+    b += f'<rect y="430" width="{W}" height="370" fill="#6F6553"/>' + stones(rng, 220, -30, 1230, 430, 820, 18, 30)
+    for i in range(6):
+        x = 120 + i * 190
+        b += (f'<path d="M{x},380 C{x+30},470 {x-30},560 {x+10},680" stroke="#fff" stroke-width="7" '
+              f'fill="none" stroke-dasharray="4 16" stroke-linecap="round" opacity=".9"/>'
+              f'<path d="M{x-4},676 l14,10 l6,-16" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".9"/>')
+    b += '<path d="M0,430 Q300,410 600,432 T1200,428" stroke="#5E5545" stroke-width="6" fill="none"/>'
+    return d, b
+
+
+def pic_forelle(v, rng):
+    if v in (0, 1):
+        d = grad("wa", [(0, "#A9D6DC"), (1, "#3E8796")]) + FISH_GRAD
+        b = f'<rect width="{W}" height="{H}" fill="url(#wa)"/>' + ripple_overlay(rng, 20, 300, 20, ".45")
+        b += f'<path d="M0,600 Q300,570 600,600 T1200,590 V800 H0Z" fill="#7B705C"/>'
+        b += stones(rng, 140, -30, 1230, 590, 820, 14, 30)
+        for i in range(5):
+            x = 80 + i * 260 + rng.randint(-30, 30)
+            b += (f'<path d="M{x},600 c-10,-90 30,-180 0,-300" stroke="#4E8B52" stroke-width="12" fill="none" opacity=".8"/>'
+                  f'<path d="M{x+20},600 c20,-80 -20,-140 20,-230" stroke="#5E9A5C" stroke-width="10" fill="none" opacity=".7"/>')
+        if v == 0:
+            b += trout(330, 400, 1.5) + trout(860, 260, 0.8, flip=True)
+        else:
+            b += trout(160, 400, 2.6)
+        return d, b
+    if v == 2:
+        d = grad("wa", [(0, "#BFE3E8"), (1, "#5BA2B1")])
+        b = f'<rect width="{W}" height="{H}" fill="url(#wa)"/>' + ripple_overlay(rng, 30, 300, 20, ".5")
+        b += f'<path d="M0,420 Q300,400 450,430 Q600,560 750,430 Q900,400 1200,420 V800 H0Z" fill="#7B705C"/>'
+        b += stones(rng, 220, -30, 1230, 410, 820, 16, 28)
+        eggs = "".join(f'<circle cx="{rng.uniform(470, 730):.0f}" cy="{rng.uniform(560, 650):.0f}" r="11" '
+                       f'fill="#F29A3A" stroke="#C86A1A" stroke-width="2"/>' for _ in range(34))
+        b += eggs + '<path d="M440,440 Q600,540 760,440" stroke="#fff" stroke-width="4" stroke-dasharray="10 10" fill="none" opacity=".7"/>'
+        return d, b
+    d, b = landscape(rng, "cool", 360)
+    b += stones(rng, 70, 200, 1000, 620, 800, 10, 30)
+    return d, b
+
+
+def pic_totholz(v, rng):
+    if v in (0, 3):
+        d, b = landscape(rng, "day" if v == 0 else "cool", 360)
+        b += ('<g transform="rotate(-14 600 560)">'
+              '<rect x="80" y="520" width="980" height="96" rx="48" fill="#6B4E37"/>'
+              '<path d="M120,540 H1000 M160,566 H1020 M140,592 H980" stroke="#58402D" stroke-width="5"/>'
+              '<ellipse cx="1060" cy="568" rx="30" ry="48" fill="#C9A77E"/>'
+              '<ellipse cx="1060" cy="568" rx="18" ry="30" fill="none" stroke="#9C7A55" stroke-width="4"/>'
+              '<ellipse cx="1060" cy="568" rx="7" ry="12" fill="#9C7A55"/>'
+              '<path d="M300,526 L250,420 L210,400 M250,420 L270,380 M600,522 L640,410 L700,380 M640,410 L620,370 M840,524 L900,440" '
+              'stroke="#5B4330" stroke-width="18" stroke-linecap="round" fill="none"/>'
+              '<path d="M80,560 L20,500 M90,590 L10,620 M100,600 L40,680 M84,540 L30,470" stroke="#5B4330" stroke-width="12" stroke-linecap="round"/>'
+              '<path d="M180,522 q40,-26 90,-4 q50,-24 100,0 q60,-20 110,2 Z" fill="#6F9A4A"/>'
+              '<path d="M700,522 q40,-22 80,-2 q40,-20 80,0Z" fill="#6F9A4A"/></g>')
+        b += ripple_overlay(rng, 640, 780, 14, ".55")
+        return d, b
+    d = grad("bark", [(0, "#7A5A40"), (1, "#4E3826")])
+    b = f'<rect width="{W}" height="{H}" fill="url(#bark)"/>'
+    for i in range(24):
+        x = rng.uniform(0, W)
+        b += f'<path d="M{x:.0f},0 C{x+rng.uniform(-40,40):.0f},300 {x+rng.uniform(-40,40):.0f},500 {x:.0f},800" stroke="#3E2C1E" stroke-width="{rng.uniform(3,9):.0f}" fill="none" opacity=".6"/>'
+    if v == 1:
+        for (x, y, s) in [(420, 300, 1.4), (700, 420, 1.1), (520, 540, 0.9), (820, 250, .8)]:
+            b += (f'<g transform="translate({x},{y}) scale({s})">'
+                  '<path d="M-120,0 C-110,-70 110,-70 120,0 C60,16 -60,16 -120,0Z" fill="#C98E4A"/>'
+                  '<path d="M-100,-16 C-60,-50 60,-50 100,-16" stroke="#E7C48C" stroke-width="8" fill="none"/>'
+                  '<path d="M-80,-34 C-40,-56 40,-56 80,-34" stroke="#8C5A2A" stroke-width="6" fill="none"/>'
+                  '<path d="M-120,0 C-60,16 60,16 120,0" stroke="#F1E1C0" stroke-width="5" fill="none"/></g>')
+    else:
+        for _ in range(60):
+            x, y, r = rng.uniform(0, W), rng.uniform(0, H), rng.uniform(30, 90)
+            b += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.0f}" fill="{rng.choice(["#6F9A4A","#8DB35A","#5C8A3E","#A3C46A"])}" opacity=".85"/>'
+        for _ in range(140):
+            x, y = rng.uniform(0, W), rng.uniform(0, H)
+            b += f'<path d="M{x:.0f},{y:.0f} l0,-18" stroke="#C9D98A" stroke-width="3"/><circle cx="{x:.0f}" cy="{y-20:.0f}" r="3" fill="#8C6A3A"/>'
+    return d, b
+
+
+def pic_eisvogel(v, rng):
+    if v in (0, 1):
+        d, b = landscape(rng, "day" if v == 0 else "warm", 420)
+        b += branch(-20, 300, 760, 360, 20)
+        b += kingfisher(420, 140, 1.25 if v == 0 else 1.6)
+        return d, b
+    if v == 2:
+        d = grad("sky2", [(0, "#BFE0EA"), (.55, "#EAF3F1"), (.56, "#7DB9C4"), (1, "#2F7A92")])
+        b = f'<rect width="{W}" height="{H}" fill="url(#sky2)"/>'
+        b += '<path d="M380,440 q120,-30 240,0 q120,-30 240,0" stroke="#fff" stroke-width="6" fill="none" opacity=".8"/>'
+        for i in range(8):
+            a = i * 22
+            b += f'<circle cx="{620+a*1.5:.0f}" cy="{450-a*0.6:.0f}" r="{8-i*0.6:.1f}" fill="#fff" opacity=".8"/>'
+        b += kingfisher(560, 160, 1.4, dive=True)
+        return d, b
+    d, b = landscape(rng, "warm", 260, river=False)
+    b += ('<path d="M0,300 C200,280 500,320 1200,290 V800 H0Z" fill="#B88A5A"/>'
+          '<path d="M0,300 C200,280 500,320 1200,290" stroke="#4E7B5E" stroke-width="40"/>')
+    for i in range(18):
+        y = 360 + i * 24
+        b += f'<path d="M0,{y} C300,{y-10+rng.randint(-6,6)} 800,{y+12} 1200,{y-4}" stroke="#A27648" stroke-width="5" fill="none" opacity=".6"/>'
+    b += ('<ellipse cx="620" cy="520" rx="58" ry="52" fill="#3A2818"/>'
+          '<ellipse cx="620" cy="530" rx="40" ry="34" fill="#22170D"/>')
+    b += f'<rect y="700" width="{W}" height="100" fill="#3F8396"/>' + ripple_overlay(rng, 712, 790, 10, ".5")
+    return d, b
+
+
+def pic_springkraut(v, rng):
+    if v in (0, 2):
+        d, b = landscape(rng, "day" if v == 0 else "warm", 380)
+        for i in range(16 if v == 0 else 22):
+            x = rng.uniform(-20, 1220)
+            b += impatiens(rng, x, H + 20, rng.uniform(280, 460), rng.uniform(0.8, 1.2))
+        return d, b
+    if v == 1:
+        d = grad("bg", [(0, "#D9EBDD"), (1, "#9CC09A")])
+        b = f'<rect width="{W}" height="{H}" fill="url(#bg)"/>'
+        for x in (260, 620, 960):
+            b += impatiens(rng, x, H + 40, 640, 2.4)
+        return d, b
+    d, b = landscape(rng, "cool", 360)
+    for i in range(10):
+        x = rng.uniform(600, 1220)
+        b += impatiens(rng, x, H + 20, rng.uniform(260, 400), 1.0)
+    # Haufen ausgerissener Pflanzen + Person (stilisiert)
+    b += ('<path d="M120,760 C160,640 420,640 470,760Z" fill="#6E8F4A"/>'
+          '<path d="M150,740 C200,680 380,680 440,740" stroke="#A2485B" stroke-width="6" fill="none"/>'
+          '<g fill="#2E5E4E"><circle cx="330" cy="430" r="34"/>'
+          '<path d="M290,470 h80 l20,170 h-120Z"/><rect x="290" y="636" width="34" height="150"/>'
+          '<rect x="336" y="636" width="34" height="150"/>'
+          '<path d="M370,490 l90,70" stroke="#2E5E4E" stroke-width="26" stroke-linecap="round"/></g>'
+          '<path d="M300,416 h60 v-14 h-60z" fill="#E0883A"/>')
+    return d, b
+
+
+def pic_hero(rng):
+    d, b = landscape(rng, "warm", 400)
+    b += stones(rng, 40, 650, 1200, 640, 800, 10, 30)
+    b += branch(-20, 250, 520, 290, 18)
+    b += kingfisher(300, 104, 0.85)
+    for i in range(6):
+        b += impatiens(rng, rng.uniform(1000, 1220), H + 20, rng.uniform(220, 320), 0.8)
+    return d, b
+
+
+def pic_logo():
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+            '<rect width="64" height="64" rx="14" fill="#1F4D3A"/>'
+            '<path d="M32 9c10 9 10 22 0 30-10-8-10-21 0-30z" fill="#BFE0C8"/>'
+            '<path d="M32 18v20" stroke="#1F4D3A" stroke-width="2.5"/>'
+            '<path d="M6 44c7-6 13 4 20-1s13 5 20 0 10-3 12-1v12H6z" fill="#7DC0D0"/></svg>')
+
+
+PICTURES = dict(kiesbett=pic_kiesbett, **{"laichplatz-forelle": pic_forelle},
+                totholz=pic_totholz, eisvogel=pic_eisvogel, springkraut=pic_springkraut)
+
+
+def write_placeholders():
+    os.makedirs("assets", exist_ok=True)
+    for i, s in enumerate(STATIONS):
+        for v in range(4):
+            rng = random.Random(f"{s['slug']}-{v}")
+            d, b = PICTURES[s["slug"]](v, rng)
+            label = f"{s['title']} – Platzhalterillustration"
+            with open(f"assets/{s['slug']}-{v}.svg", "w", encoding="utf-8") as f:
+                f.write(svg_doc(label, b, d))
+    d, b = pic_hero(random.Random("hero"))
+    with open("assets/hero.svg", "w", encoding="utf-8") as f:
+        f.write(svg_doc("Die Este – Platzhalterillustration", b, d))
+    with open("assets/logo.svg", "w", encoding="utf-8") as f:
+        f.write(pic_logo())
+
+
+# ---------------------------------------------------------------------------
+# HTML-BAUSTEINE
+# ---------------------------------------------------------------------------
+e = html.escape
+
+
+def img(name):
+    return f"assets/{name}.{IMG_EXT}"
+
+
+ICONS = {
+    "info": '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/>',
+    "leaf": '<path d="M20 3C9 3 4 9 4 15c0 2 .6 3.6 1.5 4.8L3 22l1.4 1.4 2.4-2.4C8 22 9.8 22.5 12 22.5 18 22.5 21 16 20 3zm-8 16c-1.4 0-2.6-.3-3.6-.9L15 11.5 13.6 10 7 16.6A6 6 0 0 1 6.5 15c0-4.6 3.6-9.4 11.4-10C18.2 14.4 15.6 19 12 19z"/>',
+    "paw": '<path d="M12 13c-3 0-6 3.2-6 6 0 1.7 1.3 2.5 3 2.5 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.7 0 3-.8 3-2.5 0-2.8-3-6-6-6zM5.5 11a2.2 2.8 0 1 0 0-.1zm13 0a2.2 2.8 0 1 0 0-.1zM9 7a2.3 3 0 1 0 0-.1zm6 0a2.3 3 0 1 0 0-.1z"/>',
+    "bulb": '<path d="M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2zM9 20h6v2H9z"/>',
+    "photo": '<path d="M4 5h3l2-2h6l2 2h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm8 3.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"/>',
+    "pin": '<path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>',
+    "heart": '<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/>',
+}
+
+
+def icon(name, cls="ico"):
+    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{ICONS[name]}</svg>'
+
+
+def head(title, desc, prefix=""):
+    return f'''<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta name="theme-color" content="#1F4D3A">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script>try{{var f=localStorage.getItem("este-fs");if(f>0)document.documentElement.dataset.fs=f}}catch(e){{}}</script>
+</head>
+<body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-<header class="bar"><a class="brand" href="index.html" aria-label="Infopfad Este, Startseite"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15c3-4 6 4 10 0s7 4 10 0v5H2z" fill="#9CC3C9"/><path d="M12 2c4 4 4 9 0 12-4-3-4-8 0-12z" fill="#fff"/></svg><span>Infopfad Este</span></a>
-<button id="fs" class="btn-s" aria-label="Schrift vergrößern">A+</button></header>
-<main id="inhalt">'''
-FOOT='''</main><footer class="foot"><p><strong>Digitaler Informationspfad Este</strong><br>Ein Angebot zur Umweltbildung in Niedersachsen.</p>
-<p><a href="index.html">Startseite</a> · <a href="#">Impressum</a> · <a href="#">Datenschutz</a></p></footer>
-<script src="js/main.js"></script></body></html>'''
+<header class="bar">
+  <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="34" height="34"><span>{SITE}<small>Digitaler Naturlehrpfad</small></span></a>
+  <button id="fs" class="fs-btn" type="button" aria-label="Schriftgröße ändern">A<span aria-hidden="true">+</span></button>
+</header>
+'''
 
-def card(s): return (f'<li><a class="card" href="{s["slug"]}.html"><img src="assets/{s["slug"]}-0.svg" alt="" loading="lazy" width="120" height="80">'
-  f'<span><strong>{s["title"]}</strong><small>{s["short"]}</small></span></a></li>')
 
-def station(i,s):
-    e=html.escape
-    main="".join(f"<h3>{e(h)}</h3><p>{e(p)}</p>" for h,p in s["main"])
-    sp="".join(f"<li>{e(x)}</li>" for x in s["species"])
-    gal="".join(f'<li><button class="g" data-src="assets/{s["slug"]}-{k}.svg" data-alt="{e(s["title"])} Bild {k}"><img src="assets/{s["slug"]}-{k}.svg" alt="{e(s["title"])}, Platzhalterbild {k}" loading="lazy"></button></li>' for k in (1,2,3))
-    others="".join(f'<li><a href="{o["slug"]}.html">{o["title"]}</a></li>' for o in S if o is not s)
-    return (HEAD.format(t=e(s["title"]),d=e(s["intro"][:150]))+f'''
-<section class="hero"><img src="assets/{s["slug"]}-0.svg" alt="Titelbild: {e(s["title"])}" fetchpriority="high"><div class="hero-t"><p class="kicker">Station {i+1} von {len(S)}</p><h1>{e(s["title"])}</h1></div></section>
+FOOT = f'''<footer class="foot">
+  <div class="foot-in">
+    <p class="foot-brand"><img src="assets/logo.svg" alt="" width="40" height="40"><span><strong>Digitaler Informationspfad Este</strong><br>Ein Angebot zur Umweltbildung in Niedersachsen</span></p>
+    <nav aria-label="Rechtliches"><a href="index.html">Startseite</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+  </div>
+</footer>
+<script src="js/main.js" defer></script>
+</body>
+</html>
+'''
+
+
+def station_page(i, s):
+    n = len(STATIONS)
+    prev_s, next_s = STATIONS[(i - 1) % n], STATIONS[(i + 1) % n]
+    facts = "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in s["facts"])
+    main = "".join(f'<h3>{e(h)}</h3><p>{e(p)}</p>' for h, p in s["main"])
+    species = "".join(f'<li class="sp sp-{g}"><span class="sp-g">{GROUP_LABEL[g]}</span>{e(name)}</li>'
+                      for name, g in s["species"])
+    gal = "".join(
+        f'<li><figure><button class="g" type="button" data-src="{img(s["slug"] + "-" + str(k))}" '
+        f'data-cap="{e(cap)}" aria-label="Bild {k} vergrößern: {e(cap)}">'
+        f'<img src="{img(s["slug"] + "-" + str(k))}" alt="{e(cap)}" loading="lazy" width="1200" height="800"></button>'
+        f'<figcaption>{e(cap)}</figcaption></figure></li>'
+        for k, cap in enumerate(s["gallery"], start=1))
+    if s["lat"] and s["lon"]:
+        coord = f'{s["lat"]}° N, {s["lon"]}° O'
+        osm = (f'<a class="btn btn-ghost" href="https://www.openstreetmap.org/?mlat={s["lat"]}&amp;mlon={s["lon"]}'
+               f'#map=17/{s["lat"]}/{s["lon"]}" target="_blank" rel="noopener">In OpenStreetMap öffnen</a>')
+    else:
+        coord, osm = "53,XXXX° N, 9,XXXX° O (Platzhalter)", ""
+    cur = 'aria-current="page" '
+    dots = "".join(
+        f'<a class="pd{" on" if o is s else ""}" href="{o["slug"]}.html" '
+        f'{cur if o is s else ""}aria-label="Station {j+1}: {e(o["title"])}">{j+1}</a>'
+        for j, o in enumerate(STATIONS))
+    return head(f'{s["title"]} – {SITE}', s["intro"][:155]) + f'''<main id="inhalt">
+<section class="hero">
+  <img src="{img(s["slug"] + "-0")}" alt="Titelbild: {e(s["title"])}" width="1200" height="800" fetchpriority="high">
+  <div class="hero-t">
+    <p class="kicker"><span class="num">{i+1}</span>Station {i+1} von {n}</p>
+    <h1>{e(s["title"])}</h1>
+    <p class="sub">{e(s["short"])}</p>
+  </div>
+</section>
+
 <div class="wrap">
-<p class="lead">{e(s["intro"])}</p>
-<section class="blk"><h2>Das sollten Sie wissen</h2>{main}</section>
-<section class="blk why"><h2>Warum ist das wichtig?</h2><p>{e(s["why"])}</p></section>
-<section class="blk"><h2>Tiere und Pflanzen in diesem Lebensraum</h2><ul class="chips">{sp}</ul></section>
-<aside class="blk fact"><h2>Wussten Sie schon?</h2><p>{e(s["fact"])}</p></aside>
-<section class="blk"><h2>Bildergalerie</h2><ul class="gal">{gal}</ul><p class="hint">Tippen zum Vergrößern. Platzhalterbilder: Fotos in <code>assets/</code> ersetzen.</p></section>
-<section class="blk"><h2>Standort dieser Station</h2><div class="map" role="img" aria-label="Platzhalter für Standortkarte"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" fill="#1F4D3A"/></svg><p><strong>Kartenplatzhalter</strong><br>Koordinaten: 53,XXXX° N, 9,XXXX° O<br>Hier später eine OpenStreetMap-Karte einbinden.</p></div></section>
-<nav class="blk" aria-label="Weitere Stationen"><a class="btn" href="index.html">Zurück zur Startseite</a><h2 class="h-s">Weitere Stationen</h2><ul class="more">{others}</ul></nav>
-</div>'''+FOOT)
+  <dl class="facts">{facts}</dl>
+  <p class="lead">{e(s["intro"])}</p>
 
-home=HEAD.format(t="Startseite",d="Digitaler Naturlehrpfad an der Este in Niedersachsen: Stationen zu Kiesbett, Forellen-Laichplatz, Totholz, Eisvogel und Springkraut.")+f'''
-<section class="hero big"><img src="assets/hero.svg" alt="Landschaft an der Este" fetchpriority="high"><div class="hero-t"><p class="kicker">Digitaler Naturlehrpfad</p><h1>Die Este entdecken</h1><p>Fünf Stationen. Ein lebendiger Fluss.</p></div></section>
-<div class="wrap"><p class="lead">Willkommen an der Este. Entlang des Flusses erfahren Sie, wie Kies, Totholz, Tiere und Pflanzen zusammenspielen und warum der Schutz dieses Lebensraums wichtig ist.</p>
-<section class="blk"><h2>So funktioniert der Pfad</h2><ol class="steps"><li>QR-Code an einer Station scannen.</li><li>Die Seite öffnet sich direkt, ohne App und Anmeldung.</li><li>Lesen, schauen und die Umgebung beobachten.</li></ol><p>Jede Station ist eigenständig. Sie können den Pfad in beliebiger Reihenfolge erkunden.</p></section>
-<section class="blk"><h2>Alle Stationen</h2><ul class="cards">{"".join(card(s) for s in S)}</ul></section>
-<section class="blk why"><h2>Bitte beachten</h2><ul class="rules"><li>Bleiben Sie auf den Wegen.</li><li>Hunde bitte anleinen, besonders zur Laichzeit der Forellen.</li><li>Nehmen Sie keine Pflanzen oder Tiere mit.</li><li>Nehmen Sie Ihren Müll wieder mit.</li></ul></section></div>'''+FOOT
-open("index.html","w",encoding="utf-8").write(home)
-for i,s in enumerate(S): open(f"{s['slug']}.html","w",encoding="utf-8").write(station(i,s))
-open(".nojekyll","w").close()
-print("ok")
+  <section class="blk" aria-labelledby="h-info">
+    <h2 id="h-info">{icon("info")}Das sollten Sie wissen</h2>
+    {main}
+  </section>
+
+  <section class="blk why" aria-labelledby="h-why">
+    <h2 id="h-why">{icon("heart")}Warum ist das wichtig?</h2>
+    <p>{e(s["why"])}</p>
+  </section>
+
+  <section class="blk" aria-labelledby="h-sp">
+    <h2 id="h-sp">{icon("leaf")}Tiere und Pflanzen in diesem Lebensraum</h2>
+    <ul class="species">{species}</ul>
+  </section>
+
+  <aside class="blk fact" aria-labelledby="h-fact">
+    <h2 id="h-fact">{icon("bulb")}Wussten Sie schon?</h2>
+    <p class="fact-t">{e(s["fact"])}</p>
+  </aside>
+
+  <section class="blk" aria-labelledby="h-gal">
+    <h2 id="h-gal">{icon("photo")}Bildergalerie</h2>
+    <ul class="gal">{gal}</ul>
+    <p class="hint">Bild antippen zum Vergrößern.</p>
+  </section>
+
+  <section class="blk" aria-labelledby="h-map">
+    <h2 id="h-map">{icon("pin")}Standort dieser Station</h2>
+    <div class="map" role="img" aria-label="Schematische Karte des Infopfads, Station {i+1} ist markiert (Platzhalter)">
+      {path_map(i)}
+    </div>
+    <p class="coord"><strong>Koordinaten:</strong> {coord}</p>
+    {osm}
+  </section>
+
+  <nav class="blk stnav" aria-label="Stationsnavigation">
+    <div class="pdots">{dots}</div>
+    <div class="pn">
+      <a class="pn-a" href="{prev_s["slug"]}.html"><small>← Vorherige Station</small>{e(prev_s["title"])}</a>
+      <a class="pn-a pn-next" href="{next_s["slug"]}.html"><small>Nächste Station →</small>{e(next_s["title"])}</a>
+    </div>
+    <a class="btn" href="index.html">← Zurück zur Startseite</a>
+  </nav>
+</div>
+</main>
+''' + FOOT
+
+
+# Schematische Lage der Stationen auf der Übersichtskarte (x, y in 0–600 × 0–300)
+MAP_POS = [(70, 210), (190, 120), (310, 190), (430, 95), (540, 160)]
+
+
+def path_map(active=None):
+    river = "M-10,240 C60,230 80,150 160,130 S260,210 320,195 S400,80 450,90 S560,180 610,140"
+    pts = []
+    for j, (x, y) in enumerate(MAP_POS):
+        on = active is None or j == active
+        cls = "mp on" if on and active is not None else "mp"
+        pts.append(f'<g class="{cls}"><circle cx="{x}" cy="{y}" r="{17 if cls=="mp on" else 14}"/>'
+                   f'<text x="{x}" y="{y+5}" text-anchor="middle">{j+1}</text></g>')
+    you = ""
+    if active is not None:
+        x, y = MAP_POS[active]
+        you = (f'<g class="you"><rect x="{x-46}" y="{y-58}" width="92" height="28" rx="14"/>'
+               f'<text x="{x}" y="{y-39}" text-anchor="middle">Sie sind hier</text></g>')
+    return (f'<svg viewBox="0 0 600 300" aria-hidden="true" focusable="false">'
+            f'<rect width="600" height="300" fill="#E6EFE3"/>'
+            f'<g fill="#CFE0C6"><circle cx="90" cy="60" r="50"/><circle cx="520" cy="250" r="70"/><circle cx="300" cy="280" r="40"/></g>'
+            f'<path d="{river}" stroke="#7DB9C9" stroke-width="22" fill="none" stroke-linecap="round"/>'
+            f'<path d="{river}" stroke="#A9D4DE" stroke-width="8" fill="none" stroke-linecap="round"/>'
+            f'<path d="M40,270 C150,250 120,170 200,160 S300,240 350,225 S420,120 480,130 S560,200 600,180" '
+            f'stroke="#B89E78" stroke-width="3" stroke-dasharray="8 7" fill="none"/>'
+            f'<text x="20" y="28" class="mlab">Este</text>{"".join(pts)}{you}</svg>')
+
+
+def home_page():
+    cards = "".join(
+        f'<li><a class="scard" href="{s["slug"]}.html"><span class="scard-img">'
+        f'<img src="{img(s["slug"] + "-0")}" alt="" loading="lazy" width="1200" height="800">'
+        f'<span class="num">{j+1}</span></span><span class="scard-t"><strong>{e(s["title"])}</strong>'
+        f'<small>{e(s["short"])}</small></span></a></li>'
+        for j, s in enumerate(STATIONS))
+    return head(f"{SITE} – Digitaler Naturlehrpfad an der Este",
+                "Digitaler Naturlehrpfad an der Este in Niedersachsen: Stationen zu Kiesbett, "
+                "Forellen-Laichplatz, Totholz, Eisvogel und Springkraut.") + f'''<main id="inhalt">
+<section class="hero hero-home">
+  <img src="{img("hero")}" alt="Flusslandschaft an der Este mit Eisvogel" width="1200" height="800" fetchpriority="high">
+  <div class="hero-t">
+    <p class="kicker">Digitaler Naturlehrpfad · Niedersachsen</p>
+    <h1>Die Este entdecken</h1>
+    <p class="sub">{len(STATIONS)} Stationen. Ein lebendiger Fluss.</p>
+    <a class="btn btn-light" href="#stationen">Zu den Stationen</a>
+  </div>
+</section>
+
+<div class="wrap">
+  <p class="lead">Willkommen an der Este! Entlang des Flusses erfahren Sie, wie Kies, Totholz,
+  Tiere und Pflanzen zusammenspielen – und warum der Schutz dieses Lebensraums so wichtig ist.</p>
+
+  <section class="blk" aria-labelledby="h-how">
+    <h2 id="h-how">{icon("info")}So funktioniert der Pfad</h2>
+    <ol class="steps">
+      <li><strong>QR-Code scannen</strong><span>An jeder Station finden Sie eine Tafel mit QR-Code.</span></li>
+      <li><strong>Seite öffnet sich</strong><span>Ohne App, ohne Anmeldung – direkt im Browser.</span></li>
+      <li><strong>Entdecken</strong><span>Lesen, schauen und die Natur vor Ort beobachten.</span></li>
+    </ol>
+    <p class="note">Jede Station ist eigenständig. Sie können den Pfad in beliebiger Reihenfolge erkunden.</p>
+  </section>
+
+  <section class="blk" id="stationen" aria-labelledby="h-st">
+    <h2 id="h-st">{icon("pin")}Alle Stationen</h2>
+    <div class="map map-home" role="img" aria-label="Schematische Übersichtskarte der {len(STATIONS)} Stationen entlang der Este (Platzhalter)">{path_map()}</div>
+    <ul class="scards">{cards}</ul>
+  </section>
+
+  <section class="blk why" aria-labelledby="h-rules">
+    <h2 id="h-rules">{icon("heart")}Bitte beachten Sie</h2>
+    <ul class="rules">
+      <li>Bleiben Sie auf den Wegen und schonen Sie die Uferböschungen.</li>
+      <li>Hunde bitte anleinen und nicht ins Wasser lassen – besonders zur Laichzeit der Forellen (Oktober bis April).</li>
+      <li>Pflücken Sie keine Pflanzen und stören Sie keine Tiere.</li>
+      <li>Nehmen Sie Ihren Müll bitte wieder mit.</li>
+    </ul>
+  </section>
+</div>
+</main>
+''' + FOOT
+
+
+def simple_page(slug, title, body):
+    return head(f"{title} – {SITE}", f"{title} des Digitalen Informationspfads Este.") + f'''<main id="inhalt" class="plain">
+<div class="wrap">
+  <h1>{e(title)}</h1>
+  {body}
+  <p><a class="btn" href="index.html">← Zur Startseite</a></p>
+</div>
+</main>
+''' + FOOT
+
+
+IMPRESSUM = '''<div class="blk todo"><p><strong>Platzhalter:</strong> Vor der Veröffentlichung durch die echten Angaben ersetzen und rechtlich prüfen lassen.</p></div>
+<section class="blk"><h2>Angaben gemäß § 5 DDG</h2>
+<p>[Name des Vereins / der Organisation]<br>[Straße Hausnummer]<br>[PLZ Ort]</p>
+<p><strong>Vertreten durch:</strong> [Name]</p>
+<p><strong>Kontakt:</strong> [Telefon] · [E-Mail]</p></section>
+<section class="blk"><h2>Verantwortlich für den Inhalt</h2><p>[Name, Anschrift]</p></section>
+<section class="blk"><h2>Bildnachweise</h2><p>[Fotograf*innen / Lizenzen je Bild]</p></section>'''
+
+DATENSCHUTZ = '''<div class="blk todo"><p><strong>Platzhalter:</strong> Vor der Veröffentlichung vollständig ausarbeiten und rechtlich prüfen lassen.</p></div>
+<section class="blk"><h2>Verantwortliche Stelle</h2><p>[Name und Anschrift, siehe Impressum]</p></section>
+<section class="blk"><h2>Hosting über GitHub Pages</h2>
+<p>Diese Website wird über GitHub Pages (GitHub Inc.) bereitgestellt. Beim Aufruf der Seiten verarbeitet der Anbieter technisch notwendige Daten wie die IP-Adresse. [Details und Rechtsgrundlage ergänzen.]</p></section>
+<section class="blk"><h2>Keine Cookies, kein Tracking</h2>
+<p>Diese Website verwendet keine Cookies und keine Analyse-Werkzeuge. Lediglich die gewählte Schriftgröße wird – falls geändert – im lokalen Speicher Ihres Browsers abgelegt und nicht übertragen.</p></section>
+<section class="blk"><h2>Ihre Rechte</h2><p>[Auskunft, Berichtigung, Löschung, Beschwerderecht usw. ergänzen]</p></section>'''
+
+NOT_FOUND = '''<p class="lead">Diese Seite gibt es leider nicht. Vielleicht hat sich die Adresse geändert.</p>
+<p>Alle Stationen des Informationspfads finden Sie auf der Startseite.</p>'''
+
+
+def write(name, content):
+    with open(name, "w", encoding="utf-8") as f:
+        f.write(content)
+
+
+if __name__ == "__main__":
+    if MAKE_PLACEHOLDERS:
+        write_placeholders()
+    write("index.html", home_page())
+    for i, s in enumerate(STATIONS):
+        write(f"{s['slug']}.html", station_page(i, s))
+    write("impressum.html", simple_page("impressum", "Impressum", IMPRESSUM))
+    write("datenschutz.html", simple_page("datenschutz", "Datenschutz", DATENSCHUTZ))
+    write("404.html", simple_page("404", "Seite nicht gefunden", NOT_FOUND))
+    write(".nojekyll", "")
+    print(f"Fertig: {len(STATIONS) + 4} Seiten erzeugt.")

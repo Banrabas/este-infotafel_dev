@@ -1,0 +1,76 @@
+/* Digitaler Informationspfad Este – Schriftgröße und Bildbetrachter */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+
+  /* ---------- Schriftgröße (3 Stufen, wird im Browser gemerkt) ---------- */
+  var KEY = "este-fs";
+  var names = ["normal", "groß", "sehr groß"];
+  var btn = document.getElementById("fs");
+  function level() { return +(root.dataset.fs || 0); }
+  function label() {
+    if (btn) btn.setAttribute("aria-label", "Schriftgröße ändern, aktuell: " + names[level()]);
+  }
+  label();
+  if (btn) {
+    btn.addEventListener("click", function () {
+      var lv = (level() + 1) % 3;
+      if (lv) root.dataset.fs = lv; else delete root.dataset.fs;
+      try { localStorage.setItem(KEY, lv); } catch (e) {}
+      label();
+    });
+  }
+
+  /* ---------- Bildbetrachter ---------- */
+  var items = Array.prototype.slice.call(document.querySelectorAll(".g"));
+  if (!items.length || typeof HTMLDialogElement !== "function") return;
+
+  var d = document.createElement("dialog");
+  d.className = "lb";
+  d.setAttribute("aria-label", "Bildbetrachter");
+  d.innerHTML =
+    '<div class="lb-top"><span class="lb-count" aria-live="polite"></span>' +
+    '<button type="button" class="lb-close" aria-label="Schließen">✕</button></div>' +
+    '<div class="lb-stage">' +
+    '<button type="button" class="lb-nav lb-prev" aria-label="Vorheriges Bild">‹</button>' +
+    '<img alt="">' +
+    '<button type="button" class="lb-nav lb-next" aria-label="Nächstes Bild">›</button></div>' +
+    '<p class="lb-cap"></p>';
+  document.body.appendChild(d);
+
+  var im = d.querySelector("img"), cap = d.querySelector(".lb-cap"), cnt = d.querySelector(".lb-count");
+  var cur = 0, opener = null;
+
+  function show(i) {
+    cur = (i + items.length) % items.length;
+    var g = items[cur];
+    im.src = g.dataset.src;
+    im.alt = g.dataset.cap || "";
+    cap.textContent = g.dataset.cap || "";
+    cnt.textContent = "Bild " + (cur + 1) + " von " + items.length;
+  }
+  function close() { d.close(); }
+
+  items.forEach(function (g, i) {
+    g.addEventListener("click", function () { opener = g; show(i); d.showModal(); });
+  });
+  d.querySelector(".lb-close").addEventListener("click", close);
+  d.querySelector(".lb-prev").addEventListener("click", function () { show(cur - 1); });
+  d.querySelector(".lb-next").addEventListener("click", function () { show(cur + 1); });
+  d.addEventListener("click", function (e) { if (e.target === d || e.target.classList.contains("lb-stage")) close(); });
+  d.addEventListener("close", function () { if (opener) opener.focus(); });
+  d.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") show(cur - 1);
+    if (e.key === "ArrowRight") show(cur + 1);
+  });
+
+  /* Wischen auf dem Smartphone */
+  var x0 = null;
+  d.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  d.addEventListener("touchend", function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+    x0 = null;
+  }, { passive: true });
+})();
