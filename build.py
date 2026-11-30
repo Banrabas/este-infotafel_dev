@@ -21,15 +21,24 @@ import random
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 SITE = "Infopfad Este"
-CREDIT_SHORT = "Ein Projekt des Seminarfachs SF3 des Gymnasiums Tostedt (Herr Tibke)"
-CREDIT_LONG = ("Diese Website wurde vom Seminarfach SF3 des Gymnasiums Tostedt "
-               "unter der Leitung von Herrn Tibke erstellt.")
+PARTNER = "Fliegenfischer und Naturschutzgemeinschaft Nordheide e.V."
+PARTNER_SHORT = "FUN e.V."
+CREDIT_SHORT = ("Ein Projekt des Seminarfachs SF3 des Gymnasiums Tostedt (Herr Tibke) "
+                "in Zusammenarbeit mit FUN e.V.")
+CREDIT_LONG = ("Diese Website wurde vom Seminarfach SF3 des Gymnasiums Tostedt unter der Leitung "
+               "von Herrn Tibke in Zusammenarbeit mit der Fliegenfischer und "
+               "Naturschutzgemeinschaft Nordheide e.V. (FUN e.V.) erstellt.")
+
+# Hinweis zur Laichzeit (erscheint gut sichtbar auf allen Stationen und der Startseite).
+# Monate 1–12; Standard: Oktober bis April (Laichzeit + Entwicklung der Eier im Kies).
+SPAWN_TEXT = "Oktober bis April"
+SPAWN_MONTHS = [10, 11, 12, 1, 2, 3, 4]
 
 # Social-Media-Kanäle (einfache Links, keine eingebetteten Inhalte → kein Datenfluss vor dem Klick)
-ORG = "Fliegenfischer und Naturschutz Nordheide"
+ORG = "FUN e.V. – Fliegenfischer und Naturschutzgemeinschaft Nordheide e.V."
 SOCIAL = [
     ("instagram", "Instagram", "@fun_ev", "https://www.instagram.com/fun_ev/"),
-    ("facebook", "Facebook", "Fliegenfischer und Naturschutz Nordheide",
+    ("facebook", "Facebook", "FUN e.V. – Fliegenfischer und Naturschutzgemeinschaft Nordheide",
      "https://www.facebook.com/fliegenfischerundnaturschutznordheide"),
 ]
 IMG_EXT = "svg"            # nach dem Einsetzen echter Fotos: "jpg" oder "webp"
@@ -101,8 +110,8 @@ STATIONS = [
              "Dottersack, bevor sie im Frühjahr aus dem Kies auftauchen."),
             ("Bitte Abstand halten",
              "Die Gelege liegen nur wenige Zentimeter unter der Kiesoberfläche. "
-             "Schon ein Tritt kann sie zerstören. Bleiben Sie zwischen Oktober und "
-             "April am Ufer und lassen Sie Hunde nicht ins Wasser."),
+             "Schon ein Tritt kann sie zerstören. Betreten Sie zwischen Oktober und "
+             "April deshalb nicht das Wasser – das gilt auch für Hunde und Pferde."),
         ],
         why="Der Bestand der Forelle hängt davon ab, dass sie sich ungestört "
             "fortpflanzen kann. Geeignete Laichplätze sind selten geworden – dieser "
@@ -687,6 +696,7 @@ def station_page(i, s):
 
 <div class="wrap">
   <dl class="facts">{facts}</dl>
+  {warn_box()}
   <p class="lead">{e(s["intro"])}</p>
 
   <section class="blk" aria-labelledby="h-info">
@@ -762,6 +772,21 @@ def path_map(active=None):
             f'<text x="20" y="28" class="mlab">Este</text>{"".join(pts)}{you}</svg>')
 
 
+def warn_box():
+    months = ",".join(str(m) for m in SPAWN_MONTHS)
+    picto = "".join(f'<span class="no" title="{t}">{c}</span>'
+                    for c, t in [("🚶", "Menschen"), ("🐕", "Hunde"), ("🐎", "Pferde")])
+    return f'''<aside class="warn" aria-labelledby="h-warn" data-months="{months}">
+    <div class="warn-pic" aria-hidden="true">{picto}</div>
+    <div class="warn-t">
+      <p class="warn-k">Wichtig · {SPAWN_TEXT}<span class="warn-now" hidden> · jetzt!</span></p>
+      <h2 id="h-warn">Bitte das Wasser nicht betreten!</h2>
+      <p>In der Hauptlaichzeit der Forellen und bis zum Schlupf im Frühjahr liegen die Eier nur
+      wenige Zentimeter tief im Kies. Jeder Tritt kann sie zerstören. Das gilt für <strong>Menschen, Hunde und Pferde</strong>.</p>
+    </div>
+  </aside>'''
+
+
 def deg(v):
     return f"{float(v):.5f}".replace(".", ",")
 
@@ -813,6 +838,17 @@ def home_page():
   <p class="lead">Willkommen an der Este! Entlang des Flusses erfahren Sie, wie Kies, Totholz,
   Tiere und Pflanzen zusammenspielen – und warum der Schutz dieses Lebensraums so wichtig ist.</p>
 
+  {warn_box()}
+
+  <section class="partners" aria-label="Projektpartner">
+    <p class="partners-k">Ein gemeinsames Projekt von</p>
+    <div class="partners-row">
+      <p><strong>Gymnasium Tostedt</strong><span>Seminarfach SF3 · Herr Tibke</span></p>
+      <p class="partners-amp" aria-hidden="true">&amp;</p>
+      <p><strong>FUN e.V.</strong><span>Fliegenfischer und Naturschutz&shy;gemeinschaft Nordheide e.V.</span></p>
+    </div>
+  </section>
+
   <section class="blk" aria-labelledby="h-how">
     <h2 id="h-how">{icon("info")}So funktioniert der Pfad</h2>
     <ol class="steps">
@@ -833,7 +869,8 @@ def home_page():
     <h2 id="h-rules">{icon("heart")}Bitte beachten Sie</h2>
     <ul class="rules">
       <li>Bleiben Sie auf den Wegen und schonen Sie die Uferböschungen.</li>
-      <li>Hunde bitte anleinen und nicht ins Wasser lassen – besonders zur Laichzeit der Forellen (Oktober bis April).</li>
+      <li><strong>Von {SPAWN_TEXT} das Wasser nicht betreten</strong> – weder Menschen noch Hunde oder Pferde.</li>
+      <li>Hunde bitte anleinen.</li>
       <li>Pflücken Sie keine Pflanzen und stören Sie keine Tiere.</li>
       <li>Nehmen Sie Ihren Müll bitte wieder mit.</li>
     </ul>

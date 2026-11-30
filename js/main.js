@@ -21,6 +21,16 @@
     });
   }
 
+  /* ---------- Laichzeit-Hinweis: in den Laichmonaten zusätzlich "jetzt!" ---------- */
+  var m = new Date().getMonth() + 1;
+  Array.prototype.forEach.call(document.querySelectorAll(".warn[data-months]"), function (w) {
+    if (("," + w.getAttribute("data-months") + ",").indexOf("," + m + ",") !== -1) {
+      w.classList.add("now");
+      var n = w.querySelector(".warn-now");
+      if (n) n.hidden = false;
+    }
+  });
+
   /* ---------- Hell / Dunkel (folgt dem System, bis man selbst umschaltet) ---------- */
   var tb = document.getElementById("theme");
   var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
