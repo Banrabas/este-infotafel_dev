@@ -20,6 +20,14 @@ import random
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 SITE = "Infopfad Este"
+
+# Social-Media-Kanäle (einfache Links, keine eingebetteten Inhalte → kein Datenfluss vor dem Klick)
+ORG = "Fliegenfischer und Naturschutz Nordheide"
+SOCIAL = [
+    ("instagram", "Instagram", "@fun_ev", "https://www.instagram.com/fun_ev/"),
+    ("facebook", "Facebook", "Fliegenfischer und Naturschutz Nordheide",
+     "https://www.facebook.com/fliegenfischerundnaturschutznordheide"),
+]
 IMG_EXT = "svg"            # nach dem Einsetzen echter Fotos: "jpg" oder "webp"
 MAKE_PLACEHOLDERS = True   # False, sobald echte Fotos in assets/ liegen
 
@@ -568,6 +576,8 @@ ICONS = {
     "bulb": '<path d="M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2zM9 20h6v2H9z"/>',
     "photo": '<path d="M4 5h3l2-2h6l2 2h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm8 3.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"/>',
     "pin": '<path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>',
+    "instagram": '<path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/>',
+    "facebook": '<path d="M13.5 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.3h2.8V22z"/>',
     "heart": '<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/>',
 }
 
@@ -600,9 +610,20 @@ def head(title, desc, prefix=""):
 '''
 
 
+def social_links(cls="social", long=False):
+    items = "".join(
+        f'<li><a class="soc soc-{k}" href="{u}" target="_blank" rel="noopener noreferrer">'
+        f'{icon(k, "soc-ico")}<span>{e(label if not long else name)}'
+        f'{"<small>" + e(label) + "</small>" if long else ""}</span>'
+        f'<span class="vh"> (öffnet {label} in neuem Fenster)</span></a></li>'
+        for k, label, name, u in SOCIAL)
+    return f'<ul class="{cls}">{items}</ul>'
+
+
 FOOT = f'''<footer class="foot">
   <div class="foot-in">
     <p class="foot-brand"><img src="assets/logo.svg" alt="" width="40" height="40"><span><strong>Digitaler Informationspfad Este</strong><br>Ein Angebot zur Umweltbildung in Niedersachsen</span></p>
+    <div class="foot-soc"><p>Folgen Sie uns</p>{social_links("social")}</div>
     <nav aria-label="Rechtliches"><a href="index.html">Startseite</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
   </div>
 </footer>
@@ -793,6 +814,12 @@ def home_page():
       <li>Nehmen Sie Ihren Müll bitte wieder mit.</li>
     </ul>
   </section>
+
+  <section class="blk follow" aria-labelledby="h-follow">
+    <h2 id="h-follow">{icon("heart")}Aktuelles von der Este</h2>
+    <p>Neuigkeiten, Naturbeobachtungen und Termine zur Gewässerpflege finden Sie bei {e(ORG)}:</p>
+    {social_links("social social-big", long=True)}
+  </section>
 </div>
 </main>
 ''' + FOOT
@@ -824,6 +851,8 @@ DATENSCHUTZ = '''<div class="blk todo"><p><strong>Platzhalter:</strong> Vor der 
 <section class="blk"><h2>Kartendienst OpenStreetMap</h2>
 <p>Auf der Startseite und den Stationsseiten wird eine interaktive Karte angezeigt, sobald Sie zu ihr scrollen. Die Kartenbilder werden dabei von den Servern der OpenStreetMap Foundation (St John’s Innovation Centre, Cowley Road, Cambridge, CB4 0WS, Vereinigtes Königreich) geladen. Dabei wird Ihre IP-Adresse an diese Server übertragen. Weitere Informationen: <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">Datenschutzerklärung der OpenStreetMap Foundation</a>. [Rechtsgrundlage, z. B. Art. 6 Abs. 1 lit. f DSGVO, und Drittlandübermittlung rechtlich prüfen lassen.]</p>
 <p>Die Funktion „Mein Standort“ fragt Ihre Position nur nach Antippen des Buttons ab. Die Position wird ausschließlich in Ihrem Browser verwendet und nicht übertragen.</p></section>
+<section class="blk"><h2>Links zu sozialen Netzwerken</h2>
+<p>Diese Website verlinkt auf Instagram (Meta Platforms Ireland Ltd.) und Facebook (Meta Platforms Ireland Ltd.). Es handelt sich um einfache Links, es werden keine Inhalte eingebettet. Daten werden erst übertragen, wenn Sie einen Link anklicken und die jeweilige Plattform aufrufen; dort gelten deren Datenschutzbestimmungen.</p></section>
 <section class="blk"><h2>Keine Cookies, kein Tracking</h2>
 <p>Diese Website verwendet keine Cookies und keine Analyse-Werkzeuge. Lediglich die gewählte Schriftgröße wird – falls geändert – im lokalen Speicher Ihres Browsers abgelegt und nicht übertragen.</p></section>
 <section class="blk"><h2>Ihre Rechte</h2><p>[Auskunft, Berichtigung, Löschung, Beschwerderecht usw. ergänzen]</p></section>'''

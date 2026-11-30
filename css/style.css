@@ -207,6 +207,27 @@ a { color: var(--river); text-underline-offset: .18em; }
 .foot strong { color: #fff; }
 .foot nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
 .foot a { color: #fff; display: inline-block; padding: .5rem 0; }
+.foot-soc { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; }
+.foot-soc p { margin: 0; color: #CFE3D8; }
+
+/* Social-Media-Links */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.social { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.soc { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; text-decoration: none; font-weight: 600; }
+.soc-ico { width: 1.4rem; height: 1.4rem; flex: none; fill: currentColor; }
+.foot .soc { display: inline-flex; padding: .4rem .8rem; border: 1px solid rgba(255,255,255,.35); border-radius: 99px; }
+.foot .soc:hover { background: rgba(255,255,255,.12); }
+.social-big { display: grid; gap: .6rem; margin-top: .8rem; }
+.social-big li { display: flex; }
+.social-big .soc { width: 100%; padding: .7rem 1rem; border-radius: 14px; color: #fff; line-height: 1.25; }
+.social-big .soc small { display: block; font-weight: 400; font-size: .85rem; opacity: .9; }
+.social-big .soc-ico { width: 1.8rem; height: 1.8rem; }
+.social-big .soc-instagram { background: linear-gradient(45deg, #C13584, #E1306C 45%, #F77737); }
+.social-big .soc-facebook { background: #1877F2; }
+.social-big .soc:hover { filter: brightness(1.08); }
+.follow { background: var(--river-lt); border-color: #CFE0E6; }
+.follow .ico { fill: var(--river); }
+@media (min-width: 600px) { .social-big { grid-template-columns: 1fr 1fr; } }
 
 /* Bildbetrachter */
 .lb { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; background: rgba(8, 20, 15, .94); color: #fff; }
@@ -232,6 +253,7 @@ a { color: var(--river); text-underline-offset: .18em; }
   .scard { flex-direction: column; }
   .scard-img { width: 100%; aspect-ratio: 16 / 9; }
   .foot-in { grid-template-columns: 1fr auto; align-items: center; }
+  .foot-soc { grid-column: 1 / -1; }
 }
 @media (min-width: 760px) {
   .wrap { padding: 1.5rem 1.5rem 4rem; }
