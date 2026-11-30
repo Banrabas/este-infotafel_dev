@@ -1,4 +1,4 @@
-/* Digitaler Informationspfad Este – Schriftgröße und Bildbetrachter */
+/* Digitaler Informationspfad Este – Schriftgröße, Hell/Dunkel und Bildbetrachter */
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -19,6 +19,34 @@
       try { localStorage.setItem(KEY, lv); } catch (e) {}
       label();
     });
+  }
+
+  /* ---------- Hell / Dunkel (folgt dem System, bis man selbst umschaltet) ---------- */
+  var tb = document.getElementById("theme");
+  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function isDark() {
+    var t = root.dataset.theme;
+    return t ? t === "dark" : !!(mq && mq.matches);
+  }
+  function syncTheme() {
+    if (!tb) return;
+    var d = isDark();
+    tb.setAttribute("aria-pressed", d ? "true" : "false");
+    tb.setAttribute("aria-label", d ? "Hellen Modus einschalten" : "Dunkelmodus einschalten");
+    tb.title = tb.getAttribute("aria-label");
+  }
+  syncTheme();
+  if (tb) {
+    tb.addEventListener("click", function () {
+      var next = isDark() ? "light" : "dark";
+      root.dataset.theme = next;
+      try { localStorage.setItem("este-theme", next); } catch (e) {}
+      syncTheme();
+    });
+  }
+  if (mq) {
+    if (mq.addEventListener) mq.addEventListener("change", syncTheme);
+    else if (mq.addListener) mq.addListener(syncTheme);
   }
 
   /* ---------- Bildbetrachter ---------- */

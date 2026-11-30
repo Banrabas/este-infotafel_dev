@@ -44,6 +44,14 @@ Die HTML-Dateien lassen sich auch direkt bearbeiten. Ein erneuter Lauf von `buil
 - Auf Smartphones lässt sich die Karte erst nach einem Antippen verschieben, damit die Seite normal scrollt.
 - Die schematische Karte im Fallback zeichnet die Punkte nach `MAP_POS` in `build.py`.
 
+## Hell / Dunkel
+
+Die Seite folgt der Systemeinstellung des Geräts (`prefers-color-scheme`). Der Mond- bzw. Sonnen-Button in der Kopfleiste schaltet manuell um, die Wahl merkt sich der Browser. Alle Farben sind als CSS-Variablen in `css/style.css` definiert. Die Werte für den Dunkelmodus stehen im Abschnitt „Dunkelmodus“.
+
+## Projekt
+
+Diese Website wurde vom Seminarfach SF3 des Gymnasiums Tostedt unter der Leitung von Herrn Tibke erstellt. Die Texte dazu stehen in `build.py` (`CREDIT_SHORT`, `CREDIT_LONG`).
+
 ## Veröffentlichen auf GitHub Pages
 
 1. Neues Repository anlegen und den gesamten Ordnerinhalt hochladen. `.nojekyll` muss dabei sein.

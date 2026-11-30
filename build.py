@@ -20,6 +20,9 @@ import random
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 SITE = "Infopfad Este"
+CREDIT_SHORT = "Ein Projekt des Seminarfachs SF3 des Gymnasiums Tostedt (Herr Tibke)"
+CREDIT_LONG = ("Diese Website wurde vom Seminarfach SF3 des Gymnasiums Tostedt "
+               "unter der Leitung von Herrn Tibke erstellt.")
 
 # Social-Media-Kanäle (einfache Links, keine eingebetteten Inhalte → kein Datenfluss vor dem Klick)
 ORG = "Fliegenfischer und Naturschutz Nordheide"
@@ -594,18 +597,26 @@ def head(title, desc, prefix=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="theme-color" content="#1F4D3A">
+<meta name="theme-color" content="#1F4D3A" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1F18" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
-<script>try{{var f=localStorage.getItem("este-fs");if(f>0)document.documentElement.dataset.fs=f}}catch(e){{}}</script>
+<script>try{{var d=document.documentElement,f=localStorage.getItem("este-fs"),t=localStorage.getItem("este-theme");if(f>0)d.dataset.fs=f;if(t==="dark"||t==="light")d.dataset.theme=t}}catch(e){{}}</script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <header class="bar">
   <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="34" height="34"><span>{SITE}<small>Digitaler Naturlehrpfad</small></span></a>
-  <button id="fs" class="fs-btn" type="button" aria-label="Schriftgröße ändern">A<span aria-hidden="true">+</span></button>
+  <div class="tools">
+    <button id="theme" class="fs-btn theme-btn" type="button" aria-label="Dunkelmodus" aria-pressed="false">
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.3A8.5 8.5 0 0 1 8.7 4a8.5 8.5 0 1 0 11.3 11.3z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button id="fs" class="fs-btn" type="button" aria-label="Schriftgröße ändern">A<span aria-hidden="true">+</span></button>
+  </div>
 </header>
 '''
 
@@ -622,7 +633,7 @@ def social_links(cls="social", long=False):
 
 FOOT = f'''<footer class="foot">
   <div class="foot-in">
-    <p class="foot-brand"><img src="assets/logo.svg" alt="" width="40" height="40"><span><strong>Digitaler Informationspfad Este</strong><br>Ein Angebot zur Umweltbildung in Niedersachsen</span></p>
+    <p class="foot-brand"><img src="assets/logo.svg" alt="" width="40" height="40"><span><strong>Digitaler Informationspfad Este</strong><br>{CREDIT_SHORT}</span></p>
     <div class="foot-soc"><p>Folgen Sie uns</p>{social_links("social")}</div>
     <nav aria-label="Rechtliches"><a href="index.html">Startseite</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
   </div>
@@ -815,6 +826,11 @@ def home_page():
     </ul>
   </section>
 
+  <section class="blk about" aria-labelledby="h-about">
+    <h2 id="h-about">{icon("info")}Über dieses Projekt</h2>
+    <p>{e(CREDIT_LONG)}</p>
+  </section>
+
   <section class="blk follow" aria-labelledby="h-follow">
     <h2 id="h-follow">{icon("heart")}Aktuelles von der Este</h2>
     <p>Neuigkeiten, Naturbeobachtungen und Termine zur Gewässerpflege finden Sie bei {e(ORG)}:</p>
@@ -837,6 +853,7 @@ def simple_page(slug, title, body):
 
 
 IMPRESSUM = '''<div class="blk todo"><p><strong>Platzhalter:</strong> Vor der Veröffentlichung durch die echten Angaben ersetzen und rechtlich prüfen lassen.</p></div>
+<section class="blk"><h2>Projekt</h2><p>''' + e(CREDIT_LONG) + '''</p></section>
 <section class="blk"><h2>Angaben gemäß § 5 DDG</h2>
 <p>[Name des Vereins / der Organisation]<br>[Straße Hausnummer]<br>[PLZ Ort]</p>
 <p><strong>Vertreten durch:</strong> [Name]</p>
