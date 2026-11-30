@@ -13,6 +13,7 @@ und unten IMG_EXT = "jpg" setzen. Mit MAKE_PLACEHOLDERS = False werden
 die gezeichneten Platzhalter nicht mehr erzeugt.
 """
 import html
+import json
 import os
 import random
 
@@ -25,7 +26,8 @@ MAKE_PLACEHOLDERS = True   # False, sobald echte Fotos in assets/ liegen
 # ---------------------------------------------------------------------------
 # INHALTE (Platzhaltertexte – vor Veröffentlichung fachlich prüfen lassen)
 # Artengruppen: fisch, insekt, vogel, pflanze, krebs, pilz, sonstige
-# lat/lon: Dezimalgrad, z. B. lat="53.4123", lon="9.6789". Leer = Platzhalter.
+# lat/lon: Dezimalgrad (WGS84). AKTUELL PLATZHALTER – vor Ort einmessen und ersetzen.
+# Leer lassen = Station erscheint nicht auf der interaktiven Karte.
 # ---------------------------------------------------------------------------
 STATIONS = [
     dict(
@@ -64,7 +66,7 @@ STATIONS = [
         gallery=["Das Wasser strömt durch die Lücken zwischen den Steinen.",
                  "Querschnitt: Sauerstoff gelangt tief in den Untergrund.",
                  "Flache Kiesbänke bei Niedrigwasser."],
-        lat="", lon="",
+        lat="53.346694", lon="9.726222",
     ),
     dict(
         slug="laichplatz-forelle",
@@ -102,7 +104,7 @@ STATIONS = [
         gallery=["Eine Bachforelle mit ihren typischen roten Punkten.",
                  "In der Laichgrube entwickeln sich die Eier gut geschützt im Kies.",
                  "Flache, gut überströmte Abschnitte sind ideale Laichplätze."],
-        lat="", lon="",
+        lat="53.341972", lon="9.724444",
     ),
     dict(
         slug="totholz",
@@ -138,7 +140,7 @@ STATIONS = [
         gallery=["Ein umgestürzter Stamm lenkt die Strömung.",
                  "Baumpilze zersetzen das Holz langsam.",
                  "Moose und Algen überziehen das feuchte Holz."],
-        lat="", lon="",
+        lat="53.337787", lon="9.729379",
     ),
     dict(
         slug="eisvogel",
@@ -174,7 +176,7 @@ STATIONS = [
         gallery=["Auf der Sitzwarte: geduldig auf Beute warten.",
                  "Sturzflug: Mit angelegten Flügeln geht es ins Wasser.",
                  "Steile Uferwände sind ideale Brutplätze."],
-        lat="", lon="",
+        lat="53.333602", lon="9.734315",
     ),
     dict(
         slug="springkraut",
@@ -210,7 +212,7 @@ STATIONS = [
         gallery=["Die Blüten erinnern an kleine Helme.",
                  "Dichte Bestände verdrängen heimische Pflanzen am Ufer.",
                  "Gemeinsam aktiv: Ausreißen vor der Samenreife."],
-        lat="", lon="",
+        lat="53.329417", lon="9.739250",
     ),
 ]
 
@@ -605,6 +607,7 @@ FOOT = f'''<footer class="foot">
   </div>
 </footer>
 <script src="js/main.js" defer></script>
+<script src="js/map.js" defer></script>
 </body>
 </html>
 '''
@@ -624,9 +627,11 @@ def station_page(i, s):
         f'<figcaption>{e(cap)}</figcaption></figure></li>'
         for k, cap in enumerate(s["gallery"], start=1))
     if s["lat"] and s["lon"]:
-        coord = f'{s["lat"]}° N, {s["lon"]}° O'
-        osm = (f'<a class="btn btn-ghost" href="https://www.openstreetmap.org/?mlat={s["lat"]}&amp;mlon={s["lon"]}'
-               f'#map=17/{s["lat"]}/{s["lon"]}" target="_blank" rel="noopener">In OpenStreetMap öffnen</a>')
+        coord = f'{deg(s["lat"])}° N, {deg(s["lon"])}° O (vorläufig)'
+        osm = (f'<p class="maplinks"><a class="btn btn-ghost" href="https://www.openstreetmap.org/?mlat={s["lat"]}&amp;mlon={s["lon"]}'
+               f'#map=17/{s["lat"]}/{s["lon"]}" target="_blank" rel="noopener">In OpenStreetMap öffnen</a>'
+               f'<a class="btn btn-ghost" href="https://www.openstreetmap.org/directions?to={s["lat"]}%2C{s["lon"]}" '
+               f'target="_blank" rel="noopener">Route hierher</a></p>')
     else:
         coord, osm = "53,XXXX° N, 9,XXXX° O (Platzhalter)", ""
     cur = 'aria-current="page" '
@@ -676,9 +681,7 @@ def station_page(i, s):
 
   <section class="blk" aria-labelledby="h-map">
     <h2 id="h-map">{icon("pin")}Standort dieser Station</h2>
-    <div class="map" role="img" aria-label="Schematische Karte des Infopfads, Station {i+1} ist markiert (Platzhalter)">
-      {path_map(i)}
-    </div>
+    {map_box(i)}
     <p class="coord"><strong>Koordinaten:</strong> {coord}</p>
     {osm}
   </section>
@@ -723,6 +726,24 @@ def path_map(active=None):
             f'<text x="20" y="28" class="mlab">Este</text>{"".join(pts)}{you}</svg>')
 
 
+def deg(v):
+    return f"{float(v):.5f}".replace(".", ",")
+
+
+def map_box(active):
+    """Kartencontainer: zeigt zuerst die schematische Karte; js/map.js ersetzt sie
+    beim Scrollen durch die interaktive OpenStreetMap-Karte."""
+    pts = [dict(n=j + 1, t=o["title"], u=f'{o["slug"]}.html', lat=float(o["lat"]), lon=float(o["lon"]))
+           for j, o in enumerate(STATIONS) if o["lat"] and o["lon"]]
+    data = e(json.dumps(pts, ensure_ascii=False, separators=(",", ":")))
+    act = -1 if active is None else active + 1
+    label = ("Übersichtskarte der Stationen entlang der Este" if active is None
+             else f"Karte mit dem Standort von Station {active + 1}")
+    home = " map-home" if active is None else ""
+    return (f'<div class="map{home}" role="img" aria-label="{label}" data-points="{data}" data-active="{act}">'
+            f'{path_map(active)}</div>')
+
+
 def home_page():
     cards = "".join(
         f'<li><a class="scard" href="{s["slug"]}.html"><span class="scard-img">'
@@ -759,7 +780,7 @@ def home_page():
 
   <section class="blk" id="stationen" aria-labelledby="h-st">
     <h2 id="h-st">{icon("pin")}Alle Stationen</h2>
-    <div class="map map-home" role="img" aria-label="Schematische Übersichtskarte der {len(STATIONS)} Stationen entlang der Este (Platzhalter)">{path_map()}</div>
+    {map_box(None)}
     <ul class="scards">{cards}</ul>
   </section>
 
@@ -800,6 +821,9 @@ DATENSCHUTZ = '''<div class="blk todo"><p><strong>Platzhalter:</strong> Vor der 
 <section class="blk"><h2>Verantwortliche Stelle</h2><p>[Name und Anschrift, siehe Impressum]</p></section>
 <section class="blk"><h2>Hosting über GitHub Pages</h2>
 <p>Diese Website wird über GitHub Pages (GitHub Inc.) bereitgestellt. Beim Aufruf der Seiten verarbeitet der Anbieter technisch notwendige Daten wie die IP-Adresse. [Details und Rechtsgrundlage ergänzen.]</p></section>
+<section class="blk"><h2>Kartendienst OpenStreetMap</h2>
+<p>Auf der Startseite und den Stationsseiten wird eine interaktive Karte angezeigt, sobald Sie zu ihr scrollen. Die Kartenbilder werden dabei von den Servern der OpenStreetMap Foundation (St John’s Innovation Centre, Cowley Road, Cambridge, CB4 0WS, Vereinigtes Königreich) geladen. Dabei wird Ihre IP-Adresse an diese Server übertragen. Weitere Informationen: <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">Datenschutzerklärung der OpenStreetMap Foundation</a>. [Rechtsgrundlage, z. B. Art. 6 Abs. 1 lit. f DSGVO, und Drittlandübermittlung rechtlich prüfen lassen.]</p>
+<p>Die Funktion „Mein Standort“ fragt Ihre Position nur nach Antippen des Buttons ab. Die Position wird ausschließlich in Ihrem Browser verwendet und nicht übertragen.</p></section>
 <section class="blk"><h2>Keine Cookies, kein Tracking</h2>
 <p>Diese Website verwendet keine Cookies und keine Analyse-Werkzeuge. Lediglich die gewählte Schriftgröße wird – falls geändert – im lokalen Speicher Ihres Browsers abgelegt und nicht übertragen.</p></section>
 <section class="blk"><h2>Ihre Rechte</h2><p>[Auskunft, Berichtigung, Löschung, Beschwerderecht usw. ergänzen]</p></section>'''

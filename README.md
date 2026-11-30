@@ -30,9 +30,19 @@ Die HTML-Dateien lassen sich auch direkt bearbeiten. Ein erneuter Lauf von `buil
 2. Die Dateinamen behalten. Pro Station gibt es vier Bilder: `<station>-0` ist das Titelbild, `-1` bis `-3` sind die Galeriebilder. Für die Startseite kommt `hero` hinzu.
 3. In `build.py` `IMG_EXT = "jpg"` und `MAKE_PLACEHOLDERS = False` setzen und `python3 build.py` ausführen.
 
-## Standort / Karte
+## Interaktive Karte (OpenStreetMap)
 
-In `build.py` bei jeder Station `lat` und `lon` eintragen, zum Beispiel `lat="53.4123", lon="9.6789"`. Danach erscheinen die echten Koordinaten und ein Button „In OpenStreetMap öffnen“. Die schematische Pfadkarte bleibt ein Platzhalter. Die Positionen der Punkte stehen in `MAP_POS`.
+- Die Karte nutzt **Leaflet 1.9.4**. Es liegt im Repo unter `vendor/leaflet/` (BSD-Lizenz), ein CDN ist nicht nötig. Die Steuerung steckt in `js/map.js`.
+- Leaflet und die Kartenkacheln von `tile.openstreetmap.org` laden erst, wenn man zur Karte scrollt. Bis dahin und ohne JavaScript ist die schematische Karte zu sehen.
+- Die Koordinaten stehen in `build.py` bei jeder Station (`lat`/`lon`, Dezimalgrad). **Sie sind zurzeit Platzhalter** und müssen vor Ort eingemessen werden. Danach `python3 build.py` ausführen.
+- Funktionen:
+  - nummerierte Stationsmarker mit Links
+  - „Sie sind hier“ auf jeder Stationsseite
+  - gestrichelte, vereinfachte Verbindungslinie
+  - Button „Mein Standort“ (nur nach Antippen)
+  - Links „In OpenStreetMap öffnen“ und „Route hierher“
+- Auf Smartphones lässt sich die Karte erst nach einem Antippen verschieben, damit die Seite normal scrollt.
+- Die schematische Karte im Fallback zeichnet die Punkte nach `MAP_POS` in `build.py`.
 
 ## Veröffentlichen auf GitHub Pages
 
