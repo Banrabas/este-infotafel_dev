@@ -64,6 +64,13 @@ Der Pfad funktioniert nach dem ersten Besuch auch ohne Handyempfang. Möglich ma
 - `manifest.webmanifest` und die Icons in `assets/` ermöglichen „Zum Startbildschirm hinzufügen“.
 - Lokal testen lässt sich das nur über einen Webserver, zum Beispiel `python3 -m http.server`, nicht durch Doppelklick auf die HTML-Datei.
 
+## Gestaltung
+
+- Ruhiges, redaktionelles Layout: Abschnitte werden durch Abstand und feine Linien getrennt, nicht durch Kästen mit Schatten. Farbige Tafeln gibt es nur für Hervorhebungen (Besonderheit, „Warum ist das wichtig?“, Bilanz, Warnhinweis).
+- Naturfarben: Papier, Tannengrün, Flussblau, Moos und Lehm als Akzent. Alle Text-/Hintergrund-Paare erfüllen WCAG AA (mind. 4,5:1), hell und dunkel.
+- Schriften, lokal in `vendor/fonts/` (SIL Open Font License, keine Verbindung zu Google): **Newsreader** für Überschriften, **Atkinson Hyperlegible Next** für Text. Letztere wurde für gute Lesbarkeit bei Sehschwäche entwickelt; die Null mit Schrägstrich ist dabei Absicht.
+- Farben und Abstände stehen als Variablen am Anfang von `css/style.css`.
+
 ## Hell / Dunkel
 
 Die Seite folgt der Systemeinstellung des Geräts (`prefers-color-scheme`). Der Mond- bzw. Sonnen-Button in der Kopfleiste schaltet manuell um, die Wahl merkt sich der Browser. Alle Farben sind als CSS-Variablen in `css/style.css` definiert. Die Werte für den Dunkelmodus stehen im Abschnitt „Dunkelmodus“.

@@ -54,7 +54,7 @@ MAKE_PLACEHOLDERS = True   # False, sobald echte Fotos in assets/ liegen
 # ---------------------------------------------------------------------------
 STATIONS = [
     dict(
-        slug="station-1", pic="totholz",
+        slug="station-1", badge="Totholz", pic="totholz",
         title="Kakenstorf West",
         short="Kiesbett und Totholz",
         year=2020, amounts=(320, 155, 30),   # Lesesteine, Kies, Feldsteine (t)
@@ -87,7 +87,7 @@ STATIONS = [
                  "Moose und Algen überziehen das feuchte Holz."],
     ),
     dict(
-        slug="station-2", pic="eisvogel",
+        slug="station-2", badge="Eisvogel", pic="eisvogel",
         title="Butterbergbrücke",
         short="Hier brütet der Eisvogel",
         year=2017, amounts=(835, 85, 80),
@@ -119,7 +119,7 @@ STATIONS = [
                  "Steile Uferwände sind ideale Brutplätze."],
     ),
     dict(
-        slug="station-3", pic="renaturierung",
+        slug="station-3", badge="Laichplatz", pic="renaturierung",
         title="Seggernwisch",
         short="Hauptlaichplatz der Forelle",
         year=2018, amounts=(580, 62, 38),
@@ -152,7 +152,7 @@ STATIONS = [
                  "Junge Erlen sichern das Ufer und spenden später Schatten."],
     ),
     dict(
-        slug="station-4", pic="springkraut",
+        slug="station-4", badge="Springkraut", pic="springkraut",
         title="Steinwehr",
         short="Das Japanische Springkraut",
         year=2019, amounts=(480, 28, 15),
@@ -881,14 +881,16 @@ def head(title, desc, prefix=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="theme-color" content="#1F4D3A" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F1F18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F1E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111713" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="vendor/fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script>try{{var d=document.documentElement,f=localStorage.getItem("este-fs"),t=localStorage.getItem("este-theme");if(f>0)d.dataset.fs=f;if(t==="dark"||t==="light")d.dataset.theme=t}}catch(e){{}}</script>
 </head>
@@ -910,8 +912,9 @@ def head(title, desc, prefix=""):
 def social_links(cls="social", long=False):
     items = "".join(
         f'<li><a class="soc soc-{k}" href="{u}" target="_blank" rel="noopener noreferrer">'
-        f'{icon(k, "soc-ico")}<span>{e(label if not long else name)}'
+        f'{icon(k, "soc-ico")}<span class="soc-t">{e(label if not long else name)}'
         f'{"<small>" + e(label) + "</small>" if long else ""}</span>'
+        f'{"<span class=" + chr(34) + "soc-arrow" + chr(34) + " aria-hidden=" + chr(34) + "true" + chr(34) + ">↗</span>" if long else ""}'
         f'<span class="vh"> (öffnet {label} in neuem Fenster)</span></a></li>'
         for k, label, name, u in SOCIAL)
     return f'<ul class="{cls}">{items}</ul>'
@@ -939,7 +942,7 @@ def gallery_html(s):
         f'<figcaption>{e(cap)}</figcaption></figure></li>'
         for k, cap in enumerate(s["gallery"], start=1))
     return f'''<section class="blk" aria-labelledby="h-gal">
-    <h2 id="h-gal">{icon("photo")}Bildergalerie</h2>
+    <h2 id="h-gal">Bildergalerie</h2>
     <ul class="gal">{items}</ul>
     <p class="hint">Bild antippen zum Vergrößern.</p>
   </section>'''
@@ -949,7 +952,7 @@ def species_html(s, title="Tiere und Pflanzen in diesem Lebensraum"):
     items = "".join(f'<li class="sp sp-{g}"><span class="sp-g">{GROUP_LABEL[g]}</span>{e(name)}</li>'
                     for name, g in s["species"])
     return f'''<section class="blk" aria-labelledby="h-sp">
-    <h2 id="h-sp">{icon("leaf")}{e(title)}</h2>
+    <h2 id="h-sp">{e(title)}</h2>
     <ul class="species">{items}</ul>
   </section>'''
 
@@ -1017,7 +1020,7 @@ def station_page(s):
     topics = [TOPIC[t] for t in s["topics"]]
     total = sum(s["amounts"])
     facts = [("Maßnahme", str(s["year"])), ("Eingebracht", fmt_t(total)),
-             ("Besonderheit", s["special_title"].replace("Besonderheit: ", ""))]
+             ("Besonderheit", s["badge"])]
     facts = "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in facts)
     main = "".join(f'<h3>{e(h)}</h3><p>{e(p)}</p>' for h, p in s["main"])
     la, lo = s["lat"], s["lon"]
@@ -1030,26 +1033,26 @@ def station_page(s):
   <p class="lead">{e(s["intro"])}</p>
 
   <section class="blk special" aria-labelledby="h-spec">
-    <h2 id="h-spec">{icon("paw")}{e(s["special_title"])}</h2>
+    <h2 id="h-spec">{e(s["special_title"])}</h2>
     <p>{e(s["special"])}</p>
   </section>
 
   <section class="blk" aria-labelledby="h-info">
-    <h2 id="h-info">{icon("info")}Das hat FUN e.V. hier gemacht</h2>
+    <h2 id="h-info">Das hat FUN e.V. hier gemacht</h2>
     <p>Im Jahr {s["year"]} wurde an diesem Abschnitt Material in die Este eingebracht:</p>
     {amounts_html(s)}
     {main}
   </section>
 
   <section class="blk why" aria-labelledby="h-why">
-    <h2 id="h-why">{icon("heart")}Warum ist das wichtig?</h2>
+    <h2 id="h-why">Warum ist das wichtig?</h2>
     <p>{e(s["why"])}</p>
   </section>
 
   {species_html(s)}
 
   <section class="blk" aria-labelledby="h-more">
-    <h2 id="h-more">{icon("bulb")}Mehr erfahren</h2>
+    <h2 id="h-more">Mehr erfahren</h2>
     <p>Zu dieser Station passen diese Themen:</p>
     {tcards(topics)}
   </section>
@@ -1057,7 +1060,7 @@ def station_page(s):
   {gallery_html(s)}
 
   <section class="blk" aria-labelledby="h-map">
-    <h2 id="h-map">{icon("pin")}Standort dieser Station</h2>
+    <h2 id="h-map">Standort dieser Station</h2>
     {map_box(active=s["nr"])}
     <p class="coord"><strong>Koordinaten:</strong> {deg(la)}° N, {deg(lo)}° O</p>
     <p class="maplinks"><a class="btn btn-ghost" href="https://www.openstreetmap.org/?mlat={la}&amp;mlon={lo}#map=17/{la}/{lo}" target="_blank" rel="noopener">In OpenStreetMap öffnen</a><a class="btn btn-ghost" href="https://www.openstreetmap.org/directions?to={la}%2C{lo}" target="_blank" rel="noopener">Route hierher</a></p>
@@ -1078,7 +1081,7 @@ def measures_table():
     tot = (f'<tr><th scope="row">Insgesamt bisher<small>{e(STRETCH)}, alle Einbauorte, Stand 2025</small></th>'
            f'<td>{fmt_n(TOTALS["lesesteine"])}</td><td>{fmt_n(TOTALS["kies"])}</td><td>{fmt_n(TOTALS["feldsteine"])}</td></tr>')
     return f'''<section class="blk" id="bilanz" aria-labelledby="h-bil">
-    <h2 id="h-bil">{icon("info")}Was FUN e.V. eingebracht hat</h2>
+    <h2 id="h-bil">Was FUN e.V. eingebracht hat</h2>
     <p>Diese Orte entlang des Pfads hat FUN e.V. mit Steinen und Kies aufgewertet. Die Zahlen in der
     untersten Zeile umfassen alle Einbauorte seit Beginn der Arbeiten.</p>
     <div class="tbl-wrap" tabindex="0" role="region" aria-label="Tabelle der Maßnahmen">
@@ -1115,34 +1118,34 @@ def topic_page(t):
   <p class="lead">{e(t["intro"])}</p>
 
   <section class="blk" aria-labelledby="h-info">
-    <h2 id="h-info">{icon("info")}Das sollten Sie wissen</h2>
+    <h2 id="h-info">Das sollten Sie wissen</h2>
     {main}
   </section>
 
   {measures_table() if t["slug"] == "kiesbett" else ""}
 
   <section class="blk why" aria-labelledby="h-why">
-    <h2 id="h-why">{icon("heart")}Warum ist das wichtig?</h2>
+    <h2 id="h-why">Warum ist das wichtig?</h2>
     <p>{e(t["why"])}</p>
   </section>
 
   {species_html(t)}
 
   <aside class="blk fact" aria-labelledby="h-fact">
-    <h2 id="h-fact">{icon("bulb")}Wussten Sie schon?</h2>
+    <h2 id="h-fact">Wussten Sie schon?</h2>
     <p class="fact-t">{e(t["fact"])}</p>
   </aside>
 
   {gallery_html(t)}
 
   <section class="blk" aria-labelledby="h-map">
-    <h2 id="h-map">{icon("pin")}{map_title}</h2>
+    <h2 id="h-map">{map_title}</h2>
     {map_box(related=t["stations"])}
     {where}
   </section>
 
   <section class="blk" aria-labelledby="h-more">
-    <h2 id="h-more">{icon("leaf")}Weitere Themen</h2>
+    <h2 id="h-more">Weitere Themen</h2>
     {tcards(others)}
   </section>
 
@@ -1180,17 +1183,27 @@ def path_map(active=None, rel=()):
     return "".join(out)
 
 
+WARN_PICTO = ('<svg class="warn-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
+              '<circle cx="32" cy="32" r="29" fill="#fff"/>'
+              '<circle cx="32" cy="15.5" r="4.6" fill="#18221C"/>'
+              '<path d="M26.5 22.5h11l4.2 10.2-3.3 1.4-2.9-6.2V41h-8V27.9l-2.9 6.2-3.3-1.4z" fill="#18221C"/>'
+              '<path d="M10 41.5c3.7-2.8 7.3-2.8 11 0s7.3 2.8 11 0 7.3-2.8 11 0 7.3 2.8 11 0" fill="none" stroke="#22606E" stroke-width="3.4" stroke-linecap="round"/>'
+              '<path d="M13 49.5c3.2-2.4 6.3-2.4 9.5 0s6.3 2.4 9.5 0 6.3-2.4 9.5 0 6.3 2.4 9.5 0" fill="none" stroke="#22606E" stroke-width="3.4" stroke-linecap="round"/>'
+              '<circle cx="32" cy="32" r="27" fill="none" stroke="#B3261E" stroke-width="5.5"/>'
+              '<path d="M13 13l38 38" stroke="#B3261E" stroke-width="5.5" stroke-linecap="round"/></svg>')
+
+
 def warn_box():
     months = ",".join(str(m) for m in SPAWN_MONTHS)
-    picto = "".join(f'<span class="no" title="{t}">{c}</span>'
-                    for c, t in [("🚶", "Menschen"), ("🐕", "Hunde"), ("🐎", "Pferde")])
+    who = "".join(f"<li>{w}</li>" for w in ("Menschen", "Hunde", "Pferde"))
     return f'''<aside class="warn" aria-labelledby="h-warn" data-months="{months}">
-    <div class="warn-pic" aria-hidden="true">{picto}</div>
+    {WARN_PICTO}
     <div class="warn-t">
-      <p class="warn-k">Wichtig · {SPAWN_TEXT}<span class="warn-now" hidden> · jetzt!</span></p>
-      <h2 id="h-warn">Bitte das Wasser nicht betreten!</h2>
+      <p class="warn-k">Laichzeit · {SPAWN_TEXT}<span class="warn-now" hidden> · gerade jetzt</span></p>
+      <h2 id="h-warn">Bitte das Wasser nicht betreten</h2>
       <p>In der Hauptlaichzeit der Forellen und bis zum Schlupf im Frühjahr liegen die Eier nur
-      wenige Zentimeter tief im Kies. Jeder Tritt kann sie zerstören. Das gilt für <strong>Menschen, Hunde und Pferde</strong>.</p>
+      wenige Zentimeter tief im Kies. Jeder Tritt kann sie zerstören.</p>
+      <ul class="warn-who" aria-label="Das gilt für">{who}</ul>
     </div>
   </aside>'''
 
@@ -1231,10 +1244,10 @@ def gallery_size():
 
 def home_page():
     cards = "".join(
-        f'<li><a class="scard" href="{s["slug"]}.html"><span class="scard-img">'
-        f'<img src="{img(s["slug"] + "-0")}" alt="" loading="lazy" width="1200" height="800">'
-        f'<span class="num">{s["nr"]}</span></span><span class="scard-t"><strong>{e(s["title"])}</strong>'
-        f'<small>{e(s["short"])} · Maßnahme {s["year"]}</small></span></a></li>'
+        f'<li><a class="srow" href="{s["slug"]}.html"><span class="srow-n" aria-hidden="true">{s["nr"]}</span>'
+        f'<span class="srow-t"><small>Maßnahme {s["year"]}</small><strong>{e(s["title"])}</strong>'
+        f'<span>{e(s["short"])}</span></span>'
+        f'<img src="{img(s["slug"] + "-0")}" alt="" loading="lazy" width="1200" height="800"></a></li>'
         for s in STATIONS)
     total = TOTALS["lesesteine"] + TOTALS["kies"] + TOTALS["feldsteine"]
     return head(f"{SITE} – Digitaler Naturlehrpfad an der Este",
@@ -1266,7 +1279,7 @@ def home_page():
   </section>
 
   <section class="blk" aria-labelledby="h-how">
-    <h2 id="h-how">{icon("info")}So funktioniert der Pfad</h2>
+    <h2 id="h-how">So funktioniert der Pfad</h2>
     <ol class="steps">
       <li><strong>QR-Code scannen</strong><span>An jeder Station finden Sie eine Tafel mit QR-Code.</span></li>
       <li><strong>Seite öffnet sich</strong><span>Ohne App, ohne Anmeldung – direkt im Browser.</span></li>
@@ -1276,32 +1289,32 @@ def home_page():
   </section>
 
   <section class="blk" id="stationen" aria-labelledby="h-st">
-    <h2 id="h-st">{icon("pin")}Die Stationen</h2>
+    <h2 id="h-st">Die Stationen</h2>
     <p>An diesen vier Orten hat FUN e.V. Steine und Kies in die Este eingebracht. Jede Station hat ihre eigene Besonderheit.</p>
     {map_box()}
-    <ul class="scards">{cards}</ul>
+    <ol class="stlist">{cards}</ol>
   </section>
 
   <section class="blk tally" aria-labelledby="h-tally">
-    <h2 id="h-tally">{icon("heart")}Was FUN e.V. für die Este tut</h2>
+    <h2 id="h-tally">Was FUN e.V. für die Este tut</h2>
     <p>Auf 16 Kilometern Este, von Cordshagen bis Perlbach, bringen die Ehrenamtlichen seit Jahren
     Steine und Kies in den Fluss, damit Forellen wieder Laichplätze finden. Bisher eingebracht:</p>
     <dl class="tally-row">
       <div><dt>Lesesteine</dt><dd>{fmt_t(TOTALS["lesesteine"])}</dd></div>
-      <div><dt>Kies 8–32 mm</dt><dd>{fmt_t(TOTALS["kies"])}</dd></div>
+      <div><dt>Kies</dt><dd>{fmt_t(TOTALS["kies"])}</dd></div>
       <div><dt>Feldsteine</dt><dd>{fmt_t(TOTALS["feldsteine"])}</dd></div>
     </dl>
     <p>Zusammen rund <strong>{fmt_t(total)}</strong> Material, Stand 2025. <a href="kiesbett.html#bilanz">Mehr zu den Kiesbetten →</a></p>
   </section>
 
   <section class="blk" id="themen" aria-labelledby="h-th">
-    <h2 id="h-th">{icon("leaf")}Tiere, Pflanzen und Themen</h2>
+    <h2 id="h-th">Tiere, Pflanzen und Themen</h2>
     <p>Allgemeine Informationen, die Ihnen an mehreren Stationen begegnen:</p>
     {tcards(TOPICS)}
   </section>
 
   <section class="blk why" aria-labelledby="h-rules">
-    <h2 id="h-rules">{icon("heart")}Bitte beachten Sie</h2>
+    <h2 id="h-rules">Bitte beachten Sie</h2>
     <ul class="rules">
       <li>Bleiben Sie auf den Wegen und schonen Sie die Uferböschungen.</li>
       <li><strong>Von {SPAWN_TEXT} das Wasser nicht betreten</strong> – weder Menschen noch Hunde oder Pferde.</li>
@@ -1312,7 +1325,7 @@ def home_page():
   </section>
 
   <section class="blk offline" aria-labelledby="h-off">
-    <h2 id="h-off">{icon("download")}Für unterwegs speichern</h2>
+    <h2 id="h-off">Für unterwegs speichern</h2>
     <p>Am Fluss ist der Handyempfang manchmal schwach. Alle Seiten werden deshalb beim ersten Besuch automatisch auf Ihrem Gerät gespeichert und funktionieren danach auch ohne Internet.</p>
     <p>Die Bildergalerien können Sie zusätzlich speichern (ca. {gallery_size()}):</p>
     <button class="btn" type="button" id="save-gallery" data-urls="{e(json.dumps(gallery_files()))}">Alle Bilder speichern</button>
@@ -1321,12 +1334,12 @@ def home_page():
   </section>
 
   <section class="blk about" aria-labelledby="h-about">
-    <h2 id="h-about">{icon("info")}Über dieses Projekt</h2>
+    <h2 id="h-about">Über dieses Projekt</h2>
     <p>{e(CREDIT_LONG)}</p>
   </section>
 
   <section class="blk follow" aria-labelledby="h-follow">
-    <h2 id="h-follow">{icon("heart")}Aktuelles von der Este</h2>
+    <h2 id="h-follow">Aktuelles von der Este</h2>
     <p>Neuigkeiten, Naturbeobachtungen und Termine zur Gewässerpflege finden Sie bei {e(ORG)}:</p>
     {social_links("social social-big", long=True)}
   </section>
@@ -1375,6 +1388,8 @@ DATENSCHUTZ = '''<div class="blk todo"><p><strong>Platzhalter:</strong> Vor der 
 <p>Diese Website verlinkt auf Instagram (Meta Platforms Ireland Ltd.) und Facebook (Meta Platforms Ireland Ltd.). Es handelt sich um einfache Links, es werden keine Inhalte eingebettet. Daten werden erst übertragen, wenn Sie einen Link anklicken und die jeweilige Plattform aufrufen; dort gelten deren Datenschutzbestimmungen.</p></section>
 <section class="blk"><h2>Offline-Speicherung</h2>
 <p>Damit der Pfad auch ohne Handyempfang funktioniert, speichert Ihr Browser die Seiten, Bilder und bereits angesehene Kartenausschnitte lokal auf Ihrem Gerät (Service Worker / Cache Storage). Dabei werden keine Daten an uns übertragen. Sie können den Speicher jederzeit über die Browsereinstellungen („Websitedaten löschen“) entfernen.</p></section>
+<section class="blk"><h2>Schriften</h2>
+<p>Die verwendeten Schriften liegen auf diesem Server. Es wird keine Verbindung zu Schriftanbietern wie Google Fonts aufgebaut.</p></section>
 <section class="blk"><h2>Keine Cookies, kein Tracking</h2>
 <p>Diese Website verwendet keine Cookies und keine Analyse-Werkzeuge. Lediglich die gewählte Schriftgröße wird – falls geändert – im lokalen Speicher Ihres Browsers abgelegt und nicht übertragen.</p></section>
 <section class="blk"><h2>Ihre Rechte</h2><p>[Auskunft, Berichtigung, Löschung, Beschwerderecht usw. ergänzen]</p></section>'''
@@ -1392,7 +1407,7 @@ def write_manifest():
         "start_url": "./index.html",
         "scope": "./",
         "display": "standalone",
-        "background_color": "#F5F6F1",
+        "background_color": "#F4F1E8",
         "theme_color": "#1F4D3A",
         "icons": [
             {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
@@ -1407,6 +1422,7 @@ def write_sw():
     pages = (["index.html"] + [f'{s["slug"]}.html' for s in STATIONS + TOPICS]
              + ["impressum.html", "datenschutz.html", "404.html"])
     files = ["css/style.css", "js/main.js", "js/map.js", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css",
+             "vendor/fonts/atkinson-hyperlegible-next.woff2", "vendor/fonts/newsreader.woff2",
              "manifest.webmanifest", "assets/logo.svg", "assets/icon-192.png", "assets/apple-touch-icon.png",
              img("hero")] + [img(f'{s["slug"]}-0') for s in STATIONS + TOPICS]
     precache = ["./"] + pages + files
