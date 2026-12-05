@@ -146,11 +146,11 @@ STATIONS = [
     dict(
         slug="station-4", badge="Springkraut", pic="springkraut",
         title="Steinwehr",
-        short="Das Japanische Springkraut",
+        short="Das Drüsige Springkraut",
         year=2019, amounts=(480, 28, 15),
         lat="53.346694", lon="9.726222",     # 53°20'48.1"N 9°43'34.4"E
         topics=["springkraut", "kiesbett"],
-        special_title="Besonderheit: Japanisches Springkraut",
+        special_title="Besonderheit: Drüsiges Springkraut",
         special="Am Ufer wächst hier das eingewanderte Springkraut in dichten Beständen. Im Sommer "
                 "summen Hummeln und Bienen um die rosa Blüten – doch die Pflanze verdrängt "
                 "heimische Arten und lässt die Ufer im Winter kahl zurück.",
@@ -341,13 +341,14 @@ TOPICS = [
     ),
     dict(
         slug="springkraut", pic="springkraut",
-        title="Das Problem des Japanischen Springkrauts",
+        title="Das Problem des Drüsigen Springkrauts",
         short="Eingewandert und durchsetzungsstark",
         stations=[4],
-        intro="Hohe Bestände mit rosa Blüten wirken auf den ersten Blick hübsch. Doch das aus Asien "
-              "eingeschleppte Springkraut breitet sich an der Este stark aus – mit Folgen für "
+        intro="Hohe Bestände mit rosa Blüten wirken auf den ersten Blick hübsch. Doch das aus dem Himalaya "
+              "eingeschleppte Drüsige Springkraut (Impatiens glandulifera), auch Indisches Springkraut "
+              "genannt, breitet sich an der Este stark aus – mit Folgen für "
               "heimische Pflanzen und das Ufer.",
-        facts=[("Herkunft", "Asien"), ("Wuchshöhe", "bis 2,5 m"), ("Bekämpfung", "Juni – Juli")],
+        facts=[("Herkunft", "Himalaya"), ("Wuchshöhe", "bis 2,5 m"), ("Bekämpfung", "Juni – Juli")],
         main=[
             ("Wie es sich ausbreitet",
              "Eine einzige Pflanze bildet weit über tausend Samen. Die reifen Kapseln platzen bei "
@@ -383,6 +384,75 @@ for _t in TOPICS:
 
 # Frühere Adressen → neue Seiten (Weiterleitungen, falls alte Links/QR-Codes kursieren)
 REDIRECTS = {"laichplatz-forelle.html": "forelle.html", "renaturierung.html": "station-3.html"}
+
+
+# ---------------------------------------------------------------------------
+# FOTOS je Seite: (Schlüssel aus tools/bilder.json, Bildunterschrift = Alternativtext)
+# Erstes Foto = Titelbild, weitere = Galerie. Fehlt ein Foto, wird es einfach weggelassen.
+# Bildunterschriften beschreiben nur, was zu sehen ist – Orte nur, wenn die Quelle sie nennt.
+# ---------------------------------------------------------------------------
+HOME_HERO = ("este-boetersheim", "Die Este bei Bötersheim: ein schmaler Fluss zwischen dichtem Grün")
+PAGE_PHOTOS = {
+    "station-1": [
+        ("este-langeloh", "Die Este bei Langeloh: Totholz und Steine im flachen Wasser"),
+        ("totholz-bach", "Umgestürzte Stämme lenken die Strömung eines Waldbachs"),
+        ("totholz-ast", "Ein abgestorbener Ast ragt aus dem Wasser"),
+        ("kies-unterwasser", "Klares Wasser über einem kiesigen Flussbett"),
+    ],
+    "station-2": [
+        ("este-butterbergbruecke", "Die Butterbergbrücke über die Este bei Bötersheim"),
+        ("eisvogel-ast", "Ein Eisvogel sitzt auf einem Ast"),
+        ("eisvogel-fisch", "Eisvogel mit erbeutetem Fisch im Schnabel"),
+        ("este-boetersheim", "Die Este bei Bötersheim"),
+    ],
+    "station-3": [
+        ("forelle-kies", "Eine Bachforelle steht über dem Kiesgrund eines Bachs"),
+        ("kies-unterwasser", "Sauberer Kies mit vielen Lücken: ideal zum Laichen"),
+        ("totholz-bach", "Totholz im Bach schafft ruhige und schnelle Bereiche"),
+        ("forelle-unterwasser", "Bachforelle unter Wasser"),
+    ],
+    "station-4": [
+        ("springkraut-hummel-2", "Eine Hummel an der Blüte des Drüsigen Springkrauts"),
+        ("springkraut-blueten-hell", "Blüten des Drüsigen Springkrauts"),
+        ("springkraut-stengel", "Typisch: gezähnte Blätter und rötliche, dicke Stängel"),
+        ("este-hollenstedt", "Die Este bei Hollenstedt"),
+    ],
+    "kiesbett": [
+        ("kies-unterwasser", "Klares Wasser strömt über ein kiesiges Flussbett"),
+        ("este-hollenstedt", "Flach überströmter Kies in der Este bei Hollenstedt"),
+        ("kies-renaturierung", "Ein renaturierter Fluss mit eingebrachten Steinen (Schweiz)"),
+        ("forelle-kies", "Eine Bachforelle über dem Kiesgrund"),
+    ],
+    "forelle": [
+        ("forelle-unterwasser", "Bachforelle mit ihren typischen dunklen und roten Punkten"),
+        ("forelle-kies", "Gut getarnt: eine Bachforelle über dem Kiesgrund"),
+        ("forelle-kopf", "Nahaufnahme vom Kopf einer Bachforelle"),
+        ("kies-unterwasser", "In solchem Kies legen Forellen ihre Eier ab"),
+    ],
+    "fischotter": [
+        ("otter-schwimmend", "Ein Fischotter schwimmt – nur Kopf und Rücken schauen heraus"),
+        ("otter-ufer", "Fischotter am Ufer"),
+        ("otter-ufer-2", "Fischotter auf einem Grasbüschel im Wasser"),
+    ],
+    "eisvogel": [
+        ("eisvogel-ast", "Ein Eisvogel auf seiner Sitzwarte"),
+        ("eisvogel-fisch", "Erfolgreiche Jagd: Eisvogel mit Fisch"),
+        ("eisvogel-flug", "Pfeilschnell dicht über dem Wasser"),
+        ("eisvogel-fluegel", "Eisvogel mit ausgebreiteten Flügeln"),
+    ],
+    "totholz": [
+        ("totholz-bach", "Umgestürzte Stämme in einem naturnahen Bach"),
+        ("totholz-ast", "Ein abgestorbener Baum liegt im Wasser"),
+        ("totholz-auwald", "Totholz im Auwald am Bach"),
+        ("este-langeloh", "Auch in der Este bei Langeloh liegt Totholz"),
+    ],
+    "springkraut": [
+        ("springkraut-hummel", "Hummel an den Blüten des Drüsigen Springkrauts"),
+        ("springkraut-bluete-hummel", "Eine Hummel krabbelt in die Blüte"),
+        ("springkraut-bluete", "Blüte des Drüsigen Springkrauts"),
+        ("springkraut-stengel", "Gezähnte Blätter und rötliche Stängel"),
+    ],
+}
 
 
 def t_station(nr):
@@ -946,7 +1016,7 @@ FOOT = f'''<footer class="foot">
   <div class="foot-in">
     <p class="foot-brand"><img src="assets/logo.svg" alt="" width="40" height="40"><span><strong>Digitaler Informationspfad Este</strong><br>{CREDIT_SHORT}</span></p>
     <div class="foot-soc"><p>Folgen Sie uns</p>{social_links("social")}</div>
-    <nav aria-label="Rechtliches"><a href="index.html">Startseite</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <nav aria-label="Rechtliches"><a href="index.html">Startseite</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="bildnachweise.html">Bildnachweise</a></nav>
   </div>
 </footer>
 <script src="js/main.js" defer></script>
@@ -1404,6 +1474,7 @@ def redirect_page(target):
 
 
 def simple_page(slug, title, body):
+    _USED.clear()
     return head(f"{title} – {SITE}", f"{title} des Digitalen Informationspfads Este.") + f'''<main id="inhalt" class="plain">
 <div class="wrap">
   <h1>{e(title)}</h1>
@@ -1421,7 +1492,7 @@ IMPRESSUM = '''<div class="blk todo"><p><strong>Platzhalter:</strong> Vor der Ve
 <p><strong>Vertreten durch:</strong> [Name]</p>
 <p><strong>Kontakt:</strong> [Telefon] · [E-Mail]</p></section>
 <section class="blk"><h2>Verantwortlich für den Inhalt</h2><p>[Name, Anschrift]</p></section>
-<section class="blk"><h2>Bildnachweise</h2><p>[Fotograf*innen / Lizenzen je Bild]</p></section>'''
+<section class="blk"><h2>Bildnachweise</h2><p>Alle Fotos stammen aus Wikimedia Commons und stehen unter freien Lizenzen. Urheber, Lizenz und Link zum Original finden Sie unter jedem Foto, auf jeder Seite im Abschnitt „Bildnachweis“ und gesammelt auf der Seite <a href="bildnachweise.html">Bildnachweise</a>. Logo und Karten-Symbole sind eigene Gestaltungen.</p></section>'''
 
 DATENSCHUTZ = '''<div class="blk todo"><p><strong>Platzhalter:</strong> Vor der Veröffentlichung vollständig ausarbeiten und rechtlich prüfen lassen.</p></div>
 <section class="blk"><h2>Verantwortliche Stelle</h2><p>[Name und Anschrift, siehe Impressum]</p></section>
@@ -1466,7 +1537,7 @@ def write_manifest():
 def write_sw():
     """Erzeugt sw.js: Liste der vorab gespeicherten Dateien + Version (Fingerabdruck aller Dateien)."""
     pages = (["index.html"] + [f'{s["slug"]}.html' for s in STATIONS + TOPICS]
-             + ["impressum.html", "datenschutz.html", "404.html"])
+             + ["impressum.html", "datenschutz.html", "bildnachweise.html", "404.html"])
     files = ["css/style.css", "js/main.js", "js/map.js", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css",
              "vendor/fonts/atkinson-hyperlegible-next.woff2", "vendor/fonts/newsreader.woff2",
              "manifest.webmanifest", "assets/logo.svg", "assets/icon-192.png", "assets/apple-touch-icon.png",
@@ -1482,6 +1553,25 @@ def write_sw():
     out = tpl.replace("__VERSION__", h.hexdigest()[:10]).replace("__PRECACHE__", json.dumps(precache))
     out = out.replace("WIRD VON build.py AUS sw-template.js ERZEUGT", "AUTOMATISCH ERZEUGT von build.py aus sw-template.js – nicht direkt bearbeiten")
     write("sw.js", out)
+
+
+def credits_page():
+    """Alle Fotos der Website mit Bildtitel, Quelle, Urheber, Lizenz und Link."""
+    _USED.clear()
+    where = {}
+    for o in [dict(slug="index", title="Startseite")] + STATIONS + TOPICS:
+        keys = [HOME_HERO[0]] if o["slug"] == "index" and HOME_HERO[0] in PHOTOS else [k for k, _ in photos_of(o)]
+        for k in keys:
+            where.setdefault(k, []).append(f'<a href="{o["slug"]}.html">{e(o["title"])}</a>')
+    for k in where:
+        use(k)
+    lst = credits_html().replace('<h2 id="h-cr">Bildnachweis</h2>', '<h2 id="h-cr">Alle Fotos</h2>')
+    for k, pages in where.items():
+        lst = lst.replace(f'<p class="cr-t">{e(PHOTOS[k]["object"])}</p>',
+                          f'<p class="cr-t">{e(PHOTOS[k]["object"])}</p><p class="cr-where">Verwendet auf: {", ".join(pages)}</p>', 1)
+    body = ('<p class="lead">Diese Website verwendet ausschließlich Fotos, die frei genutzt werden dürfen. '
+            'Die Lizenzangaben wurden automatisch über die Schnittstelle von Wikimedia Commons übernommen.</p>' + lst)
+    return simple_page("bildnachweise", "Bildnachweise", body)
 
 
 def write(name, content):
@@ -1501,6 +1591,7 @@ if __name__ == "__main__":
         write(old, redirect_page(new))
     write("impressum.html", simple_page("impressum", "Impressum", IMPRESSUM))
     write("datenschutz.html", simple_page("datenschutz", "Datenschutz", DATENSCHUTZ))
+    write("bildnachweise.html", credits_page())
     write("404.html", simple_page("404", "Seite nicht gefunden", NOT_FOUND))
     write(".nojekyll", "")
     write_manifest()

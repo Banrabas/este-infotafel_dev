@@ -441,6 +441,7 @@ strong { font-weight: 700; }
 .cr-list > li { counter-increment: cr; padding: 1rem 0 1rem 2.2rem; border-top: 1px solid var(--line); position: relative; font-size: .9rem; }
 .cr-list > li::before { content: counter(cr); position: absolute; left: 0; top: .95rem; font-family: var(--serif); font-size: 1.4rem; line-height: 1; color: var(--clay); }
 .cr-t { margin: 0 0 .4rem !important; font-weight: 700; color: var(--head); overflow-wrap: anywhere; }
+.cr-where { margin: -.2rem 0 .45rem !important; font-size: .85rem; color: var(--ink-2); }
 .cr-list dl { display: grid; grid-template-columns: max-content 1fr; gap: .15rem .9rem; margin: 0; }
 .cr-list dl div { display: contents; }
 .cr-list dt { color: var(--ink-2); }
