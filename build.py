@@ -4,11 +4,11 @@ Erzeugt die komplette statische Website „Digitaler Informationspfad Este“.
 
     python3 build.py
 
-Alle Texte stehen in den Listen STATIONS (Orte) und TOPICS (Themen) weiter unten. Nach einer Änderung
+Alle Texte stehen in der Liste STATIONS weiter unten. Nach einer Änderung
 das Skript erneut ausführen – alle HTML-Seiten werden neu geschrieben.
 Die HTML-Dateien können aber auch direkt bearbeitet werden.
 
-Eigene Fotos:  Dateien in assets/ ersetzen (z. B. assets/station-1-0.jpg oder assets/kiesbett-0.jpg)
+Eigene Fotos:  Dateien in assets/ ersetzen (z. B. assets/kiesbett-0.jpg)
 und unten IMG_EXT = "jpg" setzen. Mit MAKE_PLACEHOLDERS = False werden
 die gezeichneten Platzhalter nicht mehr erzeugt.
 """
@@ -41,397 +41,270 @@ SOCIAL = [
     ("facebook", "Facebook", "FUN e.V. – Fliegenfischer und Naturschutzgemeinschaft Nordheide",
      "https://www.facebook.com/fliegenfischerundnaturschutznordheide"),
 ]
-
 IMG_EXT = "svg"            # nach dem Einsetzen echter Fotos: "jpg" oder "webp"
 MAKE_PLACEHOLDERS = True   # False, sobald echte Fotos in assets/ liegen
 
 # ---------------------------------------------------------------------------
-# STATIONEN = Orte entlang der Este, an denen FUN e.V. Maßnahmen umgesetzt hat.
-# Sie sind Ziel der QR-Codes (station-1.html … station-4.html) und stehen auf der Karte.
-# Mengen in Tonnen laut Aufstellung FUN e.V. „Eingebrachtes Material in die Este“.
-# Texte sind teilweise Platzhalter – vor Veröffentlichung fachlich prüfen lassen.
-# Artengruppen: fisch, insekt, vogel, pflanze, krebs, pilz, saeuger, sonstige
+# INHALTE (Platzhaltertexte – vor Veröffentlichung fachlich prüfen lassen)
+# Artengruppen: fisch, insekt, vogel, pflanze, krebs, pilz, sonstige
+# lat/lon: Dezimalgrad (WGS84). AKTUELL PLATZHALTER – vor Ort einmessen und ersetzen.
+# Leer lassen = Station erscheint nicht auf der interaktiven Karte.
 # ---------------------------------------------------------------------------
 STATIONS = [
     dict(
-        slug="station-1", pic="totholz",
-        title="Kakenstorf West",
-        short="Kiesbett und Totholz",
-        year=2020, amounts=(320, 155, 30),   # Lesesteine, Kies, Feldsteine (t)
-        lat="53.308750", lon="9.752361",     # 53°18'31.5"N 9°45'08.5"E
-        topics=["totholz", "kiesbett"],
-        special_title="Besonderheit: Totholz",
-        special="An diesem Abschnitt liegen Stämme und Äste im Wasser. Sie bremsen die Strömung, "
-                "schaffen tiefe Kolke und bieten Fischen Verstecke. Gemeinsam mit dem neuen Kiesbett "
-                "entsteht so ein besonders abwechslungsreicher Flussabschnitt.",
-        intro="Westlich von Kakenstorf hat FUN e.V. im Jahr 2020 Steine und Kies in die Este "
-              "eingebracht. Wo der Fluss vorher gleichförmig dahinfloss, wechseln sich heute "
-              "schnelle und ruhige Bereiche ab.",
-        main=[
-            ("Die Maßnahme im Detail",
-             "320 Tonnen gesiebte Lesesteine bilden die stabile Grundlage, 155 Tonnen Kies in der "
-             "Körnung 8–32 mm dienen als Laichplatz, 30 Tonnen große Feldsteine lenken die "
-             "Strömung. [Platzhalter: Details der Maßnahme ergänzen.]"),
-            ("Was sich seitdem verändert hat",
-             "Strömung, Kies und Totholz arbeiten zusammen: Das Wasser hält den Kies sauber, das "
-             "Holz schafft Ruhezonen. Davon profitieren Forellen, Insektenlarven und Eisvogel. "
-             "[Platzhalter: Beobachtungen seit 2020 ergänzen.]"),
-        ],
-        why="Solche Abschnitte sind für die Este besonders wertvoll, weil hier auf engem Raum "
-            "viele Lebensräume nebeneinander liegen. Je vielfältiger ein Fluss ist, desto mehr "
-            "Arten finden darin ihren Platz.",
-        species=[("Bachforelle", "fisch"), ("Groppe", "fisch"), ("Köcherfliegenlarve", "insekt"),
-                 ("Holzkäfer", "insekt"), ("Baumpilze", "pilz"), ("Schwarz-Erle", "pflanze")],
-        gallery=["Ein Stamm im Wasser lenkt die Strömung.",
-                 "Baumpilze zersetzen das Holz langsam.",
-                 "Moose und Algen überziehen das feuchte Holz."],
-    ),
-    dict(
-        slug="station-2", pic="eisvogel",
-        title="Butterbergbrücke",
-        short="Hier brütet der Eisvogel",
-        year=2017, amounts=(835, 85, 80),
-        lat="53.329417", lon="9.739250",     # 53°19'45.9"N 9°44'21.3"E
-        topics=["eisvogel", "kiesbett"],
-        special_title="Besonderheit: Brutplatz des Eisvogels",
-        special="In der Nähe brütet der Eisvogel in einer steilen Uferwand. Er ist streng geschützt "
-                "und reagiert empfindlich auf Störungen. Bitte halten Sie Abstand zum Ufer, bleiben "
-                "Sie auf dem Weg und beobachten Sie ihn leise aus der Entfernung.",
-        intro="Oberhalb der Butterbergbrücke fand 2017 die bisher größte Maßnahme an diesem "
-              "Abschnitt statt. Fast 1.000 Tonnen Steine und Kies geben der Este hier wieder "
-              "Struktur – und der Eisvogel findet reichlich Nahrung.",
-        main=[
-            ("Die Maßnahme im Detail",
-             "835 Tonnen gesiebte Lesesteine, 85 Tonnen Kies (8–32 mm) und 80 Tonnen große "
-             "Feldsteine wurden oberhalb der Brücke eingebracht. [Platzhalter: Details ergänzen.]"),
-            ("Warum der Eisvogel hier lebt",
-             "Klares Wasser, viele kleine Fische und steile Ufer zum Graben seiner Brutröhre: "
-             "Genau das findet der Eisvogel an diesem Abschnitt. Achten Sie auf einen hohen Pfiff "
-             "und einen blauen Blitz dicht über dem Wasser."),
-        ],
-        why="Der Eisvogel zeigt an, dass ein Gewässer sauber und fischreich ist. Dass er hier "
-            "brütet, ist ein schönes Zeichen dafür, dass die Maßnahmen wirken.",
-        species=[("Eisvogel", "vogel"), ("Gebirgsstelze", "vogel"), ("Elritze", "fisch"),
-                 ("Bachforelle", "fisch"), ("Gebänderte Prachtlibelle", "insekt"),
-                 ("Silber-Weide", "pflanze")],
-        gallery=["Auf der Sitzwarte: geduldig auf Beute warten.",
-                 "Sturzflug: Mit angelegten Flügeln geht es ins Wasser.",
-                 "Steile Uferwände sind ideale Brutplätze."],
-    ),
-    dict(
-        slug="station-3", pic="renaturierung",
-        title="Seggernwisch",
-        short="Hauptlaichplatz der Forelle",
-        year=2018, amounts=(580, 62, 38),
-        lat="53.341972", lon="9.724444",     # 53°20'31.1"N 9°43'28.0"E
-        topics=["forelle", "kiesbett", "totholz"],
-        special_title="Besonderheit: Hauptlaichplatz der Forelle",
-        special="Hier liegt das wichtigste Laichgebiet der Forellen an diesem Abschnitt der Este. "
-                "Kiesbetten und Totholz zeigen, wie eine gelungene Renaturierung aussieht. "
-                "Von Oktober bis April liegen die Eier im Kies – bitte betreten Sie das Wasser nicht.",
-        intro="An der Seggernwisch sieht man besonders gut, was Renaturierung bedeutet: Neue "
-              "Kiesbetten, Totholz und abwechslungsreiche Strömung machen den Fluss wieder "
-              "zur Kinderstube der Forelle.",
-        main=[
-            ("Die Maßnahme im Detail",
-             "2018 wurden 580 Tonnen gesiebte Lesesteine, 62 Tonnen Kies (8–32 mm) und 38 Tonnen "
-             "große Feldsteine eingebracht. Dazu kommt Totholz, das die Strömung lenkt. "
-             "[Platzhalter: Details der Maßnahme ergänzen.]"),
-            ("Die Kinderstube der Forelle",
-             "Im Herbst schlagen die Forellenweibchen hier flache Gruben in den Kies und legen "
-             "ihre Eier ab. Das sauerstoffreiche Wasser strömt durch die Lücken zwischen den "
-             "Steinen und versorgt die Eier bis zum Schlupf im Frühjahr."),
-        ],
-        why="Ohne geeignete Laichplätze kann sich die Forelle nicht vermehren. Dieser Abschnitt "
-            "ist deshalb für den Forellenbestand der gesamten Este von großer Bedeutung.",
-        species=[("Bachforelle", "fisch"), ("Meerforelle", "fisch"), ("Groppe", "fisch"),
-                 ("Eintagsfliegenlarve", "insekt"), ("Köcherfliegenlarve", "insekt"),
-                 ("Flutender Hahnenfuß", "pflanze"), ("Schwarz-Erle", "pflanze")],
-        gallery=["Vorher und nachher: aus einem begradigten Graben wird wieder ein gewundener Fluss.",
-                 "Neu eingebrachter Kies bietet Forellen Laichplätze.",
-                 "Junge Erlen sichern das Ufer und spenden später Schatten."],
-    ),
-    dict(
-        slug="station-4", pic="springkraut",
-        title="Steinwehr",
-        short="Das Japanische Springkraut",
-        year=2019, amounts=(480, 28, 15),
-        lat="53.346694", lon="9.726222",     # 53°20'48.1"N 9°43'34.4"E
-        topics=["springkraut", "kiesbett"],
-        special_title="Besonderheit: Japanisches Springkraut",
-        special="Am Ufer wächst hier das eingewanderte Springkraut in dichten Beständen. Im Sommer "
-                "summen Hummeln und Bienen um die rosa Blüten – doch die Pflanze verdrängt "
-                "heimische Arten und lässt die Ufer im Winter kahl zurück.",
-        intro="Am Steinwehr wurde die Este 2019 mit Steinen und Kies aufgewertet. Gleichzeitig "
-              "zeigt dieser Ort ein Problem vieler Flussufer: das eingewanderte Springkraut.",
-        main=[
-            ("Die Maßnahme im Detail",
-             "480 Tonnen gesiebte Lesesteine, 28 Tonnen Kies (8–32 mm) und 15 Tonnen große "
-             "Feldsteine wurden 2019 eingebracht. [Platzhalter: Details ergänzen.]"),
-            ("Das Springkraut am Ufer",
-             "Das Springkraut wächst sehr schnell und bildet dichte Bestände. Wirksam ist das "
-             "Ausreißen vor der Samenreife im Juni und Juli – mehrere Jahre hintereinander."),
-        ],
-        why="Gesunde Ufer mit heimischen Pflanzen schützen vor Abtrag bei Hochwasser und bieten "
-            "Insekten über das ganze Jahr Nahrung. Deshalb wird das Springkraut hier im Blick behalten.",
-        species=[("Springkraut (eingewandert)", "pflanze"), ("Echtes Mädesüß", "pflanze"),
-                 ("Blutweiderich", "pflanze"), ("Hummeln", "insekt"), ("Wildbienen", "insekt"),
-                 ("Bachforelle", "fisch")],
-        gallery=["Hummeln an den Blüten des Springkrauts.",
-                 "Dichte Bestände verdrängen heimische Pflanzen am Ufer.",
-                 "Gemeinsam aktiv: Ausreißen vor der Samenreife."],
-    ),
-]
-
-# Kiesbett-Bilanz (Aufstellung FUN e.V., Stand 2025). Nur die für den Pfad relevanten Orte;
-# station = Nummer der Station (oder None).
-MEASURES = [
-    ("Butterbergbrücke unterhalb", 2014, 160, None, 60, None),
-    ("Butterbergbrücke oberhalb", 2017, 835, 85, 80, 2),
-    ("Seggernwisch", 2018, 580, 62, 38, 3),
-    ("Steinwehr", 2019, 480, 28, 15, 4),
-    ("Kakenstorf West", 2020, 320, 155, 30, 1),
-]
-TOTALS = dict(lesesteine=5290, kies=1190, feldsteine=346)   # insgesamt bisher, ganze Strecke
-STRETCH = "Von Cordshagen bis Perlbach – 16 km Este"
-
-# ---------------------------------------------------------------------------
-# THEMEN = allgemeine Informationen; von Stationen und Startseite verlinkt.
-# stations = Nummern der Stationen, an denen man das Thema sieht (auf der Karte orange markiert).
-# ---------------------------------------------------------------------------
-TOPICS = [
-    dict(
-        slug="kiesbett", pic="kiesbett",
-        title="Kiesbetten",
+        slug="kiesbett",
+        title="Kiesbett",
         short="Die Kinderstube unter Wasser",
-        stations=[1, 2, 3, 4],
-        intro="Seit Jahren bringt FUN e.V. Steine und Kies in die Este ein. So entstehen wieder "
-              "Kiesbetten – der Lebensraum, den Forellen und viele Kleintiere dringend brauchen.",
-        facts=[("Laichkies", "8–32 mm"), ("Strecke", "16 km Este"),
-               ("Bisher eingebracht", f"{5290 + 1190 + 346:,} t".replace(",", "."))],
+        intro="Wo die Este über sauberen Kies strömt, plätschert es hörbar. "
+              "Das Kiesbett ist mehr als nur Flussboden: Es ist Filter, Versteck "
+              "und Kinderstube für viele Tiere zugleich.",
+        facts=[("Lebensraum", "Gewässersohle"), ("Korngröße", "ca. 2–64 mm"),
+               ("Größte Gefahr", "Verschlammung")],
         main=[
-            ("Warum Kies in den Fluss?",
-             "Viele Flüsse wurden früher begradigt und ausgebaggert, Sand aus Äckern und Gräben "
-             "hat den Boden verstopft. Natürliche Kiesbetten sind dadurch selten geworden. Mit dem "
-             "Einbringen von Steinen und Kies bekommt die Este ihren steinigen Grund zurück."),
-            ("Drei Materialien, drei Aufgaben",
-             "Gesiebte Lesesteine bilden die stabile Grundlage und schaffen Verstecke. Kies in der "
-             "Körnung 8–32 mm ist der eigentliche Laichkies – genau die Größe, in der Forellen "
-             "ihre Laichgruben schlagen. Große Feldsteine lenken die Strömung, sodass ruhige "
-             "und schnelle Bereiche entstehen."),
+            ("Was ist ein Kiesbett?",
+             "Ein Kiesbett besteht aus gerundeten Steinen, die das Wasser über "
+             "Jahrhunderte aus dem Untergrund gelöst und geformt hat. Zwischen den "
+             "Steinen bleiben Hohlräume, durch die ständig frisches, "
+             "sauerstoffreiches Wasser fließt."),
             ("Leben im Lückensystem",
-             "Zwischen den Steinen strömt sauerstoffreiches Wasser. Dort leben winzige Krebse, "
-             "Würmer und Insektenlarven – und dort entwickeln sich die Eier der Forelle."),
+             "Bis in eine Tiefe von mehreren Dezimetern leben im sogenannten "
+             "Kieslückensystem winzige Krebse, Würmer und Insektenlarven. Sie "
+             "zerkleinern Laub und halten das Wasser sauber."),
+            ("Ein Boden in Bewegung",
+             "Bei Hochwasser wird der Kies umgelagert, feiner Sand wird ausgespült. "
+             "Diese natürliche Dynamik hält das Kiesbett locker und durchlässig."),
         ],
-        why="Ohne lockeren, sauerstoffreichen Kies ersticken Fischeier und Larven. Jedes neue "
-            "Kiesbett ist deshalb ein Baustein für einen gesunden Fluss mit natürlicher "
-            "Fortpflanzung von Forelle, Groppe und Bachneunauge.",
-        species=[("Bachforelle", "fisch"), ("Bachneunauge", "fisch"), ("Groppe", "fisch"),
-                 ("Eintagsfliegenlarve", "insekt"), ("Steinfliegenlarve", "insekt"),
-                 ("Bachflohkrebs", "krebs"), ("Flutender Hahnenfuß", "pflanze")],
-        fact="In einer einzigen Handvoll Flusskies können über hundert winzige Wirbellose leben.",
+        why="Viele Fischarten und Kleinstlebewesen sind auf lockeren, "
+            "sauerstoffreichen Kies angewiesen. Gelangt zu viel Sand und Schlamm aus "
+            "Äckern und Gräben in den Fluss, verstopfen die Lücken – Eier und Larven "
+            "ersticken. Gewässerschutz beginnt deshalb schon am Feldrand.",
+        species=[("Bachforelle", "fisch"), ("Bachneunauge", "fisch"),
+                 ("Groppe", "fisch"), ("Eintagsfliegenlarve", "insekt"),
+                 ("Steinfliegenlarve", "insekt"), ("Bachflohkrebs", "krebs"),
+                 ("Flutender Hahnenfuß", "pflanze")],
+        fact="In einer einzigen Handvoll Flusskies können über hundert winzige "
+             "Wirbellose leben.",
         gallery=["Das Wasser strömt durch die Lücken zwischen den Steinen.",
                  "Querschnitt: Sauerstoff gelangt tief in den Untergrund.",
                  "Flache Kiesbänke bei Niedrigwasser."],
-        warn=True,
+        lat="", lon="",   # Koordinaten folgen
+        # Orte (Seitennamen), an denen man das Thema Kiesbett sieht → werden auf der Karte hervorgehoben
+        also_at=["totholz", "renaturierung"],
     ),
     dict(
-        slug="forelle", pic="forelle",
-        title="Die Forelle",
+        slug="laichplatz-forelle",
+        title="Haupt-Laichplatzgebiet der Forelle",
         short="Hier beginnt neues Leben",
-        stations=[3],
-        intro="Bachforelle und Meerforelle sind die Leitfische der Este. Im Herbst und Winter "
-              "suchen sie sauberen Kies, um ihre Eier abzulegen.",
+        intro="Im Herbst und Winter zieht es die Forellen an diesen Abschnitt der "
+              "Este. Hier finden sie klares, kühles Wasser und Kies in genau der "
+              "richtigen Körnung für ihren Nachwuchs.",
         facts=[("Laichzeit", "Oktober – Januar"), ("Schlupf", "Frühjahr"),
                ("Bitte", "Wasser nicht betreten")],
         main=[
             ("Die Laichgrube",
-             "Das Weibchen schlägt mit kräftigen Schwanzbewegungen eine flache Mulde in den Kies. "
-             "Dort legt es mehrere hundert Eier ab, die vom Männchen befruchtet werden. "
-             "Anschließend wird die Grube wieder mit Kies bedeckt."),
+             "Das Weibchen schlägt mit kräftigen Schwanzbewegungen eine flache Mulde "
+             "in den Kies. Dort legt es mehrere hundert Eier ab, die vom Männchen "
+             "befruchtet werden. Anschließend wird die Grube wieder mit Kies "
+             "bedeckt."),
             ("Monate im Verborgenen",
-             "Die Eier entwickeln sich je nach Wassertemperatur über viele Wochen im Kies. Nach "
-             "dem Schlupf zehren die jungen Fische zunächst von ihrem Dottersack, bevor sie im "
-             "Frühjahr aus dem Kies auftauchen."),
+             "Die Eier entwickeln sich je nach Wassertemperatur über viele Wochen im "
+             "Kies. Nach dem Schlupf zehren die jungen Fische zunächst von ihrem "
+             "Dottersack, bevor sie im Frühjahr aus dem Kies auftauchen."),
             ("Bitte Abstand halten",
-             "Die Gelege liegen nur wenige Zentimeter unter der Kiesoberfläche. Schon ein Tritt "
-             "kann sie zerstören. Betreten Sie zwischen Oktober und April deshalb nicht das "
-             "Wasser – das gilt auch für Hunde und Pferde."),
+             "Die Gelege liegen nur wenige Zentimeter unter der Kiesoberfläche. "
+             "Schon ein Tritt kann sie zerstören. Betreten Sie zwischen Oktober und "
+             "April deshalb nicht das Wasser – das gilt auch für Hunde und Pferde."),
         ],
-        why="Der Bestand der Forelle hängt davon ab, dass sie sich ungestört fortpflanzen kann. "
-            "Geeignete Laichplätze sind selten geworden – jedes Kiesbett zählt.",
-        species=[("Bachforelle", "fisch"), ("Meerforelle", "fisch"), ("Elritze", "fisch"),
-                 ("Groppe", "fisch"), ("Köcherfliegenlarve", "insekt"),
-                 ("Wasserstern", "pflanze"), ("Brunnenkresse", "pflanze")],
-        fact="Forellen kehren zum Laichen oft genau in den Fluss zurück, in dem sie selbst "
-             "geschlüpft sind – sie finden ihn mit ihrem Geruchssinn.",
+        why="Der Bestand der Forelle hängt davon ab, dass sie sich ungestört "
+            "fortpflanzen kann. Geeignete Laichplätze sind selten geworden – dieser "
+            "Abschnitt ist daher für die gesamte Este von großer Bedeutung.",
+        species=[("Bachforelle", "fisch"), ("Meerforelle", "fisch"),
+                 ("Elritze", "fisch"), ("Groppe", "fisch"),
+                 ("Köcherfliegenlarve", "insekt"), ("Wasserstern", "pflanze"),
+                 ("Brunnenkresse", "pflanze")],
+        fact="Forellen kehren zum Laichen oft genau in den Fluss zurück, in dem sie "
+             "selbst geschlüpft sind – sie finden ihn mit ihrem Geruchssinn.",
         gallery=["Eine Bachforelle mit ihren typischen roten Punkten.",
                  "In der Laichgrube entwickeln sich die Eier gut geschützt im Kies.",
                  "Flache, gut überströmte Abschnitte sind ideale Laichplätze."],
-        warn=True,
+        lat="", lon="",   # Koordinaten folgen
     ),
     dict(
-        slug="fischotter", pic="fischotter",
-        title="Der Fischotter",
-        short="Heimlicher Rückkehrer",
-        stations=[],
-        intro="Lange war er aus vielen Regionen verschwunden – heute ist der Fischotter an der "
-              "Este wieder zu Hause. Zu sehen bekommt man ihn selten, seine Spuren aber schon.",
-        facts=[("Länge", "bis 1,3 m mit Schwanz"), ("Aktiv", "vor allem nachts"),
-               ("Schutz", "streng geschützt")],
-        main=[
-            ("Ein Leben am und im Wasser",
-             "Der Fischotter ist ein hervorragender Schwimmer und Taucher. Er jagt Fische, aber "
-             "auch Krebse, Frösche und Insekten. Sein Revier kann sich über viele Kilometer "
-             "Fluss erstrecken."),
-            ("Spuren lesen",
-             "Typisch sind Trittsiegel mit fünf Zehen im Ufermatsch und Kot auf auffälligen "
-             "Steinen oder unter Brücken – Otter markieren damit ihr Revier. Frischer Otterkot "
-             "riecht übrigens nach Fisch und nicht unangenehm."),
-            ("Gefahr auf der Straße",
-             "Die häufigste Todesursache ist der Straßenverkehr: Otter laufen ungern unter "
-             "niedrigen Brücken hindurch und queren dann die Straße. Ottergerechte Brücken mit "
-             "trockenen Bermen helfen."),
-        ],
-        why="Der Fischotter steht an der Spitze der Nahrungskette am Fluss. Wo er dauerhaft lebt, "
-            "ist das Gewässer sauber, fischreich und gut vernetzt.",
-        species=[("Fischotter", "saeuger"), ("Bachforelle", "fisch"), ("Groppe", "fisch"),
-                 ("Edelkrebs", "krebs"), ("Grasfrosch", "sonstige")],
-        fact="Das Fell des Otters ist extrem dicht: Auf einem Quadratzentimeter wachsen zehntausende "
-             "Haare. Eingeschlossene Luft hält ihn auch im kalten Wasser warm.",
-        gallery=["Nur Kopf und Rücken schauen beim Schwimmen aus dem Wasser.",
-                 "Trittsiegel mit fünf Zehen im Ufermatsch.",
-                 "Am Ufer: Der Otter ist vor allem in der Dämmerung unterwegs."],
-    ),
-    dict(
-        slug="eisvogel", pic="eisvogel",
-        title="Der Eisvogel",
-        short="Das blaue Juwel am Ufer",
-        stations=[2],
-        intro="Ein blauer Blitz über dem Wasser: Der Eisvogel ist scheu und schnell, aber an der "
-              "Este zu Hause. Mit etwas Geduld und Ruhe haben Sie Chancen auf eine Begegnung.",
-        facts=[("Größe", "ca. 16 cm"), ("Nahrung", "kleine Fische"), ("Brutzeit", "April – August")],
-        main=[
-            ("Jäger mit Sturzflug",
-             "Von einem Ast über dem Wasser aus beobachtet der Eisvogel seine Beute. Dann stürzt er "
-             "sich kopfüber hinein und fängt kleine Fische von bis zu etwa sieben Zentimetern Länge."),
-            ("Brutröhre in der Uferwand",
-             "Zum Brüten gräbt das Paar eine bis zu einem Meter lange Röhre in steile Lehm- oder "
-             "Sandwände. Natürliche Uferabbrüche sind für ihn daher besonders wertvoll."),
-            ("So erkennen Sie ihn",
-             "Achten Sie auf einen hohen, durchdringenden Pfiff „tiiit“ und einen geraden, "
-             "pfeilschnellen Flug dicht über der Wasseroberfläche."),
-        ],
-        why="Der Eisvogel zeigt an, dass ein Gewässer sauber, fischreich und strukturreich ist. "
-            "Er braucht Sitzwarten über dem Wasser und naturbelassene Steilufer zum Brüten – "
-            "bitte stören Sie ihn dort nicht.",
-        species=[("Eisvogel", "vogel"), ("Gebirgsstelze", "vogel"), ("Elritze", "fisch"),
-                 ("Dreistachliger Stichling", "fisch"), ("Gebänderte Prachtlibelle", "insekt"),
-                 ("Schwarz-Erle", "pflanze"), ("Silber-Weide", "pflanze")],
-        fact="Das leuchtende Blau seines Gefieders entsteht nicht durch Farbstoffe, sondern durch "
-             "die feine Struktur der Federn, die das Licht bricht.",
-        gallery=["Auf der Sitzwarte: geduldig auf Beute warten.",
-                 "Sturzflug: Mit angelegten Flügeln geht es ins Wasser.",
-                 "Steile Uferwände sind ideale Brutplätze."],
-    ),
-    dict(
-        slug="totholz", pic="totholz",
+        slug="totholz",
         title="Totholz",
         short="Abgestorben und voller Leben",
-        stations=[1, 3],
-        intro="Umgestürzte Bäume und Äste im Wasser wirken auf den ersten Blick unordentlich. "
-              "Tatsächlich sind sie ein Treffpunkt der Artenvielfalt – und ganz bewusst gewollt.",
+        intro="Umgestürzte Bäume und Äste im Wasser wirken auf den ersten Blick "
+              "unordentlich. Tatsächlich sind sie ein Treffpunkt der Artenvielfalt – "
+              "und hier ganz bewusst gewollt.",
         facts=[("Verweildauer", "mehrere Jahrzehnte"), ("Funktion", "Strömungsvielfalt"),
                ("Bewohner", "Hunderte Arten")],
         main=[
             ("Struktur im Fluss",
-             "Totholz bremst die Strömung und lenkt das Wasser um. So entstehen auf engem Raum "
-             "tiefe Kolke, flache Kiesbänke, ruhige Buchten und Uferabbrüche nebeneinander."),
+             "Totholz bremst die Strömung und lenkt das Wasser um. So entstehen auf "
+             "engem Raum tiefe Kolke, flache Kiesbänke, ruhige Buchten und "
+             "Uferabbrüche nebeneinander."),
             ("Nahrung und Versteck",
-             "Auf dem nassen Holz wachsen Algen und Pilze, die von Insektenlarven abgeweidet "
-             "werden. Fische finden unter Wurzeln und Ästen Schutz vor Fressfeinden und Hochwasser."),
+             "Auf dem nassen Holz wachsen Algen und Pilze, die von Insektenlarven "
+             "abgeweidet werden. Fische finden unter Wurzeln und Ästen Schutz vor "
+             "Fressfeinden und Hochwasser."),
             ("Langsamer Abbau",
-             "Bis ein Stamm vollständig zersetzt ist, vergehen viele Jahre. In jedem Stadium des "
-             "Abbaus leben andere Spezialisten im und am Holz."),
+             "Bis ein Stamm vollständig zersetzt ist, vergehen viele Jahre. In jedem "
+             "Stadium des Abbaus leben andere Spezialisten im und am Holz."),
         ],
-        why="Naturnahe Fließgewässer brauchen Totholz. Ohne die Vielfalt an Strömungen und "
-            "Verstecken verarmt der Lebensraum. Deshalb bleibt Holz im Fluss liegen, solange es "
-            "keine Gefahr für Brücken oder Siedlungen darstellt.",
-        species=[("Bachforelle", "fisch"), ("Eisvogel", "vogel"), ("Köcherfliegenlarve", "insekt"),
-                 ("Holzkäfer", "insekt"), ("Baumpilze", "pilz"), ("Moose", "pflanze"),
-                 ("Schwarz-Erle", "pflanze")],
-        fact="Ein einziger Baumstamm im Wasser kann mehrere Jahrzehnte lang Lebensraum bieten.",
+        why="Naturnahe Fließgewässer brauchen Totholz. Ohne die Vielfalt an "
+            "Strömungen und Verstecken verarmt der Lebensraum. Deshalb bleibt Holz "
+            "an dieser Stelle liegen, solange es keine Gefahr für Brücken oder "
+            "Siedlungen darstellt.",
+        species=[("Bachforelle", "fisch"), ("Eisvogel", "vogel"),
+                 ("Köcherfliegenlarve", "insekt"), ("Holzkäfer", "insekt"),
+                 ("Baumpilze", "pilz"), ("Moose", "pflanze"), ("Schwarz-Erle", "pflanze")],
+        fact="Ein einziger Baumstamm im Wasser kann mehrere Jahrzehnte lang "
+             "Lebensraum bieten.",
         gallery=["Ein umgestürzter Stamm lenkt die Strömung.",
                  "Baumpilze zersetzen das Holz langsam.",
                  "Moose und Algen überziehen das feuchte Holz."],
+        lat="", lon="",   # Hauptstelle folgt
+        extra=[("53.308750", "9.752361", "weitere Stelle")],  # 53°18'31.5"N 9°45'08.5"E
     ),
     dict(
-        slug="springkraut", pic="springkraut",
+        slug="eisvogel",
+        title="Eisvogel an der Este",
+        short="Das blaue Juwel am Ufer",
+        intro="Ein blauer Blitz über dem Wasser: Der Eisvogel ist scheu und schnell, "
+              "aber an der Este zu Hause. Mit etwas Geduld und Ruhe haben Sie gute "
+              "Chancen auf eine Begegnung.",
+        facts=[("Größe", "ca. 16 cm"), ("Nahrung", "kleine Fische"),
+               ("Brutzeit", "April – August")],
+        main=[
+            ("Jäger mit Sturzflug",
+             "Von einem Ast über dem Wasser aus beobachtet der Eisvogel seine Beute. "
+             "Dann stürzt er sich kopfüber hinein und fängt kleine Fische von bis zu "
+             "etwa sieben Zentimetern Länge."),
+            ("Brutröhre in der Uferwand",
+             "Zum Brüten gräbt das Paar eine bis zu einem Meter lange Röhre in steile "
+             "Lehm- oder Sandwände. Natürliche Uferabbrüche sind für ihn daher "
+             "besonders wertvoll."),
+            ("So erkennen Sie ihn",
+             "Achten Sie auf einen hohen, durchdringenden Pfiff „tiiit“ und einen "
+             "geraden, pfeilschnellen Flug dicht über der Wasseroberfläche."),
+        ],
+        why="Der Eisvogel zeigt an, dass ein Gewässer sauber, fischreich und "
+            "strukturreich ist. Er braucht Sitzwarten über dem Wasser, klare Sicht "
+            "auf seine Beute und naturbelassene Steilufer zum Brüten.",
+        species=[("Eisvogel", "vogel"), ("Gebirgsstelze", "vogel"),
+                 ("Elritze", "fisch"), ("Dreistachliger Stichling", "fisch"),
+                 ("Gebänderte Prachtlibelle", "insekt"), ("Schwarz-Erle", "pflanze"),
+                 ("Silber-Weide", "pflanze")],
+        fact="Das leuchtende Blau seines Gefieders entsteht nicht durch Farbstoffe, "
+             "sondern durch die feine Struktur der Federn, die das Licht bricht.",
+        gallery=["Auf der Sitzwarte: geduldig auf Beute warten.",
+                 "Sturzflug: Mit angelegten Flügeln geht es ins Wasser.",
+                 "Steile Uferwände sind ideale Brutplätze."],
+        lat="53.329417", lon="9.739250",  # Neststelle: 53°19'45.9"N 9°44'21.3"E
+    ),
+    dict(
+        slug="springkraut",
         title="Das Problem des Japanischen Springkrauts",
         short="Eingewandert und durchsetzungsstark",
-        stations=[4],
-        intro="Hohe Bestände mit rosa Blüten wirken auf den ersten Blick hübsch. Doch das aus Asien "
-              "eingeschleppte Springkraut breitet sich an der Este stark aus – mit Folgen für "
-              "heimische Pflanzen und das Ufer.",
-        facts=[("Herkunft", "Asien"), ("Wuchshöhe", "bis 2,5 m"), ("Bekämpfung", "Juni – Juli")],
+        intro="Hohe Bestände mit rosa Blüten wirken auf den ersten Blick hübsch. "
+              "Doch das aus Asien eingeschleppte Springkraut breitet sich an der Este "
+              "stark aus – mit Folgen für heimische Pflanzen und das Ufer.",
+        facts=[("Herkunft", "Asien"), ("Wuchshöhe", "bis 2,5 m"),
+               ("Bekämpfung", "Juni – Juli")],
         main=[
             ("Wie es sich ausbreitet",
-             "Eine einzige Pflanze bildet weit über tausend Samen. Die reifen Kapseln platzen bei "
-             "Berührung auf und schleudern sie mehrere Meter weit. Das Wasser trägt sie dann "
-             "flussabwärts zu neuen Standorten."),
-            ("Hummeln und Bienen",
-             "Von Juli bis in den Herbst bietet das Springkraut sehr viel Nektar. Hummeln und "
-             "Honigbienen fliegen es deshalb gern an – oft sieht man sie mit weiß bepudertem "
-             "Rücken aus den Blüten krabbeln. Das hat eine Kehrseite: Heimische Pflanzen werden "
-             "seltener bestäubt, und wo das Springkraut alles überwuchert, fehlen später im Jahr "
-             "andere Blüten. Für viele spezialisierte Wildbienen ist es keine Hilfe."),
+             "Eine einzige Pflanze bildet weit über tausend Samen. Die reifen Kapseln "
+             "platzen bei Berührung auf und schleudern sie mehrere Meter weit. Das "
+             "Wasser trägt sie dann flussabwärts zu neuen Standorten."),
+            ("Warum es so erfolgreich ist",
+             "Das Springkraut wächst sehr schnell und überragt heimische Pflanzen. "
+             "Mit seinem reichen Nektarangebot lockt es zudem Bienen und Hummeln von "
+             "heimischen Blüten weg."),
             ("Was dagegen hilft",
-             "Wirksam ist das Ausreißen oder Mähen vor der Samenreife, meist im Juni und Juli – "
-             "und das mehrere Jahre hintereinander. Das Pflanzenmaterial darf nicht am Gewässer "
-             "liegen bleiben."),
+             "Wirksam ist das Ausreißen oder Mähen vor der Samenreife, meist im Juni "
+             "und Juli – und das mehrere Jahre hintereinander. Das Pflanzenmaterial "
+             "darf nicht am Gewässer liegen bleiben."),
         ],
-        why="Das Springkraut bildet dichte Bestände und verdrängt die heimische Ufervegetation. "
-            "Weil die Pflanze im Herbst abstirbt, liegt der Boden im Winter kahl – die Ufer "
-            "werden bei Hochwasser leichter abgetragen.",
+        why="Das Springkraut bildet dichte Bestände und verdrängt die heimische "
+            "Ufervegetation. Weil die Pflanze im Herbst abstirbt, liegt der Boden im "
+            "Winter kahl – die Ufer werden bei Hochwasser leichter abgetragen.",
         species=[("Springkraut (eingewandert)", "pflanze"), ("Große Brennnessel", "pflanze"),
                  ("Echtes Mädesüß", "pflanze"), ("Blutweiderich", "pflanze"),
-                 ("Hummeln", "insekt"), ("Honigbiene", "insekt"), ("Wildbienen", "insekt")],
-        fact="Der Name „Springkraut“ kommt von den Samenkapseln: Sie springen bei der kleinsten "
-             "Berührung auf.",
-        gallery=["Hummeln an den Blüten des Springkrauts.",
+                 ("Hummeln", "insekt"), ("Wildbienen", "insekt")],
+        fact="Der Name „Springkraut“ kommt von den Samenkapseln: Sie springen "
+             "bei der kleinsten Berührung auf.",
+        gallery=["Die Blüten erinnern an kleine Helme.",
                  "Dichte Bestände verdrängen heimische Pflanzen am Ufer.",
                  "Gemeinsam aktiv: Ausreißen vor der Samenreife."],
+        lat="53.346694", lon="9.726222",  # 53°20'48.1"N 9°43'34.4"E
+    ),
+    dict(
+        slug="renaturierung",
+        title="Renaturierung der Este",
+        short="Dem Fluss seinen Raum zurückgeben",
+        intro="Viele Flüsse wurden früher begradigt, eingeengt und befestigt. An diesem "
+              "Abschnitt der Este wurde der Fluss wieder naturnäher gestaltet – damit Fische, "
+              "Insekten und Pflanzen hier wieder Lebensraum finden.",
+        facts=[("Ziel", "naturnaher Fluss"), ("Maßnahmen", "Kies, Totholz, Ufer"),
+               ("Partner", "FUN e.V.")],
+        main=[
+            ("Was bedeutet Renaturierung?",
+             "Bei einer Renaturierung werden frühere Eingriffe in ein Gewässer teilweise "
+             "rückgängig gemacht. Ziel ist ein Fluss, der sich wieder selbst gestalten kann: "
+             "mit Kurven, unterschiedlichen Tiefen und lebendigen Ufern."),
+            ("Was hier gemacht wurde",
+             "Typische Maßnahmen an der Este sind das Einbringen von Kies als Laichplatz, das "
+             "Einbauen von Totholz, das Abflachen steiler Ufer und das Pflanzen von "
+             "standorttypischen Gehölzen wie Erlen. [Platzhalter: konkrete Maßnahmen, Jahr "
+             "und Beteiligte an diesem Abschnitt ergänzen.]"),
+            ("Was sich verändert",
+             "Schon nach wenigen Jahren entstehen neue Strukturen: Kiesbänke, ruhige "
+             "Buchten und schnell überströmte Bereiche. Junge Bäume beschatten das Wasser und "
+             "halten es auch im Sommer kühl."),
+        ],
+        why="Naturnahe Flüsse sind artenreicher, halten Hochwasser besser zurück und "
+            "reinigen ihr Wasser selbst. Die Europäische Wasserrahmenrichtlinie verlangt einen "
+            "guten ökologischen Zustand der Gewässer – Renaturierungen sind dafür ein "
+            "wichtiger Baustein.",
+        species=[("Bachforelle", "fisch"), ("Groppe", "fisch"), ("Eisvogel", "vogel"),
+                 ("Gebänderte Prachtlibelle", "insekt"), ("Köcherfliegenlarve", "insekt"),
+                 ("Schwarz-Erle", "pflanze"), ("Flutender Hahnenfuß", "pflanze")],
+        fact="Ein natürlich gewundener Fluss ist deutlich länger als ein begradigter – "
+             "und bietet dadurch auf derselben Strecke viel mehr Lebensraum.",
+        gallery=["Vorher und nachher: aus einem begradigten Graben wird wieder ein gewundener Fluss.",
+                 "Neu eingebrachter Kies bietet Forellen Laichplätze.",
+                 "Junge Erlen sichern das Ufer und spenden später Schatten."],
+        lat="53.341972", lon="9.724444",  # 53°20'31.1"N 9°43'28.0"E
     ),
 ]
-TOPIC = {t["slug"]: t for t in TOPICS}
-for _i, _s in enumerate(STATIONS):
-    _s["nr"] = _i + 1
-    _s["kind"] = "station"
-for _t in TOPICS:
-    _t["kind"] = "topic"
 
-# Frühere Adressen → neue Seiten (Weiterleitungen, falls alte Links/QR-Codes kursieren)
-REDIRECTS = {"laichplatz-forelle.html": "forelle.html", "renaturierung.html": "station-3.html"}
+for _s in STATIONS:
+    _s.setdefault("extra", [])
+    _s.setdefault("also_at", [])
 
 
-def t_station(nr):
-    return STATIONS[nr - 1]
+def related_idx(s):
+    """Indizes der Stationen, an denen das Thema von s ebenfalls zu sehen ist."""
+    return [j for j, o in enumerate(STATIONS) if o["slug"] in s["also_at"]]
+
+
+def topics_at(o):
+    """Themen-Stationen, die auf den Ort o verweisen (z. B. Kiesbett bei Totholz)."""
+    return [t for t in STATIONS if o["slug"] in t["also_at"]]
 
 
 def station_points(s):
-    return [(s["lat"], s["lon"], "")] if s.get("lat") and s.get("lon") else []
+    """Alle Kartenpunkte einer Station: Hauptstelle (falls bekannt) + weitere Stellen."""
+    pts = [(s["lat"], s["lon"], "")] if s["lat"] and s["lon"] else []
+    return pts + [tuple(x) for x in s["extra"]]
 
 
-def fmt_n(v):
-    return "–" if v is None else f"{v:,}".replace(",", ".")
-
-
-def fmt_t(v):
-    return "–" if v is None else fmt_n(v) + " t"
-
+# Nummerierung von Süden (1) nach Norden; Stationen ohne Koordinaten kommen ans Ende.
+STATIONS = sorted(STATIONS, key=lambda s: (0, min(float(p[0]) for p in station_points(s)))
+                  if station_points(s) else (1, 0))
 
 GROUP_LABEL = dict(fisch="Fisch", insekt="Insekt", vogel="Vogel", pflanze="Pflanze",
-                   krebs="Krebstier", pilz="Pilz", saeuger="Säugetier", sonstige="Tier")
+                   krebs="Krebstier", pilz="Pilz", sonstige="Tier")
 
 # ---------------------------------------------------------------------------
 # PLATZHALTER-ILLUSTRATIONEN (SVG, 1200 × 800)
@@ -781,60 +654,16 @@ def pic_renaturierung(v, rng):
     return pic_kiesbett(1, rng)
 
 
-def otter(x, y, s=1.0, swim=False):
-    """Stilisierter Fischotter (Kopf links)."""
-    body = ('' if swim else
-            '<path d="M60,10 C120,-40 300,-40 360,10 C420,40 520,40 600,70 C520,80 420,80 360,70 C300,90 120,90 60,10Z" fill="#5A4130"/>'
-            '<path d="M120,60 l-10,50 h30 l10,-45 M300,60 l10,50 h30 l-5,-50" fill="#4A3426"/>')
-    head = ('<ellipse cx="40" cy="0" rx="70" ry="52" fill="#5A4130"/>'
-            '<ellipse cx="0" cy="18" rx="40" ry="28" fill="#D9C3A0"/>'
-            '<circle cx="62" cy="-48" r="13" fill="#4A3426"/><circle cx="10" cy="-50" r="12" fill="#4A3426"/>'
-            '<circle cx="18" cy="-12" r="8" fill="#14100C"/><circle cx="60" cy="-14" r="8" fill="#14100C"/>'
-            '<circle cx="21" cy="-15" r="2.5" fill="#fff"/><circle cx="63" cy="-17" r="2.5" fill="#fff"/>'
-            '<ellipse cx="-14" cy="6" rx="14" ry="10" fill="#14100C"/>'
-            '<path d="M-20,22 l-60,-6 M-20,28 l-58,10 M-14,32 l-50,22" stroke="#EDE3D0" stroke-width="2.5"/>')
-    return f'<g transform="translate({x},{y}) scale({s})">{body}{head}</g>'
-
-
-def pic_fischotter(v, rng):
-    if v in (0, 1):  # schwimmend
-        d = grad("wa", [(0, "#A9D6DC"), (1, "#3E8796")])
-        b = f'<rect width="{W}" height="{H}" fill="url(#wa)"/>' + ripple_overlay(rng, 40, 780, 30, ".45")
-        x, y, sc = (520, 380, 1.6) if v == 0 else (420, 360, 2.6)
-        b += (f'<path d="M{x+80*sc:.0f},{y+20*sc:.0f} C{x+260*sc:.0f},{y+60*sc:.0f} {x+400*sc:.0f},{y+40*sc:.0f} {x+640*sc:.0f},{y+70*sc:.0f}" '
-              f'stroke="#fff" stroke-width="5" fill="none" opacity=".7"/>')
-        b += f'<path d="M{x-60*sc:.0f},{y+30*sc:.0f} q{140*sc:.0f},-30 {280*sc:.0f},0" fill="#5A4130"/>'
-        b += otter(x, y, sc, swim=True)
-        b += f'<path d="M{x-90*sc:.0f},{y+40*sc:.0f} q{120*sc:.0f},{-26*sc:.0f} {240*sc:.0f},0" stroke="#fff" stroke-width="6" fill="none" opacity=".8"/>'
-        return d, b
-    if v == 2:  # Trittsiegel im Ufermatsch
-        d = grad("mud", [(0, "#8C7558"), (1, "#6E5A42")])
-        b = f'<rect width="{W}" height="{H}" fill="url(#mud)"/>'
-        for _ in range(80):
-            b += f'<circle cx="{rng.uniform(0, W):.0f}" cy="{rng.uniform(0, H):.0f}" r="{rng.uniform(3, 12):.0f}" fill="#5E4C37" opacity=".5"/>'
-        for i, (px, py) in enumerate([(250, 620), (430, 470), (640, 560), (820, 400), (1010, 480)]):
-            r = -30 + i * 4
-            b += (f'<g transform="translate({px},{py}) rotate({r})" fill="#3E3022">'
-                  '<ellipse cx="0" cy="20" rx="34" ry="28"/>'
-                  + "".join(f'<ellipse cx="{dx}" cy="{dy}" rx="11" ry="15"/>' for dx, dy in
-                            [(-42, -10), (-22, -36), (4, -44), (30, -34), (46, -8)]) + '</g>')
-        return d, b
-    d, b = landscape(rng, "warm", 380)
-    b += '<path d="M0,560 C300,520 700,540 1200,500 V800 H0Z" fill="#6E8F4A"/>'
-    b += otter(380, 520, 1.1)
-    return d, b
-
-
-PICTURES = dict(renaturierung=pic_renaturierung, kiesbett=pic_kiesbett, forelle=pic_forelle, fischotter=pic_fischotter,
+PICTURES = dict(renaturierung=pic_renaturierung, kiesbett=pic_kiesbett, **{"laichplatz-forelle": pic_forelle},
                 totholz=pic_totholz, eisvogel=pic_eisvogel, springkraut=pic_springkraut)
 
 
 def write_placeholders():
     os.makedirs("assets", exist_ok=True)
-    for s in STATIONS + TOPICS:
+    for i, s in enumerate(STATIONS):
         for v in range(4):
             rng = random.Random(f"{s['slug']}-{v}")
-            d, b = PICTURES[s["pic"]](v, rng)
+            d, b = PICTURES[s["slug"]](v, rng)
             label = f"{s['title']} – Platzhalterillustration"
             with open(f"assets/{s['slug']}-{v}.svg", "w", encoding="utf-8") as f:
                 f.write(svg_doc(label, b, d))
@@ -931,113 +760,65 @@ FOOT = f'''<footer class="foot">
 '''
 
 
-def gallery_html(s):
-    items = "".join(
+def station_page(i, s):
+    n = len(STATIONS)
+    prev_s, next_s = STATIONS[(i - 1) % n], STATIONS[(i + 1) % n]
+    facts = "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in s["facts"])
+    main = "".join(f'<h3>{e(h)}</h3><p>{e(p)}</p>' for h, p in s["main"])
+    species = "".join(f'<li class="sp sp-{g}"><span class="sp-g">{GROUP_LABEL[g]}</span>{e(name)}</li>'
+                      for name, g in s["species"])
+    gal = "".join(
         f'<li><figure><button class="g" type="button" data-src="{img(s["slug"] + "-" + str(k))}" '
         f'data-cap="{e(cap)}" aria-label="Bild {k} vergrößern: {e(cap)}">'
         f'<img src="{img(s["slug"] + "-" + str(k))}" alt="{e(cap)}" loading="lazy" width="1200" height="800"></button>'
         f'<figcaption>{e(cap)}</figcaption></figure></li>'
         for k, cap in enumerate(s["gallery"], start=1))
-    return f'''<section class="blk" aria-labelledby="h-gal">
-    <h2 id="h-gal">{icon("photo")}Bildergalerie</h2>
-    <ul class="gal">{items}</ul>
-    <p class="hint">Bild antippen zum Vergrößern.</p>
-  </section>'''
-
-
-def species_html(s, title="Tiere und Pflanzen in diesem Lebensraum"):
-    items = "".join(f'<li class="sp sp-{g}"><span class="sp-g">{GROUP_LABEL[g]}</span>{e(name)}</li>'
-                    for name, g in s["species"])
-    return f'''<section class="blk" aria-labelledby="h-sp">
-    <h2 id="h-sp">{icon("leaf")}{e(title)}</h2>
-    <ul class="species">{items}</ul>
-  </section>'''
-
-
-def hero_html(s, kicker, num=None):
-    n = f'<span class="num">{num}</span>' if num else ""
-    return f'''<section class="hero">
+    sp = station_points(s)
+    if sp:
+        coord = "; ".join(f'{deg(la)}° N, {deg(lo)}° O' + (f" ({lb})" if lb else "") for la, lo, lb in sp)
+        la, lo, _ = sp[0]
+        osm = (f'<p class="maplinks"><a class="btn btn-ghost" href="https://www.openstreetmap.org/?mlat={la}&amp;mlon={lo}'
+               f'#map=17/{la}/{lo}" target="_blank" rel="noopener">In OpenStreetMap öffnen</a>'
+               f'<a class="btn btn-ghost" href="https://www.openstreetmap.org/directions?to={la}%2C{lo}" '
+               f'target="_blank" rel="noopener">Route hierher</a></p>')
+    else:
+        coord, osm = "Der genaue Standort dieser Station wird noch ergänzt.", ""
+    rel = related_idx(s)
+    chips = lambda lst: "".join(
+        f'<a class="also-chip" href="{STATIONS[j]["slug"]}.html"><span class="num">{j + 1}</span>{e(STATIONS[j]["title"])}</a>'
+        for j in lst)
+    also = ""
+    if rel:
+        also = (f'<div class="also"><p><strong>{e(s["title"])}</strong> sehen Sie an diesen Stationen – '
+                f'auf der Karte orange markiert:</p><div class="also-list">{chips(rel)}</div></div>')
+        if not sp:
+            coord = ""
+    back = [STATIONS.index(t) for t in topics_at(s)]
+    if back:
+        also += (f'<div class="also"><p>Hier sehen Sie außerdem:</p><div class="also-list">{chips(back)}</div></div>')
+    map_title = f"Hier finden Sie: {s['title']}" if rel and not sp else "Standort dieser Station"
+    cur = 'aria-current="page" '
+    dots = "".join(
+        f'<a class="pd{" on" if o is s else (" rel" if j in rel else "")}" href="{o["slug"]}.html" '
+        f'{cur if o is s else ""}aria-label="Station {j+1}: {e(o["title"])}">{j+1}</a>'
+        for j, o in enumerate(STATIONS))
+    return head(f'{s["title"]} – {SITE}', s["intro"][:155]) + f'''<main id="inhalt">
+<section class="hero">
   <img src="{img(s["slug"] + "-0")}" alt="Titelbild: {e(s["title"])}" width="1200" height="800" fetchpriority="high">
   <div class="hero-t">
-    <p class="kicker">{n}{e(kicker)}</p>
+    <p class="kicker"><span class="num">{i+1}</span>Station {i+1} von {n}</p>
     <h1>{e(s["title"])}</h1>
     <p class="sub">{e(s["short"])}</p>
   </div>
-</section>'''
-
-
-def chip(st):
-    return (f'<a class="also-chip" href="{st["slug"]}.html"><span class="num">{st["nr"]}</span>'
-            f'{e(st["title"])}</a>')
-
-
-def tcards(topics, cls="tcards"):
-    return f'<ul class="{cls}">' + "".join(
-        f'<li><a class="tcard" href="{t["slug"]}.html"><img src="{img(t["slug"] + "-0")}" alt="" loading="lazy" '
-        f'width="1200" height="800"><span><strong>{e(t["title"])}</strong><small>{e(t["short"])}</small></span></a></li>'
-        for t in topics) + "</ul>"
-
-
-def amounts_html(s):
-    les, kies, feld = s["amounts"]
-    rows = [("Gesiebte Lesesteine", les, "stabiler Untergrund, Verstecke"),
-            ("Kies 8–32 mm", kies, "Laichkies für Forellen"),
-            ("Große Feldsteine", feld, "lenken die Strömung")]
-    mx = max(les, kies, feld)
-    li = "".join(
-        f'<li><span class="am-k">{e(k)}<small>{e(d)}</small></span><span class="am-v">{fmt_t(v)}</span>'
-        f'<span class="am-bar" aria-hidden="true"><span style="width:{max(3, round(v / mx * 100))}%"></span></span></li>'
-        for k, v, d in rows)
-    return (f'<ul class="amounts" aria-label="Eingebrachtes Material {s["year"]}">{li}</ul>'
-            f'<p class="hint">Quelle: Aufstellung FUN e.V. · <a href="kiesbett.html#bilanz">Alle Maßnahmen im Überblick</a></p>')
-
-
-def stnav_html(cur=None):
-    dots = "".join(
-        f'<a class="pd{" on" if o is cur else ""}" href="{o["slug"]}.html" '
-        f'{"aria-current=" + chr(34) + "page" + chr(34) + " " if o is cur else ""}'
-        f'aria-label="Station {o["nr"]}: {e(o["title"])}">{o["nr"]}</a>'
-        for o in STATIONS)
-    pn = ""
-    if cur is not None:
-        n = len(STATIONS)
-        p, q = STATIONS[(cur["nr"] - 2) % n], STATIONS[cur["nr"] % n]
-        pn = (f'<div class="pn"><a class="pn-a" href="{p["slug"]}.html"><small>← Vorherige Station</small>{e(p["title"])}</a>'
-              f'<a class="pn-a pn-next" href="{q["slug"]}.html"><small>Nächste Station →</small>{e(q["title"])}</a></div>')
-    return f'''<nav class="blk stnav" aria-label="Stationsnavigation">
-    <p class="stnav-k">Stationen</p>
-    <div class="pdots">{dots}</div>
-    {pn}
-    <a class="btn" href="index.html">← Zurück zur Startseite</a>
-  </nav>'''
-
-
-def station_page(s):
-    n = len(STATIONS)
-    topics = [TOPIC[t] for t in s["topics"]]
-    total = sum(s["amounts"])
-    facts = [("Maßnahme", str(s["year"])), ("Eingebracht", fmt_t(total)),
-             ("Besonderheit", s["special_title"].replace("Besonderheit: ", ""))]
-    facts = "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in facts)
-    main = "".join(f'<h3>{e(h)}</h3><p>{e(p)}</p>' for h, p in s["main"])
-    la, lo = s["lat"], s["lon"]
-    return head(f'Station {s["nr"]}: {s["title"]} – {SITE}', s["intro"][:155]) + f'''<main id="inhalt">
-{hero_html(s, f"Station {s['nr']} von {n}", s["nr"])}
+</section>
 
 <div class="wrap">
   <dl class="facts">{facts}</dl>
   {warn_box()}
   <p class="lead">{e(s["intro"])}</p>
 
-  <section class="blk special" aria-labelledby="h-spec">
-    <h2 id="h-spec">{icon("paw")}{e(s["special_title"])}</h2>
-    <p>{e(s["special"])}</p>
-  </section>
-
   <section class="blk" aria-labelledby="h-info">
-    <h2 id="h-info">{icon("info")}Das hat FUN e.V. hier gemacht</h2>
-    <p>Im Jahr {s["year"]} wurde an diesem Abschnitt Material in die Este eingebracht:</p>
-    {amounts_html(s)}
+    <h2 id="h-info">{icon("info")}Das sollten Sie wissen</h2>
     {main}
   </section>
 
@@ -1046,107 +827,38 @@ def station_page(s):
     <p>{e(s["why"])}</p>
   </section>
 
-  {species_html(s)}
-
-  <section class="blk" aria-labelledby="h-more">
-    <h2 id="h-more">{icon("bulb")}Mehr erfahren</h2>
-    <p>Zu dieser Station passen diese Themen:</p>
-    {tcards(topics)}
+  <section class="blk" aria-labelledby="h-sp">
+    <h2 id="h-sp">{icon("leaf")}Tiere und Pflanzen in diesem Lebensraum</h2>
+    <ul class="species">{species}</ul>
   </section>
-
-  {gallery_html(s)}
-
-  <section class="blk" aria-labelledby="h-map">
-    <h2 id="h-map">{icon("pin")}Standort dieser Station</h2>
-    {map_box(active=s["nr"])}
-    <p class="coord"><strong>Koordinaten:</strong> {deg(la)}° N, {deg(lo)}° O</p>
-    <p class="maplinks"><a class="btn btn-ghost" href="https://www.openstreetmap.org/?mlat={la}&amp;mlon={lo}#map=17/{la}/{lo}" target="_blank" rel="noopener">In OpenStreetMap öffnen</a><a class="btn btn-ghost" href="https://www.openstreetmap.org/directions?to={la}%2C{lo}" target="_blank" rel="noopener">Route hierher</a></p>
-  </section>
-
-  {stnav_html(s)}
-</div>
-</main>
-''' + FOOT
-
-
-def measures_table():
-    rows = "".join(
-        f'<tr><th scope="row">{e(ort).replace("brücke", "&shy;brücke")}'
-        + (f' <a class="tnum" href="station-{st}.html" aria-label="Station {st}">{st}</a>' if st else "")
-        + f'<small>Maßnahme {y}</small></th><td>{fmt_n(a)}</td><td>{fmt_n(b)}</td><td>{fmt_n(c)}</td></tr>'
-        for ort, y, a, b, c, st in MEASURES)
-    tot = (f'<tr><th scope="row">Insgesamt bisher<small>{e(STRETCH)}, alle Einbauorte, Stand 2025</small></th>'
-           f'<td>{fmt_n(TOTALS["lesesteine"])}</td><td>{fmt_n(TOTALS["kies"])}</td><td>{fmt_n(TOTALS["feldsteine"])}</td></tr>')
-    return f'''<section class="blk" id="bilanz" aria-labelledby="h-bil">
-    <h2 id="h-bil">{icon("info")}Was FUN e.V. eingebracht hat</h2>
-    <p>Diese Orte entlang des Pfads hat FUN e.V. mit Steinen und Kies aufgewertet. Die Zahlen in der
-    untersten Zeile umfassen alle Einbauorte seit Beginn der Arbeiten.</p>
-    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Tabelle der Maßnahmen">
-    <table class="mtable">
-      <thead><tr><th scope="col">Ort</th><th scope="col">Lese&shy;steine</th><th scope="col">Kies</th><th scope="col">Feld&shy;steine</th></tr></thead>
-      <tbody>{rows}</tbody>
-      <tfoot>{tot}</tfoot>
-    </table>
-    </div>
-    <p class="hint">Quelle: Aufstellung FUN e.V. „Eingebrachtes Material in die Este“, Stand 2025. Alle Mengen in Tonnen; Kies in der Körnung 8–32 mm.</p>
-  </section>'''
-
-
-def topic_page(t):
-    facts = "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in t["facts"])
-    main = "".join(f'<h3>{e(h)}</h3><p>{e(p)}</p>' for h, p in t["main"])
-    sts = [t_station(nr) for nr in t["stations"]]
-    if sts:
-        where = (f'<div class="also"><p><strong>{e(t["title"])}</strong> sehen Sie an '
-                 f'{"dieser Station" if len(sts) == 1 else "diesen Stationen"} – auf der Karte orange markiert:</p>'
-                 f'<div class="also-list">{"".join(chip(o) for o in sts)}</div></div>')
-        map_title = "Hier finden Sie das am Pfad"
-    else:
-        where = ('<p class="note">Der Fischotter ist an der ganzen Este unterwegs – mit etwas Glück entdecken Sie '
-                 'seine Spuren an jeder Station.</p>')
-        map_title = "Die Stationen des Pfads"
-    others = [o for o in TOPICS if o is not t]
-    return head(f'{t["title"]} – {SITE}', t["intro"][:155]) + f'''<main id="inhalt">
-{hero_html(t, "Thema")}
-
-<div class="wrap">
-  <dl class="facts">{facts}</dl>
-  {warn_box() if t.get("warn") else ""}
-  <p class="lead">{e(t["intro"])}</p>
-
-  <section class="blk" aria-labelledby="h-info">
-    <h2 id="h-info">{icon("info")}Das sollten Sie wissen</h2>
-    {main}
-  </section>
-
-  {measures_table() if t["slug"] == "kiesbett" else ""}
-
-  <section class="blk why" aria-labelledby="h-why">
-    <h2 id="h-why">{icon("heart")}Warum ist das wichtig?</h2>
-    <p>{e(t["why"])}</p>
-  </section>
-
-  {species_html(t)}
 
   <aside class="blk fact" aria-labelledby="h-fact">
     <h2 id="h-fact">{icon("bulb")}Wussten Sie schon?</h2>
-    <p class="fact-t">{e(t["fact"])}</p>
+    <p class="fact-t">{e(s["fact"])}</p>
   </aside>
 
-  {gallery_html(t)}
+  <section class="blk" aria-labelledby="h-gal">
+    <h2 id="h-gal">{icon("photo")}Bildergalerie</h2>
+    <ul class="gal">{gal}</ul>
+    <p class="hint">Bild antippen zum Vergrößern.</p>
+  </section>
 
   <section class="blk" aria-labelledby="h-map">
-    <h2 id="h-map">{icon("pin")}{map_title}</h2>
-    {map_box(related=t["stations"])}
-    {where}
+    <h2 id="h-map">{icon("pin")}{e(map_title)}</h2>
+    {map_box(i)}
+    {also}
+    {f'<p class="coord"><strong>Koordinaten:</strong> {coord}</p>' if coord else ''}
+    {osm}
   </section>
 
-  <section class="blk" aria-labelledby="h-more">
-    <h2 id="h-more">{icon("leaf")}Weitere Themen</h2>
-    {tcards(others)}
-  </section>
-
-  {stnav_html()}
+  <nav class="blk stnav" aria-label="Stationsnavigation">
+    <div class="pdots">{dots}</div>
+    <div class="pn">
+      <a class="pn-a" href="{prev_s["slug"]}.html"><small>← Vorherige Station</small>{e(prev_s["title"])}</a>
+      <a class="pn-a pn-next" href="{next_s["slug"]}.html"><small>Nächste Station →</small>{e(next_s["title"])}</a>
+    </div>
+    <a class="btn" href="index.html">← Zurück zur Startseite</a>
+  </nav>
 </div>
 </main>
 ''' + FOOT
@@ -1155,7 +867,7 @@ def topic_page(t):
 def path_map(active=None, rel=()):
     """Schematische Karte (Fallback ohne JavaScript): Stationen nach ihren Koordinaten."""
     import math
-    raw = [(o["nr"], float(la), float(lo)) for o in STATIONS for la, lo, _ in station_points(o)]
+    raw = [(j, float(la), float(lo)) for j, o in enumerate(STATIONS) for la, lo, _ in station_points(o)]
     out = ['<svg viewBox="0 0 600 300" aria-hidden="true" focusable="false"><rect width="600" height="300" fill="#E6EFE3"/>'
            '<g fill="#CFE0C6"><circle cx="90" cy="60" r="50"/><circle cx="520" cy="250" r="70"/><circle cx="300" cy="280" r="40"/></g>']
     if raw:
@@ -1164,15 +876,15 @@ def path_map(active=None, rel=()):
         w = max(max(xs) - min(xs), 1e-6); h = max(max(ys) - min(ys), 1e-6)
         sc = min(500 / w, 210 / h)
         ox = 300 - (min(xs) + w / 2) * sc; oy = 150 + (min(ys) + h / 2) * sc
-        xy = [(nr, x * sc + ox, oy - y * sc) for (nr, _, _), x, y in zip(raw, xs, ys)]
+        xy = [(j, x * sc + ox, oy - y * sc) for (j, _, _), x, y in zip(raw, xs, ys)]
         line = " ".join(f"{x:.0f},{y:.0f}" for _, x, y in xy)
         out.append(f'<polyline points="{line}" stroke="#7DB9C9" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
                    f'<polyline points="{line}" stroke="#B89E78" stroke-width="3" stroke-dasharray="8 7" fill="none"/>')
-        for nr, x, y in xy:
-            on = nr == active
-            cls = " on" if on else (" rel" if nr in rel else "")
+        for j, x, y in xy:
+            on = j == active
+            cls = " on" if on else (" rel" if j in rel else "")
             out.append(f'<g class="mp{cls}"><circle cx="{x:.0f}" cy="{y:.0f}" r="{17 if on else 14}"/>'
-                       f'<text x="{x:.0f}" y="{y+5:.0f}" text-anchor="middle">{nr}</text></g>')
+                       f'<text x="{x:.0f}" y="{y+5:.0f}" text-anchor="middle">{j+1}</text></g>')
             if on:
                 out.append(f'<g class="you"><rect x="{x-46:.0f}" y="{y-58:.0f}" width="92" height="28" rx="14"/>'
                            f'<text x="{x:.0f}" y="{y-39:.0f}" text-anchor="middle">Sie sind hier</text></g>')
@@ -1199,29 +911,31 @@ def deg(v):
     return f"{float(v):.5f}".replace(".", ",")
 
 
-def map_box(active=None, related=()):
+def map_box(active):
     """Kartencontainer: zeigt zuerst die schematische Karte; js/map.js ersetzt sie
-    beim Scrollen durch die interaktive OpenStreetMap-Karte.
-    active = Nummer der aktuellen Station, related = Nummern der hervorgehobenen Stationen."""
-    pts = [dict(n=o["nr"], t=o["title"], u=f'{o["slug"]}.html', lat=float(la), lon=float(lo),
-                a=[TOPIC[t]["title"] for t in o["topics"]])
-           for o in STATIONS for la, lo, _ in station_points(o)]
-    rel = list(related)
+    beim Scrollen durch die interaktive OpenStreetMap-Karte."""
+    pts = [dict(n=j + 1, t=o["title"] + (f" – {lb}" if lb else ""), u=f'{o["slug"]}.html',
+                lat=float(la), lon=float(lo), a=[t["title"] for t in topics_at(o)])
+           for j, o in enumerate(STATIONS) for la, lo, lb in station_points(o)]
+    rel = related_idx(STATIONS[active]) if active is not None else []
     data = e(json.dumps(pts, ensure_ascii=False, separators=(",", ":")))
-    if active:
-        label = f"Karte mit dem Standort von Station {active}"
-    elif rel:
-        label = "Karte: hervorgehoben " + ("ist Station " if len(rel) == 1 else "sind die Stationen ") + \
-                " und ".join(str(j) for j in rel)
-    else:
+    act = -1 if active is None else active + 1
+    if active is None:
         label = "Übersichtskarte der Stationen entlang der Este"
-    home = " map-home" if not active and not rel else ""
-    return (f'<div class="map{home}" role="img" aria-label="{label}" data-points="{data}" data-active="{active or -1}" '
-            f'data-related="{",".join(str(j) for j in rel)}">{path_map(active, rel)}</div>')
+    elif rel:
+        label = (f"Karte: {STATIONS[active]['title']} finden Sie an Station "
+                 + " und ".join(str(j + 1) for j in rel))
+    elif station_points(STATIONS[active]):
+        label = f"Karte mit dem Standort von Station {active + 1}"
+    else:
+        label = "Übersichtskarte der Stationen – der Standort dieser Station wird noch ergänzt"
+    home = " map-home" if active is None else ""
+    return (f'<div class="map{home}" role="img" aria-label="{label}" data-points="{data}" data-active="{act}" '
+            f'data-related="{",".join(str(j + 1) for j in rel)}">{path_map(active, rel)}</div>')
 
 
 def gallery_files():
-    return [img(f'{s["slug"]}-{k}') for s in STATIONS + TOPICS for k in range(1, len(s["gallery"]) + 1)]
+    return [img(f'{s["slug"]}-{k}') for s in STATIONS for k in range(1, len(s["gallery"]) + 1)]
 
 
 def gallery_size():
@@ -1233,13 +947,12 @@ def home_page():
     cards = "".join(
         f'<li><a class="scard" href="{s["slug"]}.html"><span class="scard-img">'
         f'<img src="{img(s["slug"] + "-0")}" alt="" loading="lazy" width="1200" height="800">'
-        f'<span class="num">{s["nr"]}</span></span><span class="scard-t"><strong>{e(s["title"])}</strong>'
-        f'<small>{e(s["short"])} · Maßnahme {s["year"]}</small></span></a></li>'
-        for s in STATIONS)
-    total = TOTALS["lesesteine"] + TOTALS["kies"] + TOTALS["feldsteine"]
+        f'<span class="num">{j+1}</span></span><span class="scard-t"><strong>{e(s["title"])}</strong>'
+        f'<small>{e(s["short"])}</small></span></a></li>'
+        for j, s in enumerate(STATIONS))
     return head(f"{SITE} – Digitaler Naturlehrpfad an der Este",
-                "Digitaler Naturlehrpfad an der Este in Niedersachsen: vier Stationen, an denen FUN e.V. den Fluss "
-                "mit Kies und Steinen aufgewertet hat – dazu Infos zu Forelle, Fischotter, Eisvogel und mehr.") + f'''<main id="inhalt">
+                "Digitaler Naturlehrpfad an der Este in Niedersachsen: Stationen zu Kiesbett, "
+                "Forellen-Laichplatz, Totholz, Eisvogel, Springkraut und Renaturierung.") + f'''<main id="inhalt">
 <section class="hero hero-home">
   <img src="{img("hero")}" alt="Flusslandschaft an der Este mit Eisvogel" width="1200" height="800" fetchpriority="high">
   <div class="hero-t">
@@ -1251,8 +964,8 @@ def home_page():
 </section>
 
 <div class="wrap">
-  <p class="lead">Willkommen an der Este! An vier Stationen sehen Sie, wie FUN e.V. den Fluss mit
-  Kies, Steinen und Totholz wieder lebendiger gemacht hat – und welche Tiere und Pflanzen davon profitieren.</p>
+  <p class="lead">Willkommen an der Este! Entlang des Flusses erfahren Sie, wie Kies, Totholz,
+  Tiere und Pflanzen zusammenspielen – und warum der Schutz dieses Lebensraums so wichtig ist.</p>
 
   {warn_box()}
 
@@ -1276,28 +989,9 @@ def home_page():
   </section>
 
   <section class="blk" id="stationen" aria-labelledby="h-st">
-    <h2 id="h-st">{icon("pin")}Die Stationen</h2>
-    <p>An diesen vier Orten hat FUN e.V. Steine und Kies in die Este eingebracht. Jede Station hat ihre eigene Besonderheit.</p>
-    {map_box()}
+    <h2 id="h-st">{icon("pin")}Alle Stationen</h2>
+    {map_box(None)}
     <ul class="scards">{cards}</ul>
-  </section>
-
-  <section class="blk tally" aria-labelledby="h-tally">
-    <h2 id="h-tally">{icon("heart")}Was FUN e.V. für die Este tut</h2>
-    <p>Auf 16 Kilometern Este, von Cordshagen bis Perlbach, bringen die Ehrenamtlichen seit Jahren
-    Steine und Kies in den Fluss, damit Forellen wieder Laichplätze finden. Bisher eingebracht:</p>
-    <dl class="tally-row">
-      <div><dt>Lesesteine</dt><dd>{fmt_t(TOTALS["lesesteine"])}</dd></div>
-      <div><dt>Kies 8–32 mm</dt><dd>{fmt_t(TOTALS["kies"])}</dd></div>
-      <div><dt>Feldsteine</dt><dd>{fmt_t(TOTALS["feldsteine"])}</dd></div>
-    </dl>
-    <p>Zusammen rund <strong>{fmt_t(total)}</strong> Material, Stand 2025. <a href="kiesbett.html#bilanz">Mehr zu den Kiesbetten →</a></p>
-  </section>
-
-  <section class="blk" id="themen" aria-labelledby="h-th">
-    <h2 id="h-th">{icon("leaf")}Tiere, Pflanzen und Themen</h2>
-    <p>Allgemeine Informationen, die Ihnen an mehreren Stationen begegnen:</p>
-    {tcards(TOPICS)}
   </section>
 
   <section class="blk why" aria-labelledby="h-rules">
@@ -1313,7 +1007,7 @@ def home_page():
 
   <section class="blk offline" aria-labelledby="h-off">
     <h2 id="h-off">{icon("download")}Für unterwegs speichern</h2>
-    <p>Am Fluss ist der Handyempfang manchmal schwach. Alle Seiten werden deshalb beim ersten Besuch automatisch auf Ihrem Gerät gespeichert und funktionieren danach auch ohne Internet.</p>
+    <p>Am Fluss ist der Handyempfang manchmal schwach. Alle Stationsseiten werden deshalb beim ersten Besuch automatisch auf Ihrem Gerät gespeichert und funktionieren danach auch ohne Internet.</p>
     <p>Die Bildergalerien können Sie zusätzlich speichern (ca. {gallery_size()}):</p>
     <button class="btn" type="button" id="save-gallery" data-urls="{e(json.dumps(gallery_files()))}">Alle Bilder speichern</button>
     <p class="save-status" id="save-status" aria-live="polite"></p>
@@ -1333,15 +1027,6 @@ def home_page():
 </div>
 </main>
 ''' + FOOT
-
-
-def redirect_page(target):
-    return f'''<!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><title>Weiterleitung – {SITE}</title>
-<meta name="robots" content="noindex"><link rel="canonical" href="{target}">
-<meta http-equiv="refresh" content="0; url={target}"></head>
-<body><p>Diese Seite ist umgezogen: <a href="{target}">weiter zur neuen Seite</a>.</p></body></html>
-'''
 
 
 def simple_page(slug, title, body):
@@ -1369,7 +1054,7 @@ DATENSCHUTZ = '''<div class="blk todo"><p><strong>Platzhalter:</strong> Vor der 
 <section class="blk"><h2>Hosting über GitHub Pages</h2>
 <p>Diese Website wird über GitHub Pages (GitHub Inc.) bereitgestellt. Beim Aufruf der Seiten verarbeitet der Anbieter technisch notwendige Daten wie die IP-Adresse. [Details und Rechtsgrundlage ergänzen.]</p></section>
 <section class="blk"><h2>Kartendienst OpenStreetMap</h2>
-<p>Auf der Startseite, den Stations- und den Themenseiten wird eine interaktive Karte angezeigt, sobald Sie zu ihr scrollen. Die Kartenbilder werden dabei von den Servern der OpenStreetMap Foundation (St John’s Innovation Centre, Cowley Road, Cambridge, CB4 0WS, Vereinigtes Königreich) geladen. Dabei wird Ihre IP-Adresse an diese Server übertragen. Weitere Informationen: <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">Datenschutzerklärung der OpenStreetMap Foundation</a>. [Rechtsgrundlage, z. B. Art. 6 Abs. 1 lit. f DSGVO, und Drittlandübermittlung rechtlich prüfen lassen.]</p>
+<p>Auf der Startseite und den Stationsseiten wird eine interaktive Karte angezeigt, sobald Sie zu ihr scrollen. Die Kartenbilder werden dabei von den Servern der OpenStreetMap Foundation (St John’s Innovation Centre, Cowley Road, Cambridge, CB4 0WS, Vereinigtes Königreich) geladen. Dabei wird Ihre IP-Adresse an diese Server übertragen. Weitere Informationen: <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">Datenschutzerklärung der OpenStreetMap Foundation</a>. [Rechtsgrundlage, z. B. Art. 6 Abs. 1 lit. f DSGVO, und Drittlandübermittlung rechtlich prüfen lassen.]</p>
 <p>Die Funktion „Mein Standort“ fragt Ihre Position nur nach Antippen des Buttons ab. Die Position wird ausschließlich in Ihrem Browser verwendet und nicht übertragen.</p></section>
 <section class="blk"><h2>Links zu sozialen Netzwerken</h2>
 <p>Diese Website verlinkt auf Instagram (Meta Platforms Ireland Ltd.) und Facebook (Meta Platforms Ireland Ltd.). Es handelt sich um einfache Links, es werden keine Inhalte eingebettet. Daten werden erst übertragen, wenn Sie einen Link anklicken und die jeweilige Plattform aufrufen; dort gelten deren Datenschutzbestimmungen.</p></section>
@@ -1380,7 +1065,7 @@ DATENSCHUTZ = '''<div class="blk todo"><p><strong>Platzhalter:</strong> Vor der 
 <section class="blk"><h2>Ihre Rechte</h2><p>[Auskunft, Berichtigung, Löschung, Beschwerderecht usw. ergänzen]</p></section>'''
 
 NOT_FOUND = '''<p class="lead">Diese Seite gibt es leider nicht. Vielleicht hat sich die Adresse geändert.</p>
-<p>Alle Stationen und Themen des Informationspfads finden Sie auf der Startseite.</p>'''
+<p>Alle Stationen des Informationspfads finden Sie auf der Startseite.</p>'''
 
 
 def write_manifest():
@@ -1404,11 +1089,10 @@ def write_manifest():
 
 def write_sw():
     """Erzeugt sw.js: Liste der vorab gespeicherten Dateien + Version (Fingerabdruck aller Dateien)."""
-    pages = (["index.html"] + [f'{s["slug"]}.html' for s in STATIONS + TOPICS]
-             + ["impressum.html", "datenschutz.html", "404.html"])
+    pages = ["index.html"] + [f'{s["slug"]}.html' for s in STATIONS] + ["impressum.html", "datenschutz.html", "404.html"]
     files = ["css/style.css", "js/main.js", "js/map.js", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css",
              "manifest.webmanifest", "assets/logo.svg", "assets/icon-192.png", "assets/apple-touch-icon.png",
-             img("hero")] + [img(f'{s["slug"]}-0') for s in STATIONS + TOPICS]
+             img("hero")] + [img(f'{s["slug"]}-0') for s in STATIONS]
     precache = ["./"] + pages + files
     h = hashlib.sha1()
     for f in pages + files + gallery_files() + ["sw-template.js"]:
@@ -1431,16 +1115,12 @@ if __name__ == "__main__":
     if MAKE_PLACEHOLDERS:
         write_placeholders()
     write("index.html", home_page())
-    for s in STATIONS:
-        write(f"{s['slug']}.html", station_page(s))
-    for t in TOPICS:
-        write(f"{t['slug']}.html", topic_page(t))
-    for old, new in REDIRECTS.items():
-        write(old, redirect_page(new))
+    for i, s in enumerate(STATIONS):
+        write(f"{s['slug']}.html", station_page(i, s))
     write("impressum.html", simple_page("impressum", "Impressum", IMPRESSUM))
     write("datenschutz.html", simple_page("datenschutz", "Datenschutz", DATENSCHUTZ))
     write("404.html", simple_page("404", "Seite nicht gefunden", NOT_FOUND))
     write(".nojekyll", "")
     write_manifest()
     write_sw()
-    print(f"Fertig: {len(STATIONS)} Stationen, {len(TOPICS)} Themen, {len(REDIRECTS)} Weiterleitungen.")
+    print(f"Fertig: {len(STATIONS) + 4} Seiten erzeugt.")
