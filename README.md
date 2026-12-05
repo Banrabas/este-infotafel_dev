@@ -46,18 +46,6 @@ Die HTML-Dateien lassen sich auch direkt bearbeiten. Ein erneuter Lauf von `buil
 - Die schematische Karte im Fallback wird automatisch aus den Koordinaten gezeichnet.
 - **Themen an mehreren Orten:** Mit `also_at` (Liste von Seitennamen) bei einer Station, zum Beispiel `also_at=["totholz", "renaturierung"]` beim Kiesbett, werden diese Orte auf der Karte der Themenseite orange hervorgehoben. Darunter erscheinen Links zu den Orten. Auf den Ortsseiten steht dann „Hier sehen Sie außerdem: Kiesbett“.
 
-## Offline-Modus
-
-Der Pfad funktioniert nach dem ersten Besuch auch ohne Handyempfang. Möglich macht das ein Service Worker.
-
-- Beim ersten Besuch werden automatisch gespeichert: alle Seiten, CSS/JS, Leaflet und alle Titelbilder.
-- Die Galeriebilder speichert der Button „Alle Bilder speichern“ auf der Startseite. Bereits angesehene Bilder werden ohnehin gespeichert.
-- Seiten, CSS und JS kommen zuerst aus dem Netz (maximal 3 s), sonst aus dem Speicher. Mit Netz ist also immer die aktuelle Version zu sehen.
-- OSM-Kartenkacheln werden nur gespeichert, wenn sie schon einmal angezeigt wurden (maximal 300). Ein Vorab-Download ist laut OSM-Nutzungsrichtlinie nicht erlaubt.
-- `sw.js` wird von `build.py` aus `sw-template.js` **erzeugt**, samt Dateiliste und Versionsnummer. Bitte nur `sw-template.js` bearbeiten. Nach jeder Änderung `python3 build.py` ausführen, dann bekommt der Speicher eine neue Version und alte Daten werden gelöscht.
-- `manifest.webmanifest` und die Icons in `assets/` ermöglichen „Zum Startbildschirm hinzufügen“.
-- Lokal testen lässt sich das nur über einen Webserver, zum Beispiel `python3 -m http.server`, nicht durch Doppelklick auf die HTML-Datei.
-
 ## Hell / Dunkel
 
 Die Seite folgt der Systemeinstellung des Geräts (`prefers-color-scheme`). Der Mond- bzw. Sonnen-Button in der Kopfleiste schaltet manuell um, die Wahl merkt sich der Browser. Alle Farben sind als CSS-Variablen in `css/style.css` definiert. Die Werte für den Dunkelmodus stehen im Abschnitt „Dunkelmodus“.

@@ -12,7 +12,6 @@ Eigene Fotos:  Dateien in assets/ ersetzen (z. B. assets/kiesbett-0.jpg)
 und unten IMG_EXT = "jpg" setzen. Mit MAKE_PLACEHOLDERS = False werden
 die gezeichneten Platzhalter nicht mehr erzeugt.
 """
-import hashlib
 import html
 import json
 import os
@@ -693,7 +692,6 @@ ICONS = {
     "pin": '<path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>',
     "instagram": '<path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/>',
     "facebook": '<path d="M13.5 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.3h2.8V22z"/>',
-    "download": '<path d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3zM4 18h16v2H4z"/>',
     "heart": '<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/>',
 }
 
@@ -716,8 +714,6 @@ def head(title, desc, prefix=""):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="css/style.css">
 <script>try{{var d=document.documentElement,f=localStorage.getItem("este-fs"),t=localStorage.getItem("este-theme");if(f>0)d.dataset.fs=f;if(t==="dark"||t==="light")d.dataset.theme=t}}catch(e){{}}</script>
 </head>
@@ -934,15 +930,6 @@ def map_box(active):
             f'data-related="{",".join(str(j + 1) for j in rel)}">{path_map(active, rel)}</div>')
 
 
-def gallery_files():
-    return [img(f'{s["slug"]}-{k}') for s in STATIONS for k in range(1, len(s["gallery"]) + 1)]
-
-
-def gallery_size():
-    total = sum(os.path.getsize(f) for f in gallery_files() if os.path.exists(f))
-    return f"{max(1, round(total / 1024))} KB" if total < 1024 * 1024 else f"{total / 1024 / 1024:.1f} MB".replace(".", ",")
-
-
 def home_page():
     cards = "".join(
         f'<li><a class="scard" href="{s["slug"]}.html"><span class="scard-img">'
@@ -1005,15 +992,6 @@ def home_page():
     </ul>
   </section>
 
-  <section class="blk offline" aria-labelledby="h-off">
-    <h2 id="h-off">{icon("download")}Für unterwegs speichern</h2>
-    <p>Am Fluss ist der Handyempfang manchmal schwach. Alle Stationsseiten werden deshalb beim ersten Besuch automatisch auf Ihrem Gerät gespeichert und funktionieren danach auch ohne Internet.</p>
-    <p>Die Bildergalerien können Sie zusätzlich speichern (ca. {gallery_size()}):</p>
-    <button class="btn" type="button" id="save-gallery" data-urls="{e(json.dumps(gallery_files()))}">Alle Bilder speichern</button>
-    <p class="save-status" id="save-status" aria-live="polite"></p>
-    <p class="hint">Tipp: Über das Browsermenü „Zum Startbildschirm hinzufügen“ können Sie den Pfad wie eine App öffnen.</p>
-  </section>
-
   <section class="blk about" aria-labelledby="h-about">
     <h2 id="h-about">{icon("info")}Über dieses Projekt</h2>
     <p>{e(CREDIT_LONG)}</p>
@@ -1058,52 +1036,12 @@ DATENSCHUTZ = '''<div class="blk todo"><p><strong>Platzhalter:</strong> Vor der 
 <p>Die Funktion „Mein Standort“ fragt Ihre Position nur nach Antippen des Buttons ab. Die Position wird ausschließlich in Ihrem Browser verwendet und nicht übertragen.</p></section>
 <section class="blk"><h2>Links zu sozialen Netzwerken</h2>
 <p>Diese Website verlinkt auf Instagram (Meta Platforms Ireland Ltd.) und Facebook (Meta Platforms Ireland Ltd.). Es handelt sich um einfache Links, es werden keine Inhalte eingebettet. Daten werden erst übertragen, wenn Sie einen Link anklicken und die jeweilige Plattform aufrufen; dort gelten deren Datenschutzbestimmungen.</p></section>
-<section class="blk"><h2>Offline-Speicherung</h2>
-<p>Damit der Pfad auch ohne Handyempfang funktioniert, speichert Ihr Browser die Seiten, Bilder und bereits angesehene Kartenausschnitte lokal auf Ihrem Gerät (Service Worker / Cache Storage). Dabei werden keine Daten an uns übertragen. Sie können den Speicher jederzeit über die Browsereinstellungen („Websitedaten löschen“) entfernen.</p></section>
 <section class="blk"><h2>Keine Cookies, kein Tracking</h2>
 <p>Diese Website verwendet keine Cookies und keine Analyse-Werkzeuge. Lediglich die gewählte Schriftgröße wird – falls geändert – im lokalen Speicher Ihres Browsers abgelegt und nicht übertragen.</p></section>
 <section class="blk"><h2>Ihre Rechte</h2><p>[Auskunft, Berichtigung, Löschung, Beschwerderecht usw. ergänzen]</p></section>'''
 
 NOT_FOUND = '''<p class="lead">Diese Seite gibt es leider nicht. Vielleicht hat sich die Adresse geändert.</p>
 <p>Alle Stationen des Informationspfads finden Sie auf der Startseite.</p>'''
-
-
-def write_manifest():
-    write("manifest.webmanifest", json.dumps({
-        "name": "Digitaler Informationspfad Este",
-        "short_name": "Infopfad Este",
-        "description": "Digitaler Naturlehrpfad an der Este in Niedersachsen",
-        "lang": "de",
-        "start_url": "./index.html",
-        "scope": "./",
-        "display": "standalone",
-        "background_color": "#F5F6F1",
-        "theme_color": "#1F4D3A",
-        "icons": [
-            {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
-            {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png"},
-            {"src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
-        ],
-    }, ensure_ascii=False, indent=2))
-
-
-def write_sw():
-    """Erzeugt sw.js: Liste der vorab gespeicherten Dateien + Version (Fingerabdruck aller Dateien)."""
-    pages = ["index.html"] + [f'{s["slug"]}.html' for s in STATIONS] + ["impressum.html", "datenschutz.html", "404.html"]
-    files = ["css/style.css", "js/main.js", "js/map.js", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css",
-             "manifest.webmanifest", "assets/logo.svg", "assets/icon-192.png", "assets/apple-touch-icon.png",
-             img("hero")] + [img(f'{s["slug"]}-0') for s in STATIONS]
-    precache = ["./"] + pages + files
-    h = hashlib.sha1()
-    for f in pages + files + gallery_files() + ["sw-template.js"]:
-        if os.path.exists(f):
-            h.update(f.encode())
-            with open(f, "rb") as fh:
-                h.update(fh.read())
-    tpl = open("sw-template.js", encoding="utf-8").read()
-    out = tpl.replace("__VERSION__", h.hexdigest()[:10]).replace("__PRECACHE__", json.dumps(precache))
-    out = out.replace("WIRD VON build.py AUS sw-template.js ERZEUGT", "AUTOMATISCH ERZEUGT von build.py aus sw-template.js – nicht direkt bearbeiten")
-    write("sw.js", out)
 
 
 def write(name, content):
@@ -1121,6 +1059,4 @@ if __name__ == "__main__":
     write("datenschutz.html", simple_page("datenschutz", "Datenschutz", DATENSCHUTZ))
     write("404.html", simple_page("404", "Seite nicht gefunden", NOT_FOUND))
     write(".nojekyll", "")
-    write_manifest()
-    write_sw()
     print(f"Fertig: {len(STATIONS) + 4} Seiten erzeugt.")

@@ -61,10 +61,7 @@
     var touch = L.Browser.touch && L.Browser.mobile;
     var map = L.map(el, { scrollWheelZoom: false, dragging: !touch, tap: false });
     map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
-    L.tileLayer(TILES, { maxZoom: 19, attribution: ATTR, crossOrigin: true }).addTo(map);
-    if (navigator.onLine === false) {
-      msg.textContent = "Offline: Es werden nur Kartenausschnitte angezeigt, die vorher schon einmal geladen wurden. Stationen und „Mein Standort“ funktionieren trotzdem.";
-    }
+    L.tileLayer(TILES, { maxZoom: 19, attribution: ATTR }).addTo(map);
 
     /* Vereinfachte Verbindungslinie der Stationen (gerade Linien, nicht der echte Weg) */
     var line = pts.map(function (p) { return [p.lat, p.lon]; });

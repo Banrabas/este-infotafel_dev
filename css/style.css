@@ -363,25 +363,6 @@ a { color: var(--river); text-underline-offset: .18em; }
 .theme-btn[aria-pressed="true"] .i-moon { display: none; }
 .about { border-left: 5px solid var(--moss); }
 
-/* Offline-Modus */
-.offline { border-left: 5px solid var(--river); }
-.offline .ico { fill: var(--river); }
-.offline .btn { margin-top: .4rem; }
-.offline .btn[disabled] { opacity: .6; cursor: progress; }
-.save-status { font-weight: 600; color: var(--head); }
-.save-status:empty { display: none; }
-.toast, .offline-bar {
-  position: fixed; z-index: 1300; left: 50%; transform: translateX(-50%);
-  width: max-content; max-width: calc(100vw - 2rem); padding: .6rem 1.1rem; border-radius: 99px;
-  font-weight: 600; font-size: .95rem; box-shadow: 0 4px 20px rgba(0, 0, 0, .25); text-align: center;
-}
-.toast { bottom: 1.25rem; background: #1F4D3A; color: #fff; transition: opacity .6s, transform .6s; }
-.toast.out { opacity: 0; transform: translate(-50%, 1rem); }
-.offline-bar { bottom: .75rem; padding: .35rem .9rem; font-size: .8rem; background: #4A3A12; color: #FFE9B8; opacity: .95; pointer-events: none; }
-.is-offline a[target="_blank"]::after { content: " (nur mit Internet)"; font-weight: 400; font-size: .8em; opacity: .85; }
-.is-offline .soc::after, .is-offline .leaflet-control-attribution a::after { content: none !important; }
-.is-offline .soc { opacity: .55; }
-
 /* Themen an mehreren Stationen (z. B. Kiesbett) */
 .pin-rel span { background: var(--pin-bg); border-color: var(--accent); color: var(--accent); width: 38px; height: 38px; font-size: 17px; box-shadow: 0 0 0 6px rgba(217, 119, 47, .35), 0 2px 8px rgba(0,0,0,.3); animation: rel-pulse 2s ease-in-out 3; }
 @keyframes rel-pulse { 50% { box-shadow: 0 0 0 12px rgba(217, 119, 47, .15), 0 2px 8px rgba(0,0,0,.3); } }
