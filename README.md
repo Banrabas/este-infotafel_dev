@@ -44,6 +44,7 @@ Die HTML-Dateien lassen sich auch direkt bearbeiten. Ein erneuter Lauf von `buil
   - Links „In OpenStreetMap öffnen“ und „Route hierher“
 - Auf Smartphones lässt sich die Karte erst nach einem Antippen verschieben, damit die Seite normal scrollt.
 - Die schematische Karte im Fallback wird automatisch aus den Koordinaten gezeichnet.
+- **Themen an mehreren Orten:** Mit `also_at` (Liste von Seitennamen) bei einer Station, zum Beispiel `also_at=["totholz", "renaturierung"]` beim Kiesbett, werden diese Orte auf der Karte der Themenseite orange hervorgehoben. Darunter erscheinen Links zu den Orten. Auf den Ortsseiten steht dann „Hier sehen Sie außerdem: Kiesbett“.
 
 ## Offline-Modus
 

@@ -43,6 +43,7 @@
     try { pts = JSON.parse(box.getAttribute("data-points")); } catch (e) { return; }
     if (!pts || !pts.length) return;
     var act = +box.getAttribute("data-active");
+    var rel = (box.getAttribute("data-related") || "").split(",").filter(Boolean).map(Number);
     var L = window.L;
 
     box.innerHTML = "";
@@ -71,26 +72,33 @@
       L.polyline(line, { color: "#1F4D3A", weight: 3, opacity: 0.75, dashArray: "6 9", interactive: false }).addTo(map);
     }
 
-    var activeMarker = null;
+    var activeMarker = null, relMarkers = [];
     pts.forEach(function (p) {
       var on = p.n === act;
+      var isRel = !on && rel.indexOf(p.n) !== -1;
+      var also = p.a && p.a.length ? "<br><small>Auch hier: " + p.a.map(esc).join(", ") + "</small>" : "";
       var m = L.marker([p.lat, p.lon], {
-        icon: L.divIcon({ className: "pin" + (on ? " pin-on" : ""), html: "<span>" + p.n + "</span>", iconSize: [38, 38], iconAnchor: [19, 19], popupAnchor: [0, -16] }),
+        icon: L.divIcon({ className: "pin" + (on ? " pin-on" : isRel ? " pin-rel" : ""), html: "<span>" + p.n + "</span>", iconSize: [38, 38], iconAnchor: [19, 19], popupAnchor: [0, -16] }),
         title: "Station " + p.n + ": " + p.t,
         alt: "Station " + p.n + ": " + p.t,
-        zIndexOffset: on ? 1000 : 0
+        zIndexOffset: on ? 1000 : isRel ? 500 : 0
       }).addTo(map);
       m.bindPopup(on
-        ? '<strong>Sie sind hier</strong><br>Station ' + p.n + ": " + esc(p.t)
-        : '<strong>Station ' + p.n + '</strong><br><a href="' + esc(p.u) + '">' + esc(p.t) + " →</a>");
+        ? '<strong>Sie sind hier</strong><br>Station ' + p.n + ": " + esc(p.t) + also
+        : '<strong>Station ' + p.n + '</strong><br><a href="' + esc(p.u) + '">' + esc(p.t) + " →</a>" + also);
       if (on) activeMarker = m;
+      if (isRel) relMarkers.push(m);
     });
 
-    if (activeMarker) {
+    if (relMarkers.length) {
+      var rb = L.latLngBounds(relMarkers.map(function (m) { return m.getLatLng(); }));
+      if (activeMarker) rb.extend(activeMarker.getLatLng());
+      map.fitBounds(rb, { paddingTopLeft: [50, 70], paddingBottomRight: [50, touch ? 110 : 50], maxZoom: 16 });
+    } else if (activeMarker) {
       map.setView(activeMarker.getLatLng(), 16);
       activeMarker.openPopup();
     } else {
-      map.fitBounds(L.latLngBounds(line), { padding: [36, 36], maxZoom: 16 });
+      map.fitBounds(L.latLngBounds(line), { paddingTopLeft: [50, 70], paddingBottomRight: [50, touch ? 110 : 50], maxZoom: 16 });
     }
 
     /* Button „Mein Standort“ – fragt die Position erst nach Antippen ab */

@@ -88,6 +88,8 @@ STATIONS = [
                  "Querschnitt: Sauerstoff gelangt tief in den Untergrund.",
                  "Flache Kiesbänke bei Niedrigwasser."],
         lat="", lon="",   # Koordinaten folgen
+        # Orte (Seitennamen), an denen man das Thema Kiesbett sieht → werden auf der Karte hervorgehoben
+        also_at=["totholz", "renaturierung"],
     ),
     dict(
         slug="laichplatz-forelle",
@@ -278,6 +280,17 @@ STATIONS = [
 
 for _s in STATIONS:
     _s.setdefault("extra", [])
+    _s.setdefault("also_at", [])
+
+
+def related_idx(s):
+    """Indizes der Stationen, an denen das Thema von s ebenfalls zu sehen ist."""
+    return [j for j, o in enumerate(STATIONS) if o["slug"] in s["also_at"]]
+
+
+def topics_at(o):
+    """Themen-Stationen, die auf den Ort o verweisen (z. B. Kiesbett bei Totholz)."""
+    return [t for t in STATIONS if o["slug"] in t["also_at"]]
 
 
 def station_points(s):
@@ -770,9 +783,23 @@ def station_page(i, s):
                f'target="_blank" rel="noopener">Route hierher</a></p>')
     else:
         coord, osm = "Der genaue Standort dieser Station wird noch ergänzt.", ""
+    rel = related_idx(s)
+    chips = lambda lst: "".join(
+        f'<a class="also-chip" href="{STATIONS[j]["slug"]}.html"><span class="num">{j + 1}</span>{e(STATIONS[j]["title"])}</a>'
+        for j in lst)
+    also = ""
+    if rel:
+        also = (f'<div class="also"><p><strong>{e(s["title"])}</strong> sehen Sie an diesen Stationen – '
+                f'auf der Karte orange markiert:</p><div class="also-list">{chips(rel)}</div></div>')
+        if not sp:
+            coord = ""
+    back = [STATIONS.index(t) for t in topics_at(s)]
+    if back:
+        also += (f'<div class="also"><p>Hier sehen Sie außerdem:</p><div class="also-list">{chips(back)}</div></div>')
+    map_title = f"Hier finden Sie: {s['title']}" if rel and not sp else "Standort dieser Station"
     cur = 'aria-current="page" '
     dots = "".join(
-        f'<a class="pd{" on" if o is s else ""}" href="{o["slug"]}.html" '
+        f'<a class="pd{" on" if o is s else (" rel" if j in rel else "")}" href="{o["slug"]}.html" '
         f'{cur if o is s else ""}aria-label="Station {j+1}: {e(o["title"])}">{j+1}</a>'
         for j, o in enumerate(STATIONS))
     return head(f'{s["title"]} – {SITE}', s["intro"][:155]) + f'''<main id="inhalt">
@@ -817,9 +844,10 @@ def station_page(i, s):
   </section>
 
   <section class="blk" aria-labelledby="h-map">
-    <h2 id="h-map">{icon("pin")}Standort dieser Station</h2>
+    <h2 id="h-map">{icon("pin")}{e(map_title)}</h2>
     {map_box(i)}
-    <p class="coord"><strong>Koordinaten:</strong> {coord}</p>
+    {also}
+    {f'<p class="coord"><strong>Koordinaten:</strong> {coord}</p>' if coord else ''}
     {osm}
   </section>
 
@@ -836,7 +864,7 @@ def station_page(i, s):
 ''' + FOOT
 
 
-def path_map(active=None):
+def path_map(active=None, rel=()):
     """Schematische Karte (Fallback ohne JavaScript): Stationen nach ihren Koordinaten."""
     import math
     raw = [(j, float(la), float(lo)) for j, o in enumerate(STATIONS) for la, lo, _ in station_points(o)]
@@ -854,7 +882,8 @@ def path_map(active=None):
                    f'<polyline points="{line}" stroke="#B89E78" stroke-width="3" stroke-dasharray="8 7" fill="none"/>')
         for j, x, y in xy:
             on = j == active
-            out.append(f'<g class="mp{" on" if on else ""}"><circle cx="{x:.0f}" cy="{y:.0f}" r="{17 if on else 14}"/>'
+            cls = " on" if on else (" rel" if j in rel else "")
+            out.append(f'<g class="mp{cls}"><circle cx="{x:.0f}" cy="{y:.0f}" r="{17 if on else 14}"/>'
                        f'<text x="{x:.0f}" y="{y+5:.0f}" text-anchor="middle">{j+1}</text></g>')
             if on:
                 out.append(f'<g class="you"><rect x="{x-46:.0f}" y="{y-58:.0f}" width="92" height="28" rx="14"/>'
@@ -886,19 +915,23 @@ def map_box(active):
     """Kartencontainer: zeigt zuerst die schematische Karte; js/map.js ersetzt sie
     beim Scrollen durch die interaktive OpenStreetMap-Karte."""
     pts = [dict(n=j + 1, t=o["title"] + (f" – {lb}" if lb else ""), u=f'{o["slug"]}.html',
-                lat=float(la), lon=float(lo))
+                lat=float(la), lon=float(lo), a=[t["title"] for t in topics_at(o)])
            for j, o in enumerate(STATIONS) for la, lo, lb in station_points(o)]
+    rel = related_idx(STATIONS[active]) if active is not None else []
     data = e(json.dumps(pts, ensure_ascii=False, separators=(",", ":")))
     act = -1 if active is None else active + 1
     if active is None:
         label = "Übersichtskarte der Stationen entlang der Este"
+    elif rel:
+        label = (f"Karte: {STATIONS[active]['title']} finden Sie an Station "
+                 + " und ".join(str(j + 1) for j in rel))
     elif station_points(STATIONS[active]):
         label = f"Karte mit dem Standort von Station {active + 1}"
     else:
         label = "Übersichtskarte der Stationen – der Standort dieser Station wird noch ergänzt"
     home = " map-home" if active is None else ""
-    return (f'<div class="map{home}" role="img" aria-label="{label}" data-points="{data}" data-active="{act}">'
-            f'{path_map(active)}</div>')
+    return (f'<div class="map{home}" role="img" aria-label="{label}" data-points="{data}" data-active="{act}" '
+            f'data-related="{",".join(str(j + 1) for j in rel)}">{path_map(active, rel)}</div>')
 
 
 def gallery_files():

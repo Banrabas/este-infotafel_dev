@@ -382,6 +382,19 @@ a { color: var(--river); text-underline-offset: .18em; }
 .is-offline .soc::after, .is-offline .leaflet-control-attribution a::after { content: none !important; }
 .is-offline .soc { opacity: .55; }
 
+/* Themen an mehreren Stationen (z. B. Kiesbett) */
+.pin-rel span { background: var(--pin-bg); border-color: var(--accent); color: var(--accent); width: 38px; height: 38px; font-size: 17px; box-shadow: 0 0 0 6px rgba(217, 119, 47, .35), 0 2px 8px rgba(0,0,0,.3); animation: rel-pulse 2s ease-in-out 3; }
+@keyframes rel-pulse { 50% { box-shadow: 0 0 0 12px rgba(217, 119, 47, .15), 0 2px 8px rgba(0,0,0,.3); } }
+.mp.rel circle { stroke: var(--accent); stroke-width: 5; }
+.mp.rel text { fill: var(--accent); }
+.pd.rel { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 3px rgba(217, 119, 47, .25); }
+.also { margin-top: .9rem; }
+.also p { margin: 0 0 .45rem !important; }
+.also-list { display: flex; flex-wrap: wrap; gap: .5rem; }
+.also-chip { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .3rem .9rem .3rem .35rem; border: 2px solid var(--accent); border-radius: 99px; text-decoration: none; font-weight: 700; color: var(--head); background: var(--card); }
+.also-chip .num { width: 1.9rem; height: 1.9rem; font-size: .95rem; }
+.also-chip:hover { background: var(--river-lt); }
+
 /* Warnhinweis Laichzeit */
 .warn {
   display: grid; gap: .9rem; margin: 1.25rem 0; padding: 1.2rem 1.1rem;
