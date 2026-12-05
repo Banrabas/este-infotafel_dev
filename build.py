@@ -87,7 +87,7 @@ STATIONS = [
         gallery=["Das Wasser strömt durch die Lücken zwischen den Steinen.",
                  "Querschnitt: Sauerstoff gelangt tief in den Untergrund.",
                  "Flache Kiesbänke bei Niedrigwasser."],
-        lat="53.346694", lon="9.726222",
+        lat="", lon="",   # Koordinaten folgen
     ),
     dict(
         slug="laichplatz-forelle",
@@ -125,7 +125,7 @@ STATIONS = [
         gallery=["Eine Bachforelle mit ihren typischen roten Punkten.",
                  "In der Laichgrube entwickeln sich die Eier gut geschützt im Kies.",
                  "Flache, gut überströmte Abschnitte sind ideale Laichplätze."],
-        lat="53.341972", lon="9.724444",
+        lat="", lon="",   # Koordinaten folgen
     ),
     dict(
         slug="totholz",
@@ -161,7 +161,8 @@ STATIONS = [
         gallery=["Ein umgestürzter Stamm lenkt die Strömung.",
                  "Baumpilze zersetzen das Holz langsam.",
                  "Moose und Algen überziehen das feuchte Holz."],
-        lat="53.337787", lon="9.729379",
+        lat="", lon="",   # Hauptstelle folgt
+        extra=[("53.308750", "9.752361", "weitere Stelle")],  # 53°18'31.5"N 9°45'08.5"E
     ),
     dict(
         slug="eisvogel",
@@ -197,7 +198,7 @@ STATIONS = [
         gallery=["Auf der Sitzwarte: geduldig auf Beute warten.",
                  "Sturzflug: Mit angelegten Flügeln geht es ins Wasser.",
                  "Steile Uferwände sind ideale Brutplätze."],
-        lat="53.333602", lon="9.734315",
+        lat="53.329417", lon="9.739250",  # Neststelle: 53°19'45.9"N 9°44'21.3"E
     ),
     dict(
         slug="springkraut",
@@ -233,9 +234,61 @@ STATIONS = [
         gallery=["Die Blüten erinnern an kleine Helme.",
                  "Dichte Bestände verdrängen heimische Pflanzen am Ufer.",
                  "Gemeinsam aktiv: Ausreißen vor der Samenreife."],
-        lat="53.329417", lon="9.739250",
+        lat="53.346694", lon="9.726222",  # 53°20'48.1"N 9°43'34.4"E
+    ),
+    dict(
+        slug="renaturierung",
+        title="Renaturierung der Este",
+        short="Dem Fluss seinen Raum zurückgeben",
+        intro="Viele Flüsse wurden früher begradigt, eingeengt und befestigt. An diesem "
+              "Abschnitt der Este wurde der Fluss wieder naturnäher gestaltet – damit Fische, "
+              "Insekten und Pflanzen hier wieder Lebensraum finden.",
+        facts=[("Ziel", "naturnaher Fluss"), ("Maßnahmen", "Kies, Totholz, Ufer"),
+               ("Partner", "FUN e.V.")],
+        main=[
+            ("Was bedeutet Renaturierung?",
+             "Bei einer Renaturierung werden frühere Eingriffe in ein Gewässer teilweise "
+             "rückgängig gemacht. Ziel ist ein Fluss, der sich wieder selbst gestalten kann: "
+             "mit Kurven, unterschiedlichen Tiefen und lebendigen Ufern."),
+            ("Was hier gemacht wurde",
+             "Typische Maßnahmen an der Este sind das Einbringen von Kies als Laichplatz, das "
+             "Einbauen von Totholz, das Abflachen steiler Ufer und das Pflanzen von "
+             "standorttypischen Gehölzen wie Erlen. [Platzhalter: konkrete Maßnahmen, Jahr "
+             "und Beteiligte an diesem Abschnitt ergänzen.]"),
+            ("Was sich verändert",
+             "Schon nach wenigen Jahren entstehen neue Strukturen: Kiesbänke, ruhige "
+             "Buchten und schnell überströmte Bereiche. Junge Bäume beschatten das Wasser und "
+             "halten es auch im Sommer kühl."),
+        ],
+        why="Naturnahe Flüsse sind artenreicher, halten Hochwasser besser zurück und "
+            "reinigen ihr Wasser selbst. Die Europäische Wasserrahmenrichtlinie verlangt einen "
+            "guten ökologischen Zustand der Gewässer – Renaturierungen sind dafür ein "
+            "wichtiger Baustein.",
+        species=[("Bachforelle", "fisch"), ("Groppe", "fisch"), ("Eisvogel", "vogel"),
+                 ("Gebänderte Prachtlibelle", "insekt"), ("Köcherfliegenlarve", "insekt"),
+                 ("Schwarz-Erle", "pflanze"), ("Flutender Hahnenfuß", "pflanze")],
+        fact="Ein natürlich gewundener Fluss ist deutlich länger als ein begradigter – "
+             "und bietet dadurch auf derselben Strecke viel mehr Lebensraum.",
+        gallery=["Vorher und nachher: aus einem begradigten Graben wird wieder ein gewundener Fluss.",
+                 "Neu eingebrachter Kies bietet Forellen Laichplätze.",
+                 "Junge Erlen sichern das Ufer und spenden später Schatten."],
+        lat="53.341972", lon="9.724444",  # 53°20'31.1"N 9°43'28.0"E
     ),
 ]
+
+for _s in STATIONS:
+    _s.setdefault("extra", [])
+
+
+def station_points(s):
+    """Alle Kartenpunkte einer Station: Hauptstelle (falls bekannt) + weitere Stellen."""
+    pts = [(s["lat"], s["lon"], "")] if s["lat"] and s["lon"] else []
+    return pts + [tuple(x) for x in s["extra"]]
+
+
+# Nummerierung von Süden (1) nach Norden; Stationen ohne Koordinaten kommen ans Ende.
+STATIONS = sorted(STATIONS, key=lambda s: (0, min(float(p[0]) for p in station_points(s)))
+                  if station_points(s) else (1, 0))
 
 GROUP_LABEL = dict(fisch="Fisch", insekt="Insekt", vogel="Vogel", pflanze="Pflanze",
                    krebs="Krebstier", pilz="Pilz", sonstige="Tier")
@@ -552,7 +605,43 @@ def pic_logo():
             '<path d="M6 44c7-6 13 4 20-1s13 5 20 0 10-3 12-1v12H6z" fill="#7DC0D0"/></svg>')
 
 
-PICTURES = dict(kiesbett=pic_kiesbett, **{"laichplatz-forelle": pic_forelle},
+def young_tree(x, y, s=1.0):
+    return (f'<g transform="translate({x},{y}) scale({s})">'
+            '<path d="M0,0 L0,-120" stroke="#6B4E37" stroke-width="8"/>'
+            '<path d="M14,0 L14,-90" stroke="#C9B28A" stroke-width="5"/>'
+            '<circle cx="0" cy="-140" r="42" fill="#5E8C4A"/><circle cx="-22" cy="-118" r="28" fill="#6F9F55"/>'
+            '<circle cx="22" cy="-122" r="30" fill="#4F7D3E"/></g>')
+
+
+def pic_renaturierung(v, rng):
+    if v in (0, 3):
+        d, b = landscape(rng, "day" if v == 0 else "cool", 360)
+        b += stones(rng, 40, 620, 1100, 600, 780, 10, 28)
+        for i in range(5 if v == 0 else 7):
+            b += young_tree(60 + i * (95 if v == 0 else 75) + rng.randint(-15, 15), 760 - i * 40, 1.1 - i * 0.08)
+        b += ('<g transform="rotate(-10 860 560)"><rect x="740" y="540" width="300" height="34" rx="17" fill="#6B4E37"/>'
+              '<path d="M780,540 l-30,-40 M960,542 l30,-50" stroke="#5B4330" stroke-width="12" stroke-linecap="round"/></g>')
+        return d, b
+    if v == 1:  # vorher / nachher
+        d = grad("wat", [(0, "#9FCFD6"), (1, "#2F7A92")])
+        b = f'<rect width="{W}" height="{H}" fill="#8FB06D"/>'
+        b += '<rect x="0" y="0" width="598" height="800" fill="#A7B98A"/>'
+        b += '<rect x="230" y="0" width="140" height="800" fill="url(#wat)"/>'
+        b += '<rect x="210" y="0" width="22" height="800" fill="#9AA0A0"/><rect x="368" y="0" width="22" height="800" fill="#9AA0A0"/>'
+        b += ('<path d="M900,-20 C700,120 1100,240 900,380 C700,520 1080,640 880,820" stroke="url(#wat)" '
+              'stroke-width="150" fill="none"/>')
+        b += stones(rng, 30, 760, 1060, 300, 460, 8, 18)
+        for i in range(6):
+            b += young_tree(rng.choice([680, 1120]) + rng.randint(-20, 20), 160 + i * 120, 0.55)
+        b += '<rect x="598" y="0" width="4" height="800" fill="#fff"/>'
+        b += ('<g font-family="Arial, sans-serif" font-weight="700" font-size="44" fill="#fff">'
+              '<rect x="30" y="30" width="200" height="70" rx="35" fill="#1F4D3A"/><text x="130" y="80" text-anchor="middle">vorher</text>'
+              '<rect x="630" y="30" width="220" height="70" rx="35" fill="#1F4D3A"/><text x="740" y="80" text-anchor="middle">nachher</text></g>')
+        return d, b
+    return pic_kiesbett(1, rng)
+
+
+PICTURES = dict(renaturierung=pic_renaturierung, kiesbett=pic_kiesbett, **{"laichplatz-forelle": pic_forelle},
                 totholz=pic_totholz, eisvogel=pic_eisvogel, springkraut=pic_springkraut)
 
 
@@ -671,14 +760,16 @@ def station_page(i, s):
         f'<img src="{img(s["slug"] + "-" + str(k))}" alt="{e(cap)}" loading="lazy" width="1200" height="800"></button>'
         f'<figcaption>{e(cap)}</figcaption></figure></li>'
         for k, cap in enumerate(s["gallery"], start=1))
-    if s["lat"] and s["lon"]:
-        coord = f'{deg(s["lat"])}° N, {deg(s["lon"])}° O (vorläufig)'
-        osm = (f'<p class="maplinks"><a class="btn btn-ghost" href="https://www.openstreetmap.org/?mlat={s["lat"]}&amp;mlon={s["lon"]}'
-               f'#map=17/{s["lat"]}/{s["lon"]}" target="_blank" rel="noopener">In OpenStreetMap öffnen</a>'
-               f'<a class="btn btn-ghost" href="https://www.openstreetmap.org/directions?to={s["lat"]}%2C{s["lon"]}" '
+    sp = station_points(s)
+    if sp:
+        coord = "; ".join(f'{deg(la)}° N, {deg(lo)}° O' + (f" ({lb})" if lb else "") for la, lo, lb in sp)
+        la, lo, _ = sp[0]
+        osm = (f'<p class="maplinks"><a class="btn btn-ghost" href="https://www.openstreetmap.org/?mlat={la}&amp;mlon={lo}'
+               f'#map=17/{la}/{lo}" target="_blank" rel="noopener">In OpenStreetMap öffnen</a>'
+               f'<a class="btn btn-ghost" href="https://www.openstreetmap.org/directions?to={la}%2C{lo}" '
                f'target="_blank" rel="noopener">Route hierher</a></p>')
     else:
-        coord, osm = "53,XXXX° N, 9,XXXX° O (Platzhalter)", ""
+        coord, osm = "Der genaue Standort dieser Station wird noch ergänzt.", ""
     cur = 'aria-current="page" '
     dots = "".join(
         f'<a class="pd{" on" if o is s else ""}" href="{o["slug"]}.html" '
@@ -745,31 +836,31 @@ def station_page(i, s):
 ''' + FOOT
 
 
-# Schematische Lage der Stationen auf der Übersichtskarte (x, y in 0–600 × 0–300)
-MAP_POS = [(70, 210), (190, 120), (310, 190), (430, 95), (540, 160)]
-
-
 def path_map(active=None):
-    river = "M-10,240 C60,230 80,150 160,130 S260,210 320,195 S400,80 450,90 S560,180 610,140"
-    pts = []
-    for j, (x, y) in enumerate(MAP_POS):
-        on = active is None or j == active
-        cls = "mp on" if on and active is not None else "mp"
-        pts.append(f'<g class="{cls}"><circle cx="{x}" cy="{y}" r="{17 if cls=="mp on" else 14}"/>'
-                   f'<text x="{x}" y="{y+5}" text-anchor="middle">{j+1}</text></g>')
-    you = ""
-    if active is not None:
-        x, y = MAP_POS[active]
-        you = (f'<g class="you"><rect x="{x-46}" y="{y-58}" width="92" height="28" rx="14"/>'
-               f'<text x="{x}" y="{y-39}" text-anchor="middle">Sie sind hier</text></g>')
-    return (f'<svg viewBox="0 0 600 300" aria-hidden="true" focusable="false">'
-            f'<rect width="600" height="300" fill="#E6EFE3"/>'
-            f'<g fill="#CFE0C6"><circle cx="90" cy="60" r="50"/><circle cx="520" cy="250" r="70"/><circle cx="300" cy="280" r="40"/></g>'
-            f'<path d="{river}" stroke="#7DB9C9" stroke-width="22" fill="none" stroke-linecap="round"/>'
-            f'<path d="{river}" stroke="#A9D4DE" stroke-width="8" fill="none" stroke-linecap="round"/>'
-            f'<path d="M40,270 C150,250 120,170 200,160 S300,240 350,225 S420,120 480,130 S560,200 600,180" '
-            f'stroke="#B89E78" stroke-width="3" stroke-dasharray="8 7" fill="none"/>'
-            f'<text x="20" y="28" class="mlab">Este</text>{"".join(pts)}{you}</svg>')
+    """Schematische Karte (Fallback ohne JavaScript): Stationen nach ihren Koordinaten."""
+    import math
+    raw = [(j, float(la), float(lo)) for j, o in enumerate(STATIONS) for la, lo, _ in station_points(o)]
+    out = ['<svg viewBox="0 0 600 300" aria-hidden="true" focusable="false"><rect width="600" height="300" fill="#E6EFE3"/>'
+           '<g fill="#CFE0C6"><circle cx="90" cy="60" r="50"/><circle cx="520" cy="250" r="70"/><circle cx="300" cy="280" r="40"/></g>']
+    if raw:
+        k = math.cos(math.radians(raw[0][1]))
+        xs = [lo * k for _, _, lo in raw]; ys = [la for _, la, _ in raw]
+        w = max(max(xs) - min(xs), 1e-6); h = max(max(ys) - min(ys), 1e-6)
+        sc = min(500 / w, 210 / h)
+        ox = 300 - (min(xs) + w / 2) * sc; oy = 150 + (min(ys) + h / 2) * sc
+        xy = [(j, x * sc + ox, oy - y * sc) for (j, _, _), x, y in zip(raw, xs, ys)]
+        line = " ".join(f"{x:.0f},{y:.0f}" for _, x, y in xy)
+        out.append(f'<polyline points="{line}" stroke="#7DB9C9" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+                   f'<polyline points="{line}" stroke="#B89E78" stroke-width="3" stroke-dasharray="8 7" fill="none"/>')
+        for j, x, y in xy:
+            on = j == active
+            out.append(f'<g class="mp{" on" if on else ""}"><circle cx="{x:.0f}" cy="{y:.0f}" r="{17 if on else 14}"/>'
+                       f'<text x="{x:.0f}" y="{y+5:.0f}" text-anchor="middle">{j+1}</text></g>')
+            if on:
+                out.append(f'<g class="you"><rect x="{x-46:.0f}" y="{y-58:.0f}" width="92" height="28" rx="14"/>'
+                           f'<text x="{x:.0f}" y="{y-39:.0f}" text-anchor="middle">Sie sind hier</text></g>')
+    out.append('<text x="20" y="28" class="mlab">Este</text></svg>')
+    return "".join(out)
 
 
 def warn_box():
@@ -794,12 +885,17 @@ def deg(v):
 def map_box(active):
     """Kartencontainer: zeigt zuerst die schematische Karte; js/map.js ersetzt sie
     beim Scrollen durch die interaktive OpenStreetMap-Karte."""
-    pts = [dict(n=j + 1, t=o["title"], u=f'{o["slug"]}.html', lat=float(o["lat"]), lon=float(o["lon"]))
-           for j, o in enumerate(STATIONS) if o["lat"] and o["lon"]]
+    pts = [dict(n=j + 1, t=o["title"] + (f" – {lb}" if lb else ""), u=f'{o["slug"]}.html',
+                lat=float(la), lon=float(lo))
+           for j, o in enumerate(STATIONS) for la, lo, lb in station_points(o)]
     data = e(json.dumps(pts, ensure_ascii=False, separators=(",", ":")))
     act = -1 if active is None else active + 1
-    label = ("Übersichtskarte der Stationen entlang der Este" if active is None
-             else f"Karte mit dem Standort von Station {active + 1}")
+    if active is None:
+        label = "Übersichtskarte der Stationen entlang der Este"
+    elif station_points(STATIONS[active]):
+        label = f"Karte mit dem Standort von Station {active + 1}"
+    else:
+        label = "Übersichtskarte der Stationen – der Standort dieser Station wird noch ergänzt"
     home = " map-home" if active is None else ""
     return (f'<div class="map{home}" role="img" aria-label="{label}" data-points="{data}" data-active="{act}">'
             f'{path_map(active)}</div>')
@@ -823,7 +919,7 @@ def home_page():
         for j, s in enumerate(STATIONS))
     return head(f"{SITE} – Digitaler Naturlehrpfad an der Este",
                 "Digitaler Naturlehrpfad an der Este in Niedersachsen: Stationen zu Kiesbett, "
-                "Forellen-Laichplatz, Totholz, Eisvogel und Springkraut.") + f'''<main id="inhalt">
+                "Forellen-Laichplatz, Totholz, Eisvogel, Springkraut und Renaturierung.") + f'''<main id="inhalt">
 <section class="hero hero-home">
   <img src="{img("hero")}" alt="Flusslandschaft an der Este mit Eisvogel" width="1200" height="800" fetchpriority="high">
   <div class="hero-t">

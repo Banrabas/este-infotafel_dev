@@ -7,11 +7,11 @@
  *   kein Vorab-Download (OSM-Nutzungsrichtlinie)
  */
 "use strict";
-var VERSION = "c4261af3a4";
+var VERSION = "49bb5de6e2";
 var CACHE = "este-" + VERSION;
 var TILES = "este-tiles";
 var TILE_MAX = 300;
-var PRECACHE = ["./", "index.html", "kiesbett.html", "laichplatz-forelle.html", "totholz.html", "eisvogel.html", "springkraut.html", "impressum.html", "datenschutz.html", "404.html", "css/style.css", "js/main.js", "js/map.js", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css", "manifest.webmanifest", "assets/logo.svg", "assets/icon-192.png", "assets/apple-touch-icon.png", "assets/hero.svg", "assets/kiesbett-0.svg", "assets/laichplatz-forelle-0.svg", "assets/totholz-0.svg", "assets/eisvogel-0.svg", "assets/springkraut-0.svg"];
+var PRECACHE = ["./", "index.html", "totholz.html", "eisvogel.html", "renaturierung.html", "springkraut.html", "kiesbett.html", "laichplatz-forelle.html", "impressum.html", "datenschutz.html", "404.html", "css/style.css", "js/main.js", "js/map.js", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css", "manifest.webmanifest", "assets/logo.svg", "assets/icon-192.png", "assets/apple-touch-icon.png", "assets/hero.svg", "assets/totholz-0.svg", "assets/eisvogel-0.svg", "assets/renaturierung-0.svg", "assets/springkraut-0.svg", "assets/kiesbett-0.svg", "assets/laichplatz-forelle-0.svg"];
 
 self.addEventListener("install", function (event) {
   event.waitUntil(

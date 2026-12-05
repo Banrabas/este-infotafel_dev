@@ -7,7 +7,7 @@ Statische Website (HTML, CSS, JavaScript) für einen Naturlehrpfad an der Este. 
 | Datei | Inhalt |
 |---|---|
 | `index.html` | Startseite mit Pfaderklärung, Übersichtskarte und allen Stationen |
-| `kiesbett.html`, `laichplatz-forelle.html`, `totholz.html`, `eisvogel.html`, `springkraut.html` | Stationsseiten (Ziel der QR-Codes) |
+| `kiesbett.html`, `laichplatz-forelle.html`, `totholz.html`, `eisvogel.html`, `springkraut.html`, `renaturierung.html` | Stationsseiten (Ziel der QR-Codes) |
 | `impressum.html`, `datenschutz.html` | Platzhalter, vor Veröffentlichung ausfüllen |
 | `404.html` | Fehlerseite für GitHub Pages |
 | `css/style.css`, `js/main.js` | gemeinsames Design und Funktionen (Schriftgröße, Bildbetrachter) |
@@ -34,7 +34,8 @@ Die HTML-Dateien lassen sich auch direkt bearbeiten. Ein erneuter Lauf von `buil
 
 - Die Karte nutzt **Leaflet 1.9.4**. Es liegt im Repo unter `vendor/leaflet/` (BSD-Lizenz), ein CDN ist nicht nötig. Die Steuerung steckt in `js/map.js`.
 - Leaflet und die Kartenkacheln von `tile.openstreetmap.org` laden erst, wenn man zur Karte scrollt. Bis dahin und ohne JavaScript ist die schematische Karte zu sehen.
-- Die Koordinaten stehen in `build.py` bei jeder Station (`lat`/`lon`, Dezimalgrad). **Sie sind zurzeit Platzhalter** und müssen vor Ort eingemessen werden. Danach `python3 build.py` ausführen.
+- Die Koordinaten stehen in `build.py` bei jeder Station (`lat`/`lon`, Dezimalgrad). Weitere Stellen derselben Station kommen in `extra`, zum Beispiel beim Totholz. Stationen ohne Koordinate erscheinen nicht auf der Karte. Danach `python3 build.py` ausführen.
+- **Nummerierung automatisch von Süden (1) nach Norden.** Stationen ohne Koordinate stehen am Ende. Werden Koordinaten ergänzt, ordnen sich die Nummern beim nächsten Build neu. Die Seitenadressen (QR-Codes) bleiben dabei gleich.
 - Funktionen:
   - nummerierte Stationsmarker mit Links
   - „Sie sind hier“ auf jeder Stationsseite
@@ -42,7 +43,7 @@ Die HTML-Dateien lassen sich auch direkt bearbeiten. Ein erneuter Lauf von `buil
   - Button „Mein Standort“ (nur nach Antippen)
   - Links „In OpenStreetMap öffnen“ und „Route hierher“
 - Auf Smartphones lässt sich die Karte erst nach einem Antippen verschieben, damit die Seite normal scrollt.
-- Die schematische Karte im Fallback zeichnet die Punkte nach `MAP_POS` in `build.py`.
+- Die schematische Karte im Fallback wird automatisch aus den Koordinaten gezeichnet.
 
 ## Offline-Modus
 
