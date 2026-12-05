@@ -8,9 +8,10 @@ Alle Texte stehen in den Listen STATIONS (Orte) und TOPICS (Themen) weiter unten
 das Skript erneut ausführen – alle HTML-Seiten werden neu geschrieben.
 Die HTML-Dateien können aber auch direkt bearbeitet werden.
 
-Eigene Fotos:  Dateien in assets/ ersetzen (z. B. assets/station-1-0.jpg oder assets/kiesbett-0.jpg)
-und unten IMG_EXT = "jpg" setzen. Mit MAKE_PLACEHOLDERS = False werden
-die gezeichneten Platzhalter nicht mehr erzeugt.
+Fotos: stammen ausschließlich aus freien Quellen (Wikimedia Commons) und werden mit
+tools/bilder_laden.py geladen. Urheber und Lizenz stehen in assets/fotos/bildnachweise.json
+und werden auf jeder Seite automatisch als Bildnachweis ausgegeben. Welches Foto auf
+welcher Seite erscheint, steht in PAGE_PHOTOS weiter unten.
 """
 import hashlib
 import html
@@ -42,8 +43,8 @@ SOCIAL = [
      "https://www.facebook.com/fliegenfischerundnaturschutznordheide"),
 ]
 
-IMG_EXT = "svg"            # nach dem Einsetzen echter Fotos: "jpg" oder "webp"
-MAKE_PLACEHOLDERS = True   # False, sobald echte Fotos in assets/ liegen
+PHOTO_DIR = "assets/fotos"
+MAKE_PLACEHOLDERS = False  # True = gezeichnete Platzhalter (assets/*.svg) zusätzlich erzeugen
 
 # ---------------------------------------------------------------------------
 # STATIONEN = Orte entlang der Este, an denen FUN e.V. Maßnahmen umgesetzt hat.
@@ -82,9 +83,6 @@ STATIONS = [
             "Arten finden darin ihren Platz.",
         species=[("Bachforelle", "fisch"), ("Groppe", "fisch"), ("Köcherfliegenlarve", "insekt"),
                  ("Holzkäfer", "insekt"), ("Baumpilze", "pilz"), ("Schwarz-Erle", "pflanze")],
-        gallery=["Ein Stamm im Wasser lenkt die Strömung.",
-                 "Baumpilze zersetzen das Holz langsam.",
-                 "Moose und Algen überziehen das feuchte Holz."],
     ),
     dict(
         slug="station-2", badge="Eisvogel", pic="eisvogel",
@@ -114,9 +112,6 @@ STATIONS = [
         species=[("Eisvogel", "vogel"), ("Gebirgsstelze", "vogel"), ("Elritze", "fisch"),
                  ("Bachforelle", "fisch"), ("Gebänderte Prachtlibelle", "insekt"),
                  ("Silber-Weide", "pflanze")],
-        gallery=["Auf der Sitzwarte: geduldig auf Beute warten.",
-                 "Sturzflug: Mit angelegten Flügeln geht es ins Wasser.",
-                 "Steile Uferwände sind ideale Brutplätze."],
     ),
     dict(
         slug="station-3", badge="Laichplatz", pic="renaturierung",
@@ -147,9 +142,6 @@ STATIONS = [
         species=[("Bachforelle", "fisch"), ("Meerforelle", "fisch"), ("Groppe", "fisch"),
                  ("Eintagsfliegenlarve", "insekt"), ("Köcherfliegenlarve", "insekt"),
                  ("Flutender Hahnenfuß", "pflanze"), ("Schwarz-Erle", "pflanze")],
-        gallery=["Vorher und nachher: aus einem begradigten Graben wird wieder ein gewundener Fluss.",
-                 "Neu eingebrachter Kies bietet Forellen Laichplätze.",
-                 "Junge Erlen sichern das Ufer und spenden später Schatten."],
     ),
     dict(
         slug="station-4", badge="Springkraut", pic="springkraut",
@@ -177,9 +169,6 @@ STATIONS = [
         species=[("Springkraut (eingewandert)", "pflanze"), ("Echtes Mädesüß", "pflanze"),
                  ("Blutweiderich", "pflanze"), ("Hummeln", "insekt"), ("Wildbienen", "insekt"),
                  ("Bachforelle", "fisch")],
-        gallery=["Hummeln an den Blüten des Springkrauts.",
-                 "Dichte Bestände verdrängen heimische Pflanzen am Ufer.",
-                 "Gemeinsam aktiv: Ausreißen vor der Samenreife."],
     ),
 ]
 
@@ -230,9 +219,6 @@ TOPICS = [
                  ("Eintagsfliegenlarve", "insekt"), ("Steinfliegenlarve", "insekt"),
                  ("Bachflohkrebs", "krebs"), ("Flutender Hahnenfuß", "pflanze")],
         fact="In einer einzigen Handvoll Flusskies können über hundert winzige Wirbellose leben.",
-        gallery=["Das Wasser strömt durch die Lücken zwischen den Steinen.",
-                 "Querschnitt: Sauerstoff gelangt tief in den Untergrund.",
-                 "Flache Kiesbänke bei Niedrigwasser."],
         warn=True,
     ),
     dict(
@@ -265,9 +251,6 @@ TOPICS = [
                  ("Wasserstern", "pflanze"), ("Brunnenkresse", "pflanze")],
         fact="Forellen kehren zum Laichen oft genau in den Fluss zurück, in dem sie selbst "
              "geschlüpft sind – sie finden ihn mit ihrem Geruchssinn.",
-        gallery=["Eine Bachforelle mit ihren typischen roten Punkten.",
-                 "In der Laichgrube entwickeln sich die Eier gut geschützt im Kies.",
-                 "Flache, gut überströmte Abschnitte sind ideale Laichplätze."],
         warn=True,
     ),
     dict(
@@ -299,9 +282,6 @@ TOPICS = [
                  ("Edelkrebs", "krebs"), ("Grasfrosch", "sonstige")],
         fact="Das Fell des Otters ist extrem dicht: Auf einem Quadratzentimeter wachsen zehntausende "
              "Haare. Eingeschlossene Luft hält ihn auch im kalten Wasser warm.",
-        gallery=["Nur Kopf und Rücken schauen beim Schwimmen aus dem Wasser.",
-                 "Trittsiegel mit fünf Zehen im Ufermatsch.",
-                 "Am Ufer: Der Otter ist vor allem in der Dämmerung unterwegs."],
     ),
     dict(
         slug="eisvogel", pic="eisvogel",
@@ -330,9 +310,6 @@ TOPICS = [
                  ("Schwarz-Erle", "pflanze"), ("Silber-Weide", "pflanze")],
         fact="Das leuchtende Blau seines Gefieders entsteht nicht durch Farbstoffe, sondern durch "
              "die feine Struktur der Federn, die das Licht bricht.",
-        gallery=["Auf der Sitzwarte: geduldig auf Beute warten.",
-                 "Sturzflug: Mit angelegten Flügeln geht es ins Wasser.",
-                 "Steile Uferwände sind ideale Brutplätze."],
     ),
     dict(
         slug="totholz", pic="totholz",
@@ -361,9 +338,6 @@ TOPICS = [
                  ("Holzkäfer", "insekt"), ("Baumpilze", "pilz"), ("Moose", "pflanze"),
                  ("Schwarz-Erle", "pflanze")],
         fact="Ein einziger Baumstamm im Wasser kann mehrere Jahrzehnte lang Lebensraum bieten.",
-        gallery=["Ein umgestürzter Stamm lenkt die Strömung.",
-                 "Baumpilze zersetzen das Holz langsam.",
-                 "Moose und Algen überziehen das feuchte Holz."],
     ),
     dict(
         slug="springkraut", pic="springkraut",
@@ -398,9 +372,6 @@ TOPICS = [
                  ("Hummeln", "insekt"), ("Honigbiene", "insekt"), ("Wildbienen", "insekt")],
         fact="Der Name „Springkraut“ kommt von den Samenkapseln: Sie springen bei der kleinsten "
              "Berührung auf.",
-        gallery=["Hummeln an den Blüten des Springkrauts.",
-                 "Dichte Bestände verdrängen heimische Pflanzen am Ufer.",
-                 "Gemeinsam aktiv: Ausreißen vor der Samenreife."],
     ),
 ]
 TOPIC = {t["slug"]: t for t in TOPICS}
@@ -852,7 +823,58 @@ e = html.escape
 
 
 def img(name):
-    return f"assets/{name}.{IMG_EXT}"
+    return f"{PHOTO_DIR}/{name}.jpg"
+
+
+try:
+    with open(f"{PHOTO_DIR}/bildnachweise.json", encoding="utf-8") as _f:
+        PHOTOS = json.load(_f)
+except FileNotFoundError:
+    PHOTOS = {}
+
+_USED = []   # Fotos, die auf der gerade erzeugten Seite vorkommen (für den Bildnachweis)
+
+
+def photos_of(s):
+    """(Schlüssel, Bildunterschrift) aller vorhandenen Fotos einer Seite; [0] = Titelbild."""
+    return [(k, c) for k, c in PAGE_PHOTOS.get(s["slug"], []) if k in PHOTOS]
+
+
+def use(key):
+    if key not in _USED:
+        _USED.append(key)
+    return key
+
+
+def pic(key, alt, cls="", lazy=True, extra=""):
+    p = PHOTOS[use(key)]
+    return (f'<img{" class=" + chr(34) + cls + chr(34) if cls else ""} src="{img(key)}" alt="{e(alt)}" '
+            f'width="{p["width"]}" height="{p["height"]}"{" loading=" + chr(34) + "lazy" + chr(34) if lazy else ""}{extra}>')
+
+
+def credit_line(key):
+    p = PHOTOS[key]
+    return f'Foto: {e(p["author"])} · {e(p["license"])}'
+
+
+def credits_html():
+    """Bildnachweis für alle Fotos der aktuellen Seite (Titel, Quelle, Urheber, Lizenz, Link)."""
+    if not _USED:
+        return ""
+    items = "".join(
+        f'''<li><p class="cr-t">{e(PHOTOS[k]["object"])}</p><dl>
+        <div><dt>Quelle</dt><dd>{e(PHOTOS[k]["source"])}</dd></div>
+        <div><dt>Urheber</dt><dd>{e(PHOTOS[k]["author"])}</dd></div>
+        <div><dt>Lizenz</dt><dd>{f'<a href="{e(PHOTOS[k]["license_url"])}" rel="license noopener" target="_blank">{e(PHOTOS[k]["license"])}</a>' if PHOTOS[k]["license_url"] else e(PHOTOS[k]["license"])}</dd></div>
+        <div><dt>Original</dt><dd><a href="{e(PHOTOS[k]["page"])}" rel="noopener" target="_blank">{e(PHOTOS[k]["file"].replace("File:", ""))}</a></dd></div>
+        <div><dt>Änderungen</dt><dd>{e(PHOTOS[k]["changes"])}</dd></div></dl></li>'''
+        for k in _USED)
+    _USED.clear()
+    return f'''<section class="blk credits" aria-labelledby="h-cr">
+    <h2 id="h-cr">Bildnachweis</h2>
+    <p class="hint">Alle Fotos auf dieser Seite sind frei lizenziert. Vielen Dank an die Fotografinnen und Fotografen.</p>
+    <ol class="cr-list">{items}</ol>
+  </section>'''
 
 
 ICONS = {
@@ -935,12 +957,14 @@ FOOT = f'''<footer class="foot">
 
 
 def gallery_html(s):
+    ph = photos_of(s)[1:]
+    if not ph:
+        return ""
     items = "".join(
-        f'<li><figure><button class="g" type="button" data-src="{img(s["slug"] + "-" + str(k))}" '
-        f'data-cap="{e(cap)}" aria-label="Bild {k} vergrößern: {e(cap)}">'
-        f'<img src="{img(s["slug"] + "-" + str(k))}" alt="{e(cap)}" loading="lazy" width="1200" height="800"></button>'
-        f'<figcaption>{e(cap)}</figcaption></figure></li>'
-        for k, cap in enumerate(s["gallery"], start=1))
+        f'<li><figure><button class="g" type="button" data-src="{img(k)}" data-cap="{e(cap)} – {credit_line(k)}" '
+        f'aria-label="Bild {n} vergrößern: {e(cap)}">{pic(k, cap)}</button>'
+        f'<figcaption>{e(cap)}<small>{credit_line(k)}</small></figcaption></figure></li>'
+        for n, (k, cap) in enumerate(ph, start=1))
     return f'''<section class="blk" aria-labelledby="h-gal">
     <h2 id="h-gal">Bildergalerie</h2>
     <ul class="gal">{items}</ul>
@@ -959,13 +983,20 @@ def species_html(s, title="Tiere und Pflanzen in diesem Lebensraum"):
 
 def hero_html(s, kicker, num=None):
     n = f'<span class="num">{num}</span>' if num else ""
-    return f'''<section class="hero">
-  <img src="{img(s["slug"] + "-0")}" alt="Titelbild: {e(s["title"])}" width="1200" height="800" fetchpriority="high">
+    ph = photos_of(s)
+    image = cr = ""
+    if ph:
+        k, cap = ph[0]
+        image = pic(k, cap, lazy=False, extra=' fetchpriority="high"')
+        cr = f'<p class="hero-cr">{credit_line(k)}</p>'
+    return f'''<section class="hero{"" if ph else " hero-plain"}">
+  {image}
   <div class="hero-t">
     <p class="kicker">{n}{e(kicker)}</p>
     <h1>{e(s["title"])}</h1>
     <p class="sub">{e(s["short"])}</p>
   </div>
+  {cr}
 </section>'''
 
 
@@ -975,9 +1006,12 @@ def chip(st):
 
 
 def tcards(topics, cls="tcards"):
+    def thumb(t):
+        ph = photos_of(t)
+        return pic(ph[0][0], "") if ph else '<span class="tcard-noimg" aria-hidden="true"></span>'
     return f'<ul class="{cls}">' + "".join(
-        f'<li><a class="tcard" href="{t["slug"]}.html"><img src="{img(t["slug"] + "-0")}" alt="" loading="lazy" '
-        f'width="1200" height="800"><span><strong>{e(t["title"])}</strong><small>{e(t["short"])}</small></span></a></li>'
+        f'<li><a class="tcard" href="{t["slug"]}.html">{thumb(t)}'
+        f'<span><strong>{e(t["title"])}</strong><small>{e(t["short"])}</small></span></a></li>'
         for t in topics) + "</ul>"
 
 
@@ -1016,6 +1050,7 @@ def stnav_html(cur=None):
 
 
 def station_page(s):
+    _USED.clear()
     n = len(STATIONS)
     topics = [TOPIC[t] for t in s["topics"]]
     total = sum(s["amounts"])
@@ -1066,6 +1101,8 @@ def station_page(s):
     <p class="maplinks"><a class="btn btn-ghost" href="https://www.openstreetmap.org/?mlat={la}&amp;mlon={lo}#map=17/{la}/{lo}" target="_blank" rel="noopener">In OpenStreetMap öffnen</a><a class="btn btn-ghost" href="https://www.openstreetmap.org/directions?to={la}%2C{lo}" target="_blank" rel="noopener">Route hierher</a></p>
   </section>
 
+  {credits_html()}
+
   {stnav_html(s)}
 </div>
 </main>
@@ -1096,6 +1133,7 @@ def measures_table():
 
 
 def topic_page(t):
+    _USED.clear()
     facts = "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in t["facts"])
     main = "".join(f'<h3>{e(h)}</h3><p>{e(p)}</p>' for h, p in t["main"])
     sts = [t_station(nr) for nr in t["stations"]]
@@ -1148,6 +1186,8 @@ def topic_page(t):
     <h2 id="h-more">Weitere Themen</h2>
     {tcards(others)}
   </section>
+
+  {credits_html()}
 
   {stnav_html()}
 </div>
@@ -1234,7 +1274,9 @@ def map_box(active=None, related=()):
 
 
 def gallery_files():
-    return [img(f'{s["slug"]}-{k}') for s in STATIONS + TOPICS for k in range(1, len(s["gallery"]) + 1)]
+    """Alle Fotos der Website (für „Alle Bilder speichern“)."""
+    keys = [HOME_HERO[0]] + [k for s in STATIONS + TOPICS for k, _ in photos_of(s)]
+    return [img(k) for k in dict.fromkeys(keys) if k in PHOTOS]
 
 
 def gallery_size():
@@ -1243,24 +1285,26 @@ def gallery_size():
 
 
 def home_page():
+    _USED.clear()
     cards = "".join(
         f'<li><a class="srow" href="{s["slug"]}.html"><span class="srow-n" aria-hidden="true">{s["nr"]}</span>'
         f'<span class="srow-t"><small>Maßnahme {s["year"]}</small><strong>{e(s["title"])}</strong>'
         f'<span>{e(s["short"])}</span></span>'
-        f'<img src="{img(s["slug"] + "-0")}" alt="" loading="lazy" width="1200" height="800"></a></li>'
+        f'{pic(photos_of(s)[0][0], "") if photos_of(s) else "<span class=" + chr(34) + "srow-noimg" + chr(34) + "></span>"}</a></li>'
         for s in STATIONS)
     total = TOTALS["lesesteine"] + TOTALS["kies"] + TOTALS["feldsteine"]
     return head(f"{SITE} – Digitaler Naturlehrpfad an der Este",
                 "Digitaler Naturlehrpfad an der Este in Niedersachsen: vier Stationen, an denen FUN e.V. den Fluss "
                 "mit Kies und Steinen aufgewertet hat – dazu Infos zu Forelle, Fischotter, Eisvogel und mehr.") + f'''<main id="inhalt">
-<section class="hero hero-home">
-  <img src="{img("hero")}" alt="Flusslandschaft an der Este mit Eisvogel" width="1200" height="800" fetchpriority="high">
+<section class="hero hero-home{"" if HOME_HERO[0] in PHOTOS else " hero-plain"}">
+  {pic(HOME_HERO[0], HOME_HERO[1], lazy=False, extra=' fetchpriority="high"') if HOME_HERO[0] in PHOTOS else ""}
   <div class="hero-t">
     <p class="kicker">Digitaler Naturlehrpfad · Niedersachsen</p>
     <h1>Die Este entdecken</h1>
     <p class="sub">{len(STATIONS)} Stationen. Ein lebendiger Fluss.</p>
     <a class="btn btn-light" href="#stationen">Zu den Stationen</a>
   </div>
+  {f'<p class="hero-cr">{credit_line(HOME_HERO[0])}</p>' if HOME_HERO[0] in PHOTOS else ""}
 </section>
 
 <div class="wrap">
@@ -1327,7 +1371,7 @@ def home_page():
   <section class="blk offline" aria-labelledby="h-off">
     <h2 id="h-off">Für unterwegs speichern</h2>
     <p>Am Fluss ist der Handyempfang manchmal schwach. Alle Seiten werden deshalb beim ersten Besuch automatisch auf Ihrem Gerät gespeichert und funktionieren danach auch ohne Internet.</p>
-    <p>Die Bildergalerien können Sie zusätzlich speichern (ca. {gallery_size()}):</p>
+    <p>Die Fotos können Sie zusätzlich speichern (ca. {gallery_size()}):</p>
     <button class="btn" type="button" id="save-gallery" data-urls="{e(json.dumps(gallery_files()))}">Alle Bilder speichern</button>
     <p class="save-status" id="save-status" aria-live="polite"></p>
     <p class="hint">Tipp: Über das Browsermenü „Zum Startbildschirm hinzufügen“ können Sie den Pfad wie eine App öffnen.</p>
@@ -1343,6 +1387,8 @@ def home_page():
     <p>Neuigkeiten, Naturbeobachtungen und Termine zur Gewässerpflege finden Sie bei {e(ORG)}:</p>
     {social_links("social social-big", long=True)}
   </section>
+
+  {credits_html()}
 </div>
 </main>
 ''' + FOOT
@@ -1424,7 +1470,7 @@ def write_sw():
     files = ["css/style.css", "js/main.js", "js/map.js", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css",
              "vendor/fonts/atkinson-hyperlegible-next.woff2", "vendor/fonts/newsreader.woff2",
              "manifest.webmanifest", "assets/logo.svg", "assets/icon-192.png", "assets/apple-touch-icon.png",
-             img("hero")] + [img(f'{s["slug"]}-0') for s in STATIONS + TOPICS]
+             ] + ([img(HOME_HERO[0])] if HOME_HERO[0] in PHOTOS else [])
     precache = ["./"] + pages + files
     h = hashlib.sha1()
     for f in pages + files + gallery_files() + ["sw-template.js"]:
