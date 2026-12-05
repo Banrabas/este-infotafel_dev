@@ -6,8 +6,10 @@ Statische Website (HTML, CSS, JavaScript) für einen Naturlehrpfad an der Este. 
 
 | Datei | Inhalt |
 |---|---|
-| `index.html` | Startseite mit Pfaderklärung, Übersichtskarte und allen Stationen |
-| `kiesbett.html`, `laichplatz-forelle.html`, `totholz.html`, `eisvogel.html`, `springkraut.html`, `renaturierung.html` | Stationsseiten (Ziel der QR-Codes) |
+| `index.html` | Startseite mit Pfaderklärung, Übersichtskarte, Stationen, Bilanz von FUN e.V. und Themen |
+| `station-1.html` … `station-4.html` | **Stationen** = die vier Orte mit Maßnahmen von FUN e.V. (Ziel der QR-Codes) |
+| `kiesbett.html`, `forelle.html`, `fischotter.html`, `eisvogel.html`, `totholz.html`, `springkraut.html` | **Themenseiten** mit allgemeinen Infos, von den Stationen verlinkt |
+| `laichplatz-forelle.html`, `renaturierung.html` | Weiterleitungen von alten Adressen auf `forelle.html` bzw. `station-3.html` |
 | `impressum.html`, `datenschutz.html` | Platzhalter, vor Veröffentlichung ausfüllen |
 | `404.html` | Fehlerseite für GitHub Pages |
 | `css/style.css`, `js/main.js` | gemeinsames Design und Funktionen (Schriftgröße, Bildbetrachter) |
@@ -16,7 +18,11 @@ Statische Website (HTML, CSS, JavaScript) für einen Naturlehrpfad an der Este. 
 
 ## Texte ändern
 
-Die einfachste Variante: Texte in `build.py` (Liste `STATIONS`) bearbeiten und danach Folgendes ausführen:
+Die einfachste Variante: Texte in `build.py` bearbeiten und danach Folgendes ausführen:
+
+- `STATIONS`: die vier Orte (Name, Jahr, Mengen `amounts` = Lesesteine/Kies/Feldsteine in t, Besonderheit, Koordinaten, passende Themen `topics`)
+- `MEASURES` und `TOTALS`: Tabelle und Gesamtmengen auf der Kiesbett-Seite (Aufstellung FUN e.V., Stand 2025)
+- `TOPICS`: die Themenseiten; `stations` = Nummern der Stationen, die auf der Karte orange markiert werden
 
 ```
 python3 build.py
@@ -27,15 +33,15 @@ Die HTML-Dateien lassen sich auch direkt bearbeiten. Ein erneuter Lauf von `buil
 ## Eigene Fotos einsetzen
 
 1. Fotos im Querformat 3:2 vorbereiten, zum Beispiel 1600 × 1067 px. Als JPG mit etwa 200 KB laden sie auch bei schwachem Netz am Fluss schnell.
-2. Die Dateinamen behalten. Pro Station gibt es vier Bilder: `<station>-0` ist das Titelbild, `-1` bis `-3` sind die Galeriebilder. Für die Startseite kommt `hero` hinzu.
+2. Die Dateinamen behalten. Pro Seite gibt es vier Bilder, z. B. `station-1-0` oder `fischotter-0`: `-0` ist das Titelbild, `-1` bis `-3` sind die Galeriebilder. Für die Startseite kommt `hero` hinzu.
 3. In `build.py` `IMG_EXT = "jpg"` und `MAKE_PLACEHOLDERS = False` setzen und `python3 build.py` ausführen.
 
 ## Interaktive Karte (OpenStreetMap)
 
 - Die Karte nutzt **Leaflet 1.9.4**. Es liegt im Repo unter `vendor/leaflet/` (BSD-Lizenz), ein CDN ist nicht nötig. Die Steuerung steckt in `js/map.js`.
 - Leaflet und die Kartenkacheln von `tile.openstreetmap.org` laden erst, wenn man zur Karte scrollt. Bis dahin und ohne JavaScript ist die schematische Karte zu sehen.
-- Die Koordinaten stehen in `build.py` bei jeder Station (`lat`/`lon`, Dezimalgrad). Weitere Stellen derselben Station kommen in `extra`, zum Beispiel beim Totholz. Stationen ohne Koordinate erscheinen nicht auf der Karte. Danach `python3 build.py` ausführen.
-- **Nummerierung automatisch von Süden (1) nach Norden.** Stationen ohne Koordinate stehen am Ende. Werden Koordinaten ergänzt, ordnen sich die Nummern beim nächsten Build neu. Die Seitenadressen (QR-Codes) bleiben dabei gleich.
+- Die Koordinaten stehen in `build.py` bei jeder Station (`lat`/`lon`, Dezimalgrad). Danach `python3 build.py` ausführen.
+- Die Nummer einer Station ergibt sich aus ihrer Reihenfolge in `STATIONS` (1 = Kakenstorf West im Süden … 4 = Steinwehr im Norden) und steckt auch in der Adresse `station-N.html`. Die Reihenfolge deshalb nach dem Druck der QR-Codes nicht mehr ändern.
 - Funktionen:
   - nummerierte Stationsmarker mit Links
   - „Sie sind hier“ auf jeder Stationsseite
@@ -44,7 +50,7 @@ Die HTML-Dateien lassen sich auch direkt bearbeiten. Ein erneuter Lauf von `buil
   - Links „In OpenStreetMap öffnen“ und „Route hierher“
 - Auf Smartphones lässt sich die Karte erst nach einem Antippen verschieben, damit die Seite normal scrollt.
 - Die schematische Karte im Fallback wird automatisch aus den Koordinaten gezeichnet.
-- **Themen an mehreren Orten:** Mit `also_at` (Liste von Seitennamen) bei einer Station, zum Beispiel `also_at=["totholz", "renaturierung"]` beim Kiesbett, werden diese Orte auf der Karte der Themenseite orange hervorgehoben. Darunter erscheinen Links zu den Orten. Auf den Ortsseiten steht dann „Hier sehen Sie außerdem: Kiesbett“.
+- **Themen an mehreren Orten:** Auf jeder Themenseite werden die Stationen aus `stations` orange hervorgehoben (z. B. Totholz → 1 und 3, Kiesbetten → alle vier). Darunter stehen Links zu diesen Stationen. Im Popup jedes Markers stehen die Themen der Station.
 
 ## Offline-Modus
 
@@ -70,7 +76,7 @@ Diese Website wurde vom Seminarfach SF3 des Gymnasiums Tostedt unter der Leitung
 
 1. Neues Repository anlegen und den gesamten Ordnerinhalt hochladen. `.nojekyll` muss dabei sein.
 2. *Settings → Pages → Deploy from a branch*: Branch `main` und Ordner `/ (root)` wählen.
-3. Die QR-Codes zeigen auf `https://<name>.github.io/<repo>/<station>.html`.
+3. Die QR-Codes zeigen auf `https://banrabas.github.io/este-infotafel_dev/station-1.html` bis `station-4.html`.
 
 ## Vor dem Livegang
 

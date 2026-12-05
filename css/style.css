@@ -454,6 +454,53 @@ a { color: var(--river); text-underline-offset: .18em; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
+/* --- Neues Konzept: Stationen (Orte) + Themen --- */
+.blk[id] { scroll-margin-top: 5rem; }
+.sp-saeuger { background: var(--sp-pilz); border-color: #8A6A4A; }
+.stnav-k { margin: 0; text-align: center; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.special { background: var(--river-lt); border: 2px solid var(--river); }
+.special .ico { fill: var(--river); }
+.special p { font-size: 1.05rem; }
+
+.amounts { list-style: none; margin: .8rem 0 .4rem; padding: 0; display: grid; gap: .65rem; }
+.amounts li { display: grid; grid-template-columns: 1fr auto; gap: .2rem .8rem; align-items: end; }
+.am-k { font-weight: 700; color: var(--head); line-height: 1.25; }
+.am-k small { display: block; font-weight: 400; color: var(--ink-2); font-size: .85rem; }
+.am-v { font-weight: 800; color: var(--head); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.am-bar { grid-column: 1 / -1; height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.am-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--moss), var(--river)); }
+
+.tbl-wrap { overflow-x: auto; margin: .8rem -.2rem .4rem; border-radius: 12px; border: 1px solid var(--line); }
+@media (max-width: 599px) { .tbl-wrap { margin-left: -1.2rem; margin-right: -1.2rem; border-radius: 0; border-left: 0; border-right: 0; } }
+.tbl-wrap:focus-visible { outline: 3px solid var(--river); outline-offset: 2px; }
+.mtable { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.mtable th, .mtable td { padding: .55rem .45rem; text-align: right; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.mtable th:first-child { text-align: left; }
+.mtable thead th { font-size: .68rem; hyphens: manual; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-2); background: var(--bg); }
+.mtable tbody th { font-weight: 700; color: var(--head); line-height: 1.3; }
+@media (min-width: 600px) { .mtable { font-size: .95rem; } .mtable th, .mtable td { padding: .65rem .75rem; } }
+.mtable tfoot th, .mtable tfoot td { border-bottom: 0; background: var(--moss-lt); font-weight: 800; color: var(--head); }
+.mtable th small { display: block; font-weight: 400; font-size: .8rem; color: var(--ink-2); }
+.mtable tfoot small { display: block; font-weight: 400; font-size: .8rem; color: var(--ink-2); }
+.tnum { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; margin-left: .3rem; border-radius: 50%; background: var(--accent); color: #fff; font-size: .8rem; font-weight: 800; text-decoration: none; vertical-align: middle; }
+
+.tally { background: var(--sand); border-color: var(--fact-line); }
+.tally .ico { fill: var(--accent); }
+.tally-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: .9rem 0; }
+.tally-row div { background: var(--card); border-radius: 12px; padding: .7rem .6rem; text-align: center; }
+.tally-row dt { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-2); font-weight: 600; }
+.tally-row dd { margin: .2rem 0 0; font-family: var(--serif); font-size: 1.35rem; font-weight: 700; color: var(--head); white-space: nowrap; }
+
+.tcards { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.tcard { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; text-decoration: none; color: var(--ink); background: var(--card); transition: border-color .2s, transform .2s; }
+.tcard:hover { border-color: var(--river); transform: translateY(-2px); }
+.tcard img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.tcard span { display: flex; flex-direction: column; padding: .55rem .7rem .7rem; }
+.tcard strong { color: var(--head); font-family: var(--serif); font-size: 1rem; line-height: 1.25; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+.tcard small { color: var(--ink-2); font-size: .82rem; margin-top: .15rem; line-height: 1.3; }
+@media (min-width: 760px) { .tcards { grid-template-columns: repeat(3, 1fr); } .tally-row dd { font-size: 1.7rem; } }
+@media (prefers-reduced-motion: reduce) { .tcard { transition: none; } .tcard:hover { transform: none; } }
+
 @media print {
   .bar, .stnav, .foot nav, .gal, .hint { display: none; }
   .hero { height: auto; max-height: none; }

@@ -76,7 +76,7 @@
     pts.forEach(function (p) {
       var on = p.n === act;
       var isRel = !on && rel.indexOf(p.n) !== -1;
-      var also = p.a && p.a.length ? "<br><small>Auch hier: " + p.a.map(esc).join(", ") + "</small>" : "";
+      var also = p.a && p.a.length ? "<br><small>Themen: " + p.a.map(esc).join(", ") + "</small>" : "";
       var m = L.marker([p.lat, p.lon], {
         icon: L.divIcon({ className: "pin" + (on ? " pin-on" : isRel ? " pin-rel" : ""), html: "<span>" + p.n + "</span>", iconSize: [38, 38], iconAnchor: [19, 19], popupAnchor: [0, -16] }),
         title: "Station " + p.n + ": " + p.t,
