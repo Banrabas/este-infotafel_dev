@@ -70,21 +70,29 @@ def info(title):
 def main():
     wanted = json.load(open(LIST, encoding="utf-8"))
     os.makedirs(OUT, exist_ok=True)
-    credits = {}
+    path_json = os.path.join(OUT, "bildnachweise.json")
+    credits = json.load(open(path_json, encoding="utf-8")) if os.path.exists(path_json) else {}
     for name, title in wanted.items():
+        path = os.path.join(OUT, name + ".jpg")
+        if name in credits and credits[name].get("file") == title and os.path.exists(path):
+            print(f"✓ {name}: schon vorhanden")
+            continue
         print(f"→ {name}: {title}")
         ii, m = info(title)
         lic = clean(m.get("LicenseShortName"))
         if not ALLOWED.match(lic):
             raise SystemExit(f"   Lizenz „{lic}“ ist nicht erlaubt – Bild bitte austauschen.")
-        # Original oder Standard-Vorschaugröße 1920 px von upload.wikimedia.org
-        orig = ii["url"].split("?")[0]
-        src = orig if ii["width"] <= 1920 else (
-            orig.replace("/commons/", "/commons/thumb/", 1) + "/1920px-" + orig.rsplit("/", 1)[1])
-        img = Image.open(io.BytesIO(get(src, binary=True))).convert("RGB")
+        if os.path.exists(path):
+            # Datei wurde von Hand heruntergeladen (siehe tools/bildliste.md): nur noch verkleinern
+            img = Image.open(path).convert("RGB")
+        else:
+            # Original oder Standard-Vorschaugröße 1920 px von upload.wikimedia.org
+            orig = ii["url"].split("?")[0]
+            src = orig if ii["width"] <= 1920 else (
+                orig.replace("/commons/", "/commons/thumb/", 1) + "/1920px-" + orig.rsplit("/", 1)[1])
+            img = Image.open(io.BytesIO(get(src, binary=True))).convert("RGB")
         if img.width > MAX_W:
             img = img.resize((MAX_W, round(img.height * MAX_W / img.width)), Image.LANCZOS)
-        path = os.path.join(OUT, name + ".jpg")
         img.save(path, "JPEG", quality=74, optimize=True, progressive=True)
         credits[name] = dict(
             file=title,
@@ -99,8 +107,8 @@ def main():
             width=img.width, height=img.height,
         )
         print(f"   {lic} · {credits[name]['author']} · {os.path.getsize(path) // 1024} KB")
-    with open(os.path.join(OUT, "bildnachweise.json"), "w", encoding="utf-8") as f:
-        json.dump(credits, f, ensure_ascii=False, indent=2)
+        with open(path_json, "w", encoding="utf-8") as f:  # nach jedem Bild sichern
+            json.dump(credits, f, ensure_ascii=False, indent=2)
     print(f"Fertig: {len(credits)} Bilder.")
 
 
