@@ -556,3 +556,12 @@ strong { font-weight: 700; }
 .src-plain { list-style: none; padding-left: 0; }
 .src-who { font-weight: 700; color: var(--head); }
 .src-meta { display: block; font-size: .8rem; color: var(--ink-2); }
+
+/* Fotos in den Tier-Steckbriefen */
+.animal-gal { margin: .8rem 0 .4rem; grid-template-columns: 1fr 1fr; }
+.animal-gal li:first-child { grid-column: auto; }
+.animal-gal.one { grid-template-columns: 1fr; }
+@media (min-width: 720px) {
+  .animal-gal { grid-template-columns: 1fr 1fr; }
+  .animal-gal.one { grid-template-columns: minmax(0, 2fr) 1fr; }
+}

@@ -291,3 +291,39 @@ Diese Fotos haben laut Commons-Suche eine freie Lizenz, wurden aber wegen der Sp
 Hinweis: Urhebernamen sind so übernommen, wie Commons sie liefert (teils Benutzernamen, teils gekürzt). Den vollständigen Namen trägt das Ladeskript ein.
 
 Für Eintags-, Stein- und Köcherfliegen wurde noch nicht gesucht.
+
+
+## C. Auf der Website eingebaut (Stand 10.12.2026)
+
+Die Fotos wurden von Hand heruntergeladen und liegen in `assets/fotos/`. Urheber und Lizenz stammen aus der Commons-Schnittstelle und stehen in `assets/fotos/bildnachweise.json`.
+
+| Schlüssel | Commons-Datei | Urheber | Lizenz |
+|---|---|---|---|
+| `aesche-aquarium` | Thymallus thymallus2.jpg | Gilles San Martin | CC BY-SA 2.0 |
+| `aesche-schwarm` | Thymallus thymallus acqMilano.jpg | Marrabbio2 | CC BY-SA 3.0 |
+| `aesche-unterwasser` | Grayling Underwater (Thymallus Thymallus).jpg | Liquid Art | CC BY-SA 4.0 |
+| `eisvogel-ast` | Eisvogel kingfisher.jpg | Frank-2.0 | CC0 |
+| `eisvogel-fisch` | Common kingfisher (Alcedo atthis) with a fish.jpg | Вых Пыхманн | CC BY-SA 3.0 |
+| `eisvogel-flug` | Common kingfisher in flight.jpg | Prasan Shrestha | CC BY-SA 4.0 |
+| `este-boetersheim` | Este bei Bötersheim.jpg | smarties | CC BY-SA 4.0 |
+| `este-butterbergbruecke` | Butterbarg Brügg über die Este in Bötersheim.jpg | smarties | CC BY-SA 4.0 |
+| `este-hollenstedt` | Este bei Hollenstedt.jpg | smarties | CC BY-SA 4.0 |
+| `este-langeloh` | Este bei Langeloh.jpg | smarties | CC BY-SA 4.0 |
+| `forelle-kies` | Bachforelle Stadtbach.JPG | Stefan Weigel | CC BY 3.0 |
+| `forelle-kopf` | Salmo trutta fario 2.jpg | Assianir | CC BY-SA 3.0 |
+| `forelle-unterwasser` | Salmo trutta fario - Truite fario - Brown trout.jpg | Gilles San Martin | CC BY-SA 2.0 |
+| `graureiher` | Ardea cinerea at Entella river 16.jpg | Mariomassone | CC BY-SA 4.0 |
+| `groppe` | Cottus gobio (in situ).jpg | Hans Hillewaert | CC BY-SA 4.0 |
+| `kies-unterwasser` | Stream bed of Fishing Creek.JPG | Jakec | CC BY-SA 3.0 |
+| `kormoran-baum` | Phalacrocorax carbo sinensis Kormoran 2026-07-18 Ruda Milicka 12.jpg | Agnieszka Kwiecień, Nova | CC BY-SA 4.0 |
+| `kormoran-mole` | Phalacrocorax carbo sinensis Kormoran 2024-07-01 Łazy 03.jpg | Agnieszka Kwiecień, Nova | CC BY-SA 4.0 |
+| `otter-schwimmend` | Otter - Eurasian otter - Lutra lutra.jpg | Bouke ten Cate | CC BY 4.0 |
+| `otter-ufer` | European otter 02.jpg | Alexander Leisser | CC BY-SA 4.0 |
+| `otter-ufer-2` | European otter 01.jpg | Alexander Leisser | CC BY-SA 4.0 |
+| `springkraut-bluete-hummel` | Impatiens glandulifera 2016-09-03 3980.jpg | Salicyna | CC BY-SA 4.0 |
+| `springkraut-blueten-hell` | Reuzenbalsemien (Impatiens glandulifera) 02.JPG | Dominicus Johannes Bergsma | CC BY-SA 3.0 |
+| `springkraut-hummel` | 20220922 Bombus 01.jpg | Flocci Nivis | CC BY 4.0 |
+| `totholz-bach` | NSG HA-021 Hasper Bach (42).jpg | DiAuras | CC BY-SA 4.0 |
+
+Noch nicht eingebaut, weil die genaue Commons-Datei nicht sicher feststeht (verschiedene Urheber möglich):
+- zwei Fotos vom Bachneunauge (eins unter Wasser auf Kies, eins auf Baumrinde). In Frage kommen `Lampetra planeri 119292092.jpg` (Valentin Moser, CC BY 4.0), `Lampetra planeri 202155684.jpg` (mnauky, CC BY 4.0) und `Lampetra planeri. 1.jpg` (Sturisoma, CC BY-SA 4.0).

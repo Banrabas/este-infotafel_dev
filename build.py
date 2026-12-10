@@ -412,7 +412,7 @@ PAGE_PHOTOS = {
         ("forelle-unterwasser", "Bachforelle unter Wasser"),
     ],
     "station-4": [
-        ("springkraut-hummel-2", "Eine Hummel an der Blüte des Drüsigen Springkrauts"),
+        ("springkraut-hummel", "Eine Hummel an den Blüten des Drüsigen Springkrauts"),
         ("springkraut-blueten-hell", "Blüten des Drüsigen Springkrauts"),
         ("springkraut-stengel", "Typisch: gezähnte Blätter und rötliche, dicke Stängel"),
         ("este-hollenstedt", "Die Este bei Hollenstedt"),
@@ -451,7 +451,21 @@ PAGE_PHOTOS = {
         ("springkraut-bluete-hummel", "Eine Hummel krabbelt in die Blüte"),
         ("springkraut-bluete", "Blüte des Drüsigen Springkrauts"),
         ("springkraut-stengel", "Gezähnte Blätter und rötliche Stängel"),
+        ("springkraut-blueten-hell", "Die Blüten können auch hellrosa sein"),
     ],
+    "tiere": [
+        ("aesche-unterwasser", "Eine Äsche zwischen Steinen am Grund eines klaren Flusses"),
+    ],
+}
+
+# Fotos in den Steckbriefen der Seite „Tiere an der Este“ (Tier-id → [(Schlüssel, Bildunterschrift)])
+ANIMAL_PHOTOS = {
+    "aesche": [("aesche-aquarium", "Äsche mit ihrer großen Rückenflosse"),
+               ("aesche-schwarm", "Mehrere Äschen im Aquarium")],
+    "groppe": [("groppe", "Eine Groppe liegt gut getarnt auf dem Gewässergrund")],
+    "kormoran": [("kormoran-baum", "Kormorane auf einem Baum am Wasser"),
+                 ("kormoran-mole", "Kormorane auf einer Mauer am Wasser")],
+    "graureiher": [("graureiher", "Kopf und Hals eines Graureihers")],
 }
 
 
@@ -1560,8 +1574,10 @@ def credits_page():
     """Alle Fotos der Website mit Bildtitel, Quelle, Urheber, Lizenz und Link."""
     _USED.clear()
     where = {}
-    for o in [dict(slug="index", title="Startseite")] + STATIONS + TOPICS:
+    for o in [dict(slug="index", title="Startseite")] + STATIONS + TOPICS + [dict(slug="tiere", title="Tiere an der Este")]:
         keys = [HOME_HERO[0]] if o["slug"] == "index" and HOME_HERO[0] in PHOTOS else [k for k, _ in photos_of(o)]
+        if o["slug"] == "tiere":
+            keys += [k for ph in ANIMAL_PHOTOS.values() for k, _ in ph if k in PHOTOS]
         for k in keys:
             where.setdefault(k, []).append(f'<a href="{o["slug"]}.html">{e(o["title"])}</a>')
     for k in where:
@@ -1798,8 +1814,16 @@ def tiere_page():
                 kind, text, refs = a["este"]
                 label, cls = ESTE_BADGE[kind]
                 st = f'<p class="este-st {cls}"><strong>{label}.</strong> {e(text)} {R(refs)}</p>'
+            ph = [(k, c) for k, c in ANIMAL_PHOTOS.get(a["id"], []) if k in PHOTOS]
+            figs = ""
+            if ph:
+                figs = (f'<ul class="gal animal-gal{" one" if len(ph) == 1 else ""}">' + "".join(
+                    f'<li><figure><button class="g" type="button" data-src="{img(k)}" data-cap="{e(c)} – {credit_line(k)}" '
+                    f'aria-label="Bild vergrößern: {e(c)}">{pic(k, c)}</button>'
+                    f'<figcaption>{e(c)}<small>{credit_line(k)}</small></figcaption></figure></li>' for k, c in ph) + "</ul>")
             cards += f'''<article class="animal" id="{a["id"]}" aria-labelledby="h-{a["id"]}">
       <h3 id="h-{a["id"]}">{e(a["name"])} <span class="latin">{e(a["latin"])}</span></h3>
+      {figs}
       {facts}
       <ul class="animal-pts">{pts}</ul>
       {st}
@@ -1847,6 +1871,8 @@ def tiere_page():
     <p class="hint">Alle Quellen wurden am {ABGERUFEN} aufgerufen und die Angaben damit abgeglichen. Alle Quellen der Website: <a href="quellen.html">Quellenverzeichnis</a>.</p>
     <ol class="src-list">{srcs}</ol>
   </section>
+
+  {credits_html()}
 
   {stnav_html()}
 </div>
