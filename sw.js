@@ -7,11 +7,11 @@
  *   kein Vorab-Download (OSM-Nutzungsrichtlinie)
  */
 "use strict";
-var VERSION = "a40b16b4eb";
+var VERSION = "e48415063c";
 var CACHE = "este-" + VERSION;
 var TILES = "este-tiles";
 var TILE_MAX = 300;
-var PRECACHE = ["./", "index.html", "station-1.html", "station-2.html", "station-3.html", "station-4.html", "kiesbett.html", "forelle.html", "fischotter.html", "eisvogel.html", "totholz.html", "springkraut.html", "impressum.html", "datenschutz.html", "404.html", "css/style.css", "js/main.js", "js/map.js", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css", "vendor/fonts/atkinson-hyperlegible-next.woff2", "vendor/fonts/newsreader.woff2", "manifest.webmanifest", "assets/logo.svg", "assets/icon-192.png", "assets/apple-touch-icon.png", "assets/hero.svg", "assets/station-1-0.svg", "assets/station-2-0.svg", "assets/station-3-0.svg", "assets/station-4-0.svg", "assets/kiesbett-0.svg", "assets/forelle-0.svg", "assets/fischotter-0.svg", "assets/eisvogel-0.svg", "assets/totholz-0.svg", "assets/springkraut-0.svg"];
+var PRECACHE = ["./", "index.html", "station-1.html", "station-2.html", "station-3.html", "station-4.html", "kiesbett.html", "forelle.html", "fischotter.html", "eisvogel.html", "totholz.html", "springkraut.html", "tiere.html", "quellen.html", "impressum.html", "datenschutz.html", "bildnachweise.html", "404.html", "css/style.css", "js/main.js", "js/map.js", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css", "vendor/fonts/atkinson-hyperlegible-next.woff2", "vendor/fonts/newsreader.woff2", "manifest.webmanifest", "assets/logo.svg", "assets/icon-192.png", "assets/apple-touch-icon.png"];
 
 self.addEventListener("install", function (event) {
   event.waitUntil(

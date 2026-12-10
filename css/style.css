@@ -382,7 +382,7 @@ strong { font-weight: 700; }
 
 /* Einfache Seiten */
 .plain .wrap { padding-top: 2.5rem; }
-.plain h1 { font-size: clamp(2.2rem, 8vw, 3rem); margin: 0 0 .5rem; }
+.plain h1 { font-size: clamp(2rem, 8vw, 3rem); margin: 0 0 .5rem; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
 .todo { background: var(--clay-tint); border: 0; padding: 1rem 1.2rem; border-radius: var(--r); }
 .todo + .blk { border-top: 0; }
 
@@ -525,3 +525,34 @@ strong { font-weight: 700; }
   .hero { height: auto; max-height: none; }
   .blk { break-inside: avoid; }
 }
+
+/* ---- Tiere an der Este + Quellen ---- */
+.toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.toc a { display: inline-flex; align-items: center; min-height: 44px; padding: .3rem 1rem; border: 1.5px solid var(--line); border-radius: 99px; text-decoration: none; font-weight: 700; color: var(--head); background: var(--surface); }
+.toc a:hover { border-color: var(--clay); }
+.animals { display: grid; gap: 0; }
+.animal { padding: 1.4rem 0 .4rem; border-top: 1px solid var(--line); scroll-margin-top: 5rem; }
+.animal:first-child { border-top: 0; padding-top: .2rem; }
+.animal h3 { margin: 0 0 .2rem; font-size: clamp(1.4rem, 5vw, 1.7rem); }
+.latin { display: block; font-family: var(--sans); font-size: .9rem; font-style: italic; font-weight: 400; color: var(--ink-2); letter-spacing: 0; }
+.facts-sm { padding: .8rem 0 .6rem; margin-top: .4rem; }
+.facts-sm dd { font-size: 1.05rem; }
+.facts-src { margin: .3rem 0 0 !important; font-size: .8rem; color: var(--ink-2); }
+.animal-pts { margin: .8rem 0 0; padding-left: 1.2rem; }
+.animal-pts li { margin: .45rem 0; }
+.animal-pts li::marker { color: var(--clay); }
+.ref { font-size: .72em; line-height: 0; white-space: nowrap; color: var(--ink-2); }
+.ref a { color: var(--clay); font-weight: 700; text-decoration: none; padding: 0 .08em; }
+.ref a:hover, .ref a:focus-visible { text-decoration: underline; }
+.este-st { margin: 1rem 0 .4rem !important; padding: .8rem 1rem; border-radius: var(--r); border-left: 4px solid; font-size: .95rem; }
+.st-ja { background: var(--moss-tint); border-color: var(--moss); }
+.st-offen { background: var(--tint); border-color: var(--line); }
+.st-nein { background: var(--clay-tint); border-color: var(--clay); }
+.more-link { margin-top: 1.4rem !important; }
+.src-list { margin: .6rem 0 0; padding-left: 1.6rem; font-size: .92rem; }
+.src-list li { margin: .7rem 0; padding-left: .2rem; overflow-wrap: anywhere; scroll-margin-top: 5rem; }
+.src-list li:target { background: var(--clay-tint); border-radius: 4px; }
+.src-list li::marker { font-family: var(--serif); color: var(--clay); }
+.src-plain { list-style: none; padding-left: 0; }
+.src-who { font-weight: 700; color: var(--head); }
+.src-meta { display: block; font-size: .8rem; color: var(--ink-2); }

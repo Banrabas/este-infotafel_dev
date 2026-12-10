@@ -1016,7 +1016,7 @@ FOOT = f'''<footer class="foot">
   <div class="foot-in">
     <p class="foot-brand"><img src="assets/logo.svg" alt="" width="40" height="40"><span><strong>Digitaler Informationspfad Este</strong><br>{CREDIT_SHORT}</span></p>
     <div class="foot-soc"><p>Folgen Sie uns</p>{social_links("social")}</div>
-    <nav aria-label="Rechtliches"><a href="index.html">Startseite</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="bildnachweise.html">Bildnachweise</a></nav>
+    <nav aria-label="Rechtliches"><a href="index.html">Startseite</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="quellen.html">Quellen</a><a href="bildnachweise.html">Bildnachweise</a></nav>
   </div>
 </footer>
 <script src="js/main.js" defer></script>
@@ -1425,6 +1425,7 @@ def home_page():
     <h2 id="h-th">Tiere, Pflanzen und Themen</h2>
     <p>Allgemeine Informationen, die Ihnen an mehreren Stationen begegnen:</p>
     {tcards(TOPICS)}
+    <p class="more-link"><a class="btn" href="tiere.html">Alle Tiere an der Este →</a></p>
   </section>
 
   <section class="blk why" aria-labelledby="h-rules">
@@ -1537,7 +1538,7 @@ def write_manifest():
 def write_sw():
     """Erzeugt sw.js: Liste der vorab gespeicherten Dateien + Version (Fingerabdruck aller Dateien)."""
     pages = (["index.html"] + [f'{s["slug"]}.html' for s in STATIONS + TOPICS]
-             + ["impressum.html", "datenschutz.html", "bildnachweise.html", "404.html"])
+             + ["tiere.html", "quellen.html", "impressum.html", "datenschutz.html", "bildnachweise.html", "404.html"])
     files = ["css/style.css", "js/main.js", "js/map.js", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css",
              "vendor/fonts/atkinson-hyperlegible-next.woff2", "vendor/fonts/newsreader.woff2",
              "manifest.webmanifest", "assets/logo.svg", "assets/icon-192.png", "assets/apple-touch-icon.png",
@@ -1574,6 +1575,316 @@ def credits_page():
     return simple_page("bildnachweise", "Bildnachweise", body)
 
 
+# ---------------------------------------------------------------------------
+# Seite „Tiere an der Este“ und Quellenverzeichnis
+# Jede Aussage trägt die Kürzel der Quellen, in denen sie nachgelesen wurde (abgerufen am ABGERUFEN).
+# Keine Aussage ohne Quelle. Was sich nicht belegen ließ, steht nicht auf der Seite.
+# ---------------------------------------------------------------------------
+ABGERUFEN = "10.12.2026"
+
+SOURCES = {
+    "mu24": dict(who="Niedersächsisches Ministerium für Umwelt, Energie und Klimaschutz",
+                 title="Umweltminister Meyer und NSGB-Präsident Trips zeichnen Gewässerprojekte von „Bach im Fluss“ aus (Pressemitteilung 097/2024)",
+                 date="30.09.2024", kind="Behörde",
+                 url="https://www.umwelt.niedersachsen.de/startseite/aktuelles/pressemitteilungen/umweltminister-meyer-und-nsgb-prasident-trips-zeichnen-gewasserprojekte-von-bach-im-fluss-aus-235988.html"),
+    "wb24": dict(who="Kreiszeitung Wochenblatt (Stefanie Hansen)",
+                 title="Bachperle 2024 geht an Verein: Revitalisierung der Este wird prämiert",
+                 date="09.10.2024", kind="Zeitung",
+                 url="https://www.kreiszeitung-wochenblatt.de/hollenstedt/c-panorama/revitalisierung-der-este-wird-praemiert_a334659"),
+    "avn24": dict(who="Anglerverband Niedersachsen e. V.",
+                  title="Gewinner der diesjährigen Bachperle ist die Fliegenfischer- und Naturschutzgemeinschaft Nordheide (FuN)",
+                  date="19.12.2024", kind="Verband",
+                  url="https://www.av-nds.de/beitraege/gewinner-der-diesjaehrigen-bachperle-ist-die-fliegenfischer-und-naturschutzgemeinschaft-nordheide-fun"),
+    "nlwkn-neun": dict(who="NLWKN / LAVES (Niedersächsische Strategie zum Arten- und Biotopschutz)",
+                       title="Vollzugshinweise zum Schutz von Fischarten in Niedersachsen: Bachneunauge (Lampetra planeri)",
+                       date="November 2011", kind="Behörde",
+                       url="https://www.nlwkn.niedersachsen.de/download/50795"),
+    "nlwkn-groppe": dict(who="NLWKN / LAVES (Niedersächsische Strategie zum Arten- und Biotopschutz)",
+                         title="Vollzugshinweise zum Schutz von Fischarten in Niedersachsen: Koppe, Groppe oder Mühlkoppe (Cottus gobio)",
+                         date="November 2011", kind="Behörde",
+                         url="https://nlwkn.niedersachsen.de/download/50798"),
+    "nlwkn-aesche": dict(who="NLWKN / LAVES (Niedersächsische Strategie zum Arten- und Biotopschutz)",
+                         title="Vollzugshinweise zum Schutz von Fischarten in Niedersachsen: Äsche (Thymallus thymallus)",
+                         date="November 2011", kind="Behörde",
+                         url="https://nlwkn.niedersachsen.de/download/26043"),
+    "nlwkn-ffh036": dict(who="NLWKN",
+                         title="FFH-Gebiet 036 „Este, Bötersheimer Heide, Glüsinger Bruch und Osterbruch“",
+                         date="ohne Datum", kind="Behörde",
+                         url="https://www.nlwkn.niedersachsen.de/ffh-gebiete/ffh-gebiet-036-este-botersheimer-heide-glusinger-bruch-und-osterbruch-197223.html"),
+    "nabu-groppe": dict(who="NABU – Naturschutzbund Deutschland e. V.",
+                        title="Gut versteckt am steinigen Bachgrund – Die Groppe",
+                        date="ohne Datum", kind="Verband",
+                        url="https://www.nabu.de/natur-und-artenwissen/fische/die-groppe"),
+    "nabu-aesche": dict(who="NABU – Naturschutzbund Deutschland e. V.",
+                        title="Empfindlicher Kieslaicher in klaren Bächen – Die Äsche ist „Fisch des Jahres“ 2011",
+                        date="2011", kind="Verband",
+                        url="https://www.nabu.de/natur-und-artenwissen/fische/empfindlicher-kieslaicher-in-klaren-baechen"),
+    "nabu-kormoran": dict(who="NABU – Naturschutzbund Deutschland e. V.",
+                          title="Vogelporträt: Kormoran",
+                          date="ohne Datum", kind="Verband",
+                          url="https://www.nabu.de/tiere-und-pflanzen/voegel/portraets/kormoran/"),
+    "nabu-reiher": dict(who="NABU – Naturschutzbund Deutschland e. V.",
+                        title="Vogelporträt: Graureiher",
+                        date="ohne Datum", kind="Verband",
+                        url="https://www.nabu.de/tiere-und-pflanzen/voegel/portraets/graureiher/"),
+    "wp-este": dict(who="Wikipedia", title="Este (Fluss)", date="", kind="Lexikon",
+                    url="https://de.wikipedia.org/wiki/Este_(Fluss)"),
+    "wp-neunaugen": dict(who="Wikipedia", title="Neunaugen", date="", kind="Lexikon",
+                         url="https://de.wikipedia.org/wiki/Neunaugen"),
+    "wp-bachneunauge": dict(who="Wikipedia", title="Bachneunauge", date="", kind="Lexikon",
+                            url="https://de.wikipedia.org/wiki/Bachneunauge"),
+    "wp-reiher": dict(who="Wikipedia", title="Graureiher", date="", kind="Lexikon",
+                      url="https://de.wikipedia.org/wiki/Graureiher"),
+    "wp-eintag": dict(who="Wikipedia", title="Eintagsfliegen", date="", kind="Lexikon",
+                      url="https://de.wikipedia.org/wiki/Eintagsfliegen"),
+    "wp-stein": dict(who="Wikipedia", title="Steinfliegen", date="", kind="Lexikon",
+                     url="https://de.wikipedia.org/wiki/Steinfliegen"),
+    "wp-koecher": dict(who="Wikipedia", title="Köcherfliegen", date="", kind="Lexikon",
+                       url="https://de.wikipedia.org/wiki/K%C3%B6cherfliegen"),
+    "wp-saprobie": dict(who="Wikipedia", title="Saprobiensystem", date="", kind="Lexikon",
+                        url="https://de.wikipedia.org/wiki/Saprobiensystem"),
+}
+
+# Status am Pfad: ja = für die Este belegt, offen = nicht belegt / mit dem Verein klären, nein = laut Quelle nicht vorhanden
+ANIMALS = [
+    dict(group="Fische und Neunaugen", items=[
+        dict(id="bachneunauge", name="Bachneunauge", latin="Lampetra planeri",
+             facts=[("Größe", "etwa 15 cm"), ("Larven", "mehrere Jahre im Sand"), ("Rote Liste Nds.", "gefährdet")],
+             facts_src=["nlwkn-neun", "wp-bachneunauge"],
+             points=[
+                 ("Aalförmig und etwa bleistiftdick, meist um 15 cm lang.", ["nlwkn-neun", "wp-bachneunauge"]),
+                 ("Streng genommen kein Fisch: Neunaugen haben keinen Kiefer, sondern eine Saugscheibe. Sie gehören zu den Rundmäulern, die oft im weiteren Sinne zu den Fischen gezählt werden.", ["nlwkn-neun", "wp-neunaugen"]),
+                 ("Die blinden Larven heißen Querder. Sie leben mehrere Jahre im Sand eingegraben und filtern dort Nahrungsteilchen aus dem Wasser. Die Quellen nennen drei bis sieben Jahre.", ["nlwkn-neun", "wp-bachneunauge"]),
+                 ("Zum Laichen braucht es flach überströmten Kies, für die Larven stabile Sandbänke in der Nähe.", ["nlwkn-neun"]),
+                 ("Die erwachsenen Tiere fressen nichts mehr. Sie laichen und sterben danach.", ["nlwkn-neun", "wp-bachneunauge"]),
+                 ("Es lebt vor allem in sauerstoffreichen, sommerkühlen Bächen mit guter Wasserqualität. Ein Vorkommen spricht deshalb für einen wertvollen Lebensraum.", ["nlwkn-neun"]),
+             ],
+             este=("ja", "Das FFH-Schutzgebiet „Este, Bötersheimer Heide …“ ist unter anderem für das Bachneunauge ausgewiesen.", ["nlwkn-ffh036", "nlwkn-neun", "wp-este"])),
+        dict(id="aesche", name="Äsche", latin="Thymallus thymallus",
+             facts=[("Größe", "meist bis 50 cm"), ("Laichzeit", "März bis Mai"), ("Rote Liste Nds.", "stark gefährdet")],
+             facts_src=["nlwkn-aesche", "nabu-aesche"],
+             points=[
+                 ("Ein Lachsfisch mit silberweißen bis messingfarbenen Flanken. Auffällig ist die große Rückenflosse der Männchen, mit der sie in der Laichzeit die Weibchen beeindrucken.", ["nabu-aesche"]),
+                 ("Lebt in schnell fließenden, sauerstoffreichen, klaren und sommerkühlen Flussabschnitten mit Kiesgrund. Nach ihr ist die „Äschenregion“ benannt.", ["nlwkn-aesche"]),
+                 ("Laicht im Frühjahr bei 5 bis 10 °C auf überströmtem Kies. Die Eier entwickeln sich etwa 5 cm tief im Kies.", ["nlwkn-aesche"]),
+                 ("Frisst vor allem Insekten und Bachflohkrebse.", ["nabu-aesche"]),
+                 ("Stark gefährdet, vor allem weil Sand und Schlamm die Kiesbänke verstopfen, auf denen sie laicht.", ["nlwkn-aesche"]),
+             ],
+             este=("offen", "Das FFH-Gebiet der Este zählt laut NLWKN zu den für die Äsche bedeutenden Gebieten. Ob und wo Äschen heute im Abschnitt des Pfads leben, klären wir noch mit FuN e. V.", ["nlwkn-aesche"])),
+        dict(id="groppe", name="Groppe (Mühlkoppe)", latin="Cottus gobio",
+             facts=[("Größe", "bis 15 cm"), ("Lebt", "am Grund"), ("Rote Liste Nds.", "gefährdet")],
+             facts_src=["nabu-groppe", "nlwkn-groppe"],
+             points=[
+                 ("Kleiner Fisch mit großem Kopf und breitem Maul.", ["nabu-groppe"]),
+                 ("Hat keine Schwimmblase. Deshalb lebt sie am Gewässergrund versteckt zwischen Steinen, Kies und Totholz und bewegt sich ruckartig über den Boden.", ["nabu-groppe", "nlwkn-groppe"]),
+                 ("Frisst kleine Wassertiere wie Insektenlarven und Bachflohkrebse.", ["nabu-groppe", "nlwkn-groppe"]),
+                 ("Braucht saubere, sauerstoffreiche und sommerkühle Bäche. Sie reagiert empfindlich auf Verschmutzung und gilt daher als Bioindikator.", ["nabu-groppe", "nlwkn-groppe"]),
+                 ("Schon 15 bis 20 cm hohe Abstürze kann sie nicht überwinden.", ["nlwkn-groppe"]),
+             ],
+             este=("nein", "Laut NLWKN (Stand 2011) kommt die Groppe in der Este aktuell nicht vor; auch für früher gibt es keine Nachweise. Sie zeigt, welche Lebensräume ein naturnaher Heidebach bieten kann.", ["nlwkn-groppe"])),
+    ]),
+    dict(group="Vögel", items=[
+        dict(id="kormoran", name="Kormoran", latin="Phalacrocorax carbo",
+             facts=[("Größe", "80–100 cm"), ("Taucht", "3–9 m tief"), ("Rote Liste D", "nicht gefährdet")],
+             facts_src=["nabu-kormoran"],
+             points=[
+                 ("Überwiegend dunkel bis schwarz gefärbt, mit weißer Kehle und gelbem Schnabelgrund.", ["nabu-kormoran"]),
+                 ("Ein sehr guter Taucher. Sein Gefieder ist nicht eingefettet, deshalb sitzt er nach dem Tauchen oft mit ausgebreiteten Flügeln am Ufer und trocknet es.", ["nabu-kormoran"]),
+                 ("Ernährt sich vor allem von Fischen mit 10 bis 20 cm Länge.", ["nabu-kormoran"]),
+                 ("Nach starker Verfolgung haben sich die Bestände erholt. Fischer fordern, ihn zu dezimieren; besonders im Winter kann er Äschenbeständen zusetzen.", ["nabu-kormoran", "nlwkn-aesche"]),
+             ],
+             este=None),
+        dict(id="graureiher", name="Graureiher", latin="Ardea cinerea",
+             facts=[("Größe", "84–102 cm"), ("Jagt", "im Flachwasser"), ("Rote Liste D", "nicht gefährdet")],
+             facts_src=["nabu-reiher"],
+             points=[
+                 ("Die häufigste Reiherart Mitteleuropas: oben blaugrau, mit langen Beinen und langem Schnabel. Im Flug zieht er den Hals ein.", ["nabu-reiher", "wp-reiher"]),
+                 ("Steht oft regungslos im flachen Wasser und lauert auf Beute.", ["nabu-reiher", "wp-reiher"]),
+                 ("Frisst vor allem Fische und Amphibien, aber auch Mäuse, Insekten und Regenwürmer.", ["nabu-reiher"]),
+                 ("Früher wegen der Fische stark verfolgt, heute nicht mehr gefährdet.", ["nabu-reiher"]),
+             ],
+             este=None),
+    ]),
+    dict(group="Wasserinsekten", items=[
+        dict(id="eintagsfliegen", name="Eintagsfliegen", latin="Ephemeroptera",
+             facts=[], facts_src=[],
+             points=[
+                 ("Die Larven leben im Wasser. Die meisten Arten bevorzugen sauberes oder nur gering verschmutztes Wasser, viele reagieren empfindlich auf Verschmutzung. Eintagsfliegenlarven gelten als wichtige Bioindikatoren für die Gewässergüte.", ["wp-eintag"]),
+             ], este=None),
+        dict(id="steinfliegen", name="Steinfliegen", latin="Plecoptera",
+             facts=[], facts_src=[],
+             points=[
+                 ("Die Larven bevorzugen kalte, meist sauerstoffreiche Fließgewässer und zeigen oft eine gute Wasserqualität an.", ["wp-stein"]),
+             ], este=None),
+        dict(id="koecherfliegen", name="Köcherfliegen", latin="Trichoptera",
+             facts=[], facts_src=[],
+             points=[
+                 ("Viele Larven bauen sich mit Spinnfäden einen schützenden Köcher aus Steinchen, Sand oder Pflanzenstücken.", ["wp-koecher"]),
+             ], este=None),
+    ]),
+]
+
+INSECT_NOTE = ("Welche dieser Tiere in einem Bach leben und wie häufig, verrät Fachleuten viel über das Wasser: "
+               "Im sogenannten Saprobiensystem dienen Wassertiere als Bioindikatoren für die Belastung mit organischen Stoffen.",
+               ["wp-saprobie", "wp-eintag"])
+
+ESTE_FACTS = [
+    ("Die Este ist rund 62 km lang. Sie entspringt bei Wintermoor (Schneverdingen) in der Lüneburger Heide und mündet bei Hamburg-Cranz in die Elbe.", ["wp-este"]),
+    ("Oberhalb von Buxtehude ist sie ein sommerkalter Heidebach mit Lachsfischen (Salmoniden). Hier leben Bach-, Fluss- und Meerneunaugen, am Ufer auch der Fischotter.", ["wp-este", "nlwkn-ffh036"]),
+]
+
+RENAT_FACTS = [
+    ("Die Fliegenfischer- und Naturschutzgemeinschaft Nordheide (FuN e. V.) aus Tostedt hat die Este bei Dierstorf auf 550 Metern aufgewertet.", ["mu24", "wb24"]),
+    ("Eingebaut wurden Totholz, Strömungslenker und Sohlsubstrat aus regionalen Ackerlesesteinen. Das bremst die Versandung des Flussbetts.", ["mu24", "wb24", "avn24"]),
+    ("Seitdem wechseln tiefe und flache, schnelle und ruhige Bereiche ab. Kieslaichende Fische wie die Forelle finden wieder passende Laichplätze, Kleinstlebewesen neue Verstecke.", ["mu24", "avn24"]),
+    ("Dafür erhielt der Verein am 30. September 2024 die „Niedersächsische Bachperle“ im Gewässerwettbewerb „Bach im Fluss“, Kategorie Ehrenamt (2.500 € Preisgeld).", ["mu24", "avn24", "wb24"]),
+]
+
+
+def _src_numbers(blocks):
+    """Nummeriert die Quellen in der Reihenfolge, in der sie auf der Seite zuerst vorkommen."""
+    order = []
+    for refs in blocks:
+        for r in refs:
+            if r not in order:
+                order.append(r)
+    return {k: i + 1 for i, k in enumerate(order)}, order
+
+
+def _refs(refs, num, page=""):
+    refs = sorted(refs, key=lambda r: num[r])
+    links = ",".join(f'<a href="{page}#q-{r}" aria-label="Quelle {num[r]}">{num[r]}</a>' for r in refs)
+    return f'<sup class="ref">[{links}]</sup>'
+
+
+def _src_item(k, extra=""):
+    s = SOURCES[k]
+    date = f' ({e(s["date"])})' if s["date"] and s["date"] != "ohne Datum" else ""
+    return (f'<li id="q-{k}"><span class="src-who">{e(s["who"])}</span>{date}: '
+            f'<a href="{e(s["url"])}" rel="noopener">{e(s["title"])}</a>'
+            f'<span class="src-meta">{e(s["kind"])} · abgerufen am {ABGERUFEN}</span>{extra}</li>')
+
+
+ESTE_BADGE = dict(ja=("An der Este nachgewiesen", "st-ja"), offen=("Vorkommen am Pfad noch offen", "st-offen"),
+                  nein=("In der Este bisher nicht nachgewiesen", "st-nein"))
+
+
+def tiere_page():
+    _USED.clear()
+    blocks = [r for _, r in ESTE_FACTS]
+    for g in ANIMALS:
+        for a in g["items"]:
+            blocks.append(a["facts_src"])
+            blocks += [r for _, r in a["points"]]
+            if a["este"]:
+                blocks.append(a["este"][2])
+    blocks += [INSECT_NOTE[1]] + [r for _, r in RENAT_FACTS]
+    num, order = _src_numbers(blocks)
+    R = lambda refs: _refs(refs, num)
+
+    toc = "".join(f'<li><a href="#{a["id"]}">{e(a["name"])}</a></li>' for g in ANIMALS for a in g["items"])
+    groups = ""
+    for gi, g in enumerate(ANIMALS):
+        cards = ""
+        for a in g["items"]:
+            facts = ""
+            if a["facts"]:
+                facts = ('<dl class="facts facts-sm">' + "".join(
+                    f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in a["facts"]) + "</dl>"
+                    + f'<p class="facts-src">Steckbrief: {R(a["facts_src"])}</p>')
+            pts = "".join(f'<li>{e(t)} {R(r)}</li>' for t, r in a["points"])
+            st = ""
+            if a["este"]:
+                kind, text, refs = a["este"]
+                label, cls = ESTE_BADGE[kind]
+                st = f'<p class="este-st {cls}"><strong>{label}.</strong> {e(text)} {R(refs)}</p>'
+            cards += f'''<article class="animal" id="{a["id"]}" aria-labelledby="h-{a["id"]}">
+      <h3 id="h-{a["id"]}">{e(a["name"])} <span class="latin">{e(a["latin"])}</span></h3>
+      {facts}
+      <ul class="animal-pts">{pts}</ul>
+      {st}
+    </article>'''
+        extra = (f'<p class="note">{e(INSECT_NOTE[0])} {R(INSECT_NOTE[1])}</p>' if g["group"] == "Wasserinsekten" else "")
+        groups += f'''<section class="blk" aria-labelledby="h-g{gi}">
+    <h2 id="h-g{gi}">{e(g["group"])}</h2>
+    {extra}
+    <div class="animals">{cards}</div>
+  </section>'''
+
+    este = "".join(f'<p>{e(t)} {R(r)}</p>' for t, r in ESTE_FACTS)
+    renat = "".join(f'<li>{e(t)} {R(r)}</li>' for t, r in RENAT_FACTS)
+    srcs = "".join(_src_item(k) for k in order)
+    more = [t for t in TOPICS if t["slug"] in ("forelle", "eisvogel", "fischotter")]
+    page = dict(slug="tiere", title="Tiere an der Este", short="Wer im und am Fluss lebt – vom Bachneunauge bis zum Graureiher.")
+    return head(f"Tiere an der Este – {SITE}",
+                "Bachneunauge, Äsche, Groppe, Kormoran, Graureiher und Wasserinsekten: Steckbriefe mit Quellen.") + f'''<main id="inhalt">
+{hero_html(page, "Lebensraum Este")}
+
+<div class="wrap">
+  <p class="lead">Fische, Neunaugen, Vögel und Insekten: Die Este ist Lebensraum für viele Tiere. Jede Angabe auf dieser Seite ist mit einer Quelle belegt – die kleinen Zahlen führen zum Quellenverzeichnis unten.</p>
+
+  <nav class="blk toc" aria-label="Tiere auf dieser Seite"><ul>{toc}</ul></nav>
+
+  <section class="blk why" aria-labelledby="h-este">
+    <h2 id="h-este">Die Este als Lebensraum</h2>
+    {este}
+  </section>
+
+  {groups}
+
+  <section class="blk" aria-labelledby="h-ren">
+    <h2 id="h-ren">Mehr Platz für Tiere: Renaturierung bei Dierstorf</h2>
+    <ul class="animal-pts">{renat}</ul>
+  </section>
+
+  <section class="blk" aria-labelledby="h-more">
+    <h2 id="h-more">Weitere Tiere am Pfad</h2>
+    {tcards(more)}
+  </section>
+
+  <section class="blk sources" aria-labelledby="h-q">
+    <h2 id="h-q">Quellen dieser Seite</h2>
+    <p class="hint">Alle Quellen wurden am {ABGERUFEN} aufgerufen und die Angaben damit abgeglichen. Alle Quellen der Website: <a href="quellen.html">Quellenverzeichnis</a>.</p>
+    <ol class="src-list">{srcs}</ol>
+  </section>
+
+  {stnav_html()}
+</div>
+</main>
+''' + FOOT
+
+
+def quellen_page():
+    used = {}
+    for g in ANIMALS:
+        for a in g["items"]:
+            for r in a["facts_src"] + [x for _, rr in a["points"] for x in rr] + (a["este"][2] if a["este"] else []):
+                used.setdefault(r, set()).add(a["name"])
+    for _, rr in ESTE_FACTS:
+        for r in rr:
+            used.setdefault(r, set()).add("Die Este als Lebensraum")
+    for _, rr in RENAT_FACTS:
+        for r in rr:
+            used.setdefault(r, set()).add("Renaturierung bei Dierstorf")
+    for r in INSECT_NOTE[1]:
+        used.setdefault(r, set()).add("Wasserinsekten")
+    kinds = ["Behörde", "Verband", "Zeitung", "Lexikon"]
+    heads = dict(Behörde="Behörden und Ministerien", Verband="Natur- und Anglerverbände",
+                 Zeitung="Presse", Lexikon="Nachschlagewerke")
+    body = (f'<p class="lead">Woher stammen die Informationen? Hier stehen alle Quellen der Seite '
+            f'<a href="tiere.html">Tiere an der Este</a>. Jede Angabe wurde mit mindestens einer dieser Quellen abgeglichen '
+            f'(Stand: {ABGERUFEN}). Behörden und Fachverbände haben Vorrang vor Lexika.</p>')
+    for kd in kinds:
+        ks = [k for k in SOURCES if SOURCES[k]["kind"] == kd and k in used]
+        if not ks:
+            continue
+        items = "".join(_src_item(k, f'<span class="src-meta">Belegt: {e(", ".join(sorted(used[k])))}</span>') for k in ks)
+        body += f'<section class="blk sources"><h2>{heads[kd]}</h2><ul class="src-list src-plain">{items}</ul></section>'
+    body += ('<section class="blk"><h2>Fotos</h2><p>Urheber und Lizenzen aller Fotos stehen unter '
+             '<a href="bildnachweise.html">Bildnachweise</a>.</p></section>')
+    return simple_page("quellen", "Quellenverzeichnis", body)
+
+
 def write(name, content):
     with open(name, "w", encoding="utf-8") as f:
         f.write(content)
@@ -1591,6 +1902,8 @@ if __name__ == "__main__":
         write(old, redirect_page(new))
     write("impressum.html", simple_page("impressum", "Impressum", IMPRESSUM))
     write("datenschutz.html", simple_page("datenschutz", "Datenschutz", DATENSCHUTZ))
+    write("tiere.html", tiere_page())
+    write("quellen.html", quellen_page())
     write("bildnachweise.html", credits_page())
     write("404.html", simple_page("404", "Seite nicht gefunden", NOT_FOUND))
     write(".nojekyll", "")

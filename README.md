@@ -14,6 +14,9 @@ Statische Website (HTML, CSS, JavaScript) für einen Naturlehrpfad an der Este. 
 | `404.html` | Fehlerseite für GitHub Pages |
 | `css/style.css`, `js/main.js` | gemeinsames Design und Funktionen (Schriftgröße, Bildbetrachter) |
 | `assets/` | Logo, Icons und `fotos/` (freie Fotos von Wikimedia Commons) |
+| `tiere.html` | Tiere an der Este: Steckbriefe, jede Angabe mit Quellennummer (Daten in `build.py` unter `ANIMALS`/`SOURCES`) |
+| `quellen.html` | Quellenverzeichnis aller Fachquellen |
+| `docs/faktencheck-tiere.md` | Prüfprotokoll der gelieferten Inhalte, offene Fragen an FuN e. V. |
 | `bildnachweise.html` | Liste aller Fotos mit Urheber, Lizenz und Link zum Original |
 | `tools/` | `bilder.json` (Fotoauswahl) und `bilder_laden.py` (lädt Fotos und Lizenzdaten) |
 | `build.py` | erzeugt alle Seiten aus einer zentralen Datenliste |
