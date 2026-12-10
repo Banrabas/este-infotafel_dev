@@ -581,3 +581,10 @@ strong { font-weight: 700; }
 @media (min-width: 720px) {
   .animal-teaser { grid-template-columns: 1.1fr 1fr; align-items: center; padding: 1.4rem 1.6rem; gap: 1.6rem; }
 }
+
+/* Artenliste: Arten mit eigener Seite sind anklickbar */
+.sp-link { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+.sp-link .sp-n { color: var(--clay); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.sp-link:hover .sp-n { text-decoration-thickness: 2px; }
+.sp-arr { display: inline-block; transition: transform .2s; }
+.sp-link:hover .sp-arr { transform: translateX(3px); }

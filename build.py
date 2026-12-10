@@ -1056,9 +1056,25 @@ def gallery_html(s):
   </section>'''
 
 
+# Arten in den Listen „Tiere und Pflanzen in diesem Lebensraum“, zu denen es eine eigene Seite gibt
+SPECIES_LINKS = {
+    "Bachforelle": "forelle.html", "Eisvogel": "eisvogel.html", "Fischotter": "fischotter.html",
+    "Springkraut (eingewandert)": "springkraut.html",
+    "Bachneunauge": "tiere.html#bachneunauge", "Groppe": "tiere.html#groppe",
+    "Eintagsfliegenlarve": "tiere.html#eintagsfliegen", "Steinfliegenlarve": "tiere.html#steinfliegen",
+    "Köcherfliegenlarve": "tiere.html#koecherfliegen",
+}
+
+
 def species_html(s, title="Tiere und Pflanzen in diesem Lebensraum"):
-    items = "".join(f'<li class="sp sp-{g}"><span class="sp-g">{GROUP_LABEL[g]}</span>{e(name)}</li>'
-                    for name, g in s["species"])
+    def item(name, g):
+        inner = f'<span class="sp-g">{GROUP_LABEL[g]}</span>'
+        href = SPECIES_LINKS.get(name)
+        if href and href.split("#")[0] != f'{s["slug"]}.html':
+            return (f'<li class="sp sp-{g}"><a class="sp-link" href="{href}">{inner}'
+                    f'<span class="sp-n">{e(name)} <span class="sp-arr" aria-hidden="true">→</span></span></a></li>')
+        return f'<li class="sp sp-{g}">{inner}{e(name)}</li>'
+    items = "".join(item(name, g) for name, g in s["species"])
     return f'''<section class="blk" aria-labelledby="h-sp">
     <h2 id="h-sp">{e(title)}</h2>
     <ul class="species">{items}</ul>
@@ -1109,7 +1125,7 @@ def animal_teaser():
     pics = "".join(f'<span class="at-pic">{pic(k, "")}<span>{e(n)}</span></span>' for k, n in ph)
     return f'''<a class="animal-teaser" href="tiere.html">
       {f'<span class="at-pics" aria-hidden="true">{pics}</span>' if pics else ""}
-      <span class="at-txt"><span class="at-k">Neu: Steckbriefe</span><strong>Wer lebt in der Este?</strong>
+      <span class="at-txt"><span class="at-k">Steckbriefe</span><strong>Wer lebt in der Este?</strong>
       <small>Bachneunauge, Äsche, Groppe, Kormoran, Graureiher und Wasserinsekten – mit Fotos und Quellen.</small>
       <span class="at-go">Tiere entdecken <span aria-hidden="true">→</span></span></span>
     </a>'''
