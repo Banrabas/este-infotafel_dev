@@ -13,7 +13,9 @@ Statische Website (HTML, CSS, JavaScript) für einen Naturlehrpfad an der Este. 
 | `impressum.html`, `datenschutz.html` | Platzhalter, vor Veröffentlichung ausfüllen |
 | `404.html` | Fehlerseite für GitHub Pages |
 | `css/style.css`, `js/main.js` | gemeinsames Design und Funktionen (Schriftgröße, Bildbetrachter) |
-| `assets/` | Logo und gezeichnete Platzhalterbilder |
+| `assets/` | Logo, Icons und `fotos/` (freie Fotos von Wikimedia Commons) |
+| `bildnachweise.html` | Liste aller Fotos mit Urheber, Lizenz und Link zum Original |
+| `tools/` | `bilder.json` (Fotoauswahl) und `bilder_laden.py` (lädt Fotos und Lizenzdaten) |
 | `build.py` | erzeugt alle Seiten aus einer zentralen Datenliste |
 
 ## Texte ändern
@@ -30,11 +32,18 @@ python3 build.py
 
 Die HTML-Dateien lassen sich auch direkt bearbeiten. Ein erneuter Lauf von `build.py` überschreibt diese Änderungen aber.
 
-## Eigene Fotos einsetzen
+## Fotos und Bildnachweise
 
-1. Fotos im Querformat 3:2 vorbereiten, zum Beispiel 1600 × 1067 px. Als JPG mit etwa 200 KB laden sie auch bei schwachem Netz am Fluss schnell.
-2. Die Dateinamen behalten. Pro Seite gibt es vier Bilder, z. B. `station-1-0` oder `fischotter-0`: `-0` ist das Titelbild, `-1` bis `-3` sind die Galeriebilder. Für die Startseite kommt `hero` hinzu.
-3. In `build.py` `IMG_EXT = "jpg"` und `MAKE_PLACEHOLDERS = False` setzen und `python3 build.py` ausführen.
+Alle Fotos stammen von **Wikimedia Commons** und stehen unter Public Domain, CC0, CC BY oder CC BY-SA. Andere Lizenzen lehnt das Ladeskript ab.
+
+1. In `tools/bilder.json` steht für jeden Bildnamen die Commons-Datei, z. B. `"eisvogel-ast": "File:Eisvogel kingfisher.jpg"`.
+2. `python3 tools/bilder_laden.py` liest Urheber und Lizenz über die Commons-API aus, lädt das Foto, verkleinert es auf höchstens 1600 px und speichert es als `assets/fotos/<name>.jpg`. Die Lizenzdaten landen in `assets/fotos/bildnachweise.json`. Nichts davon wird von Hand eingetragen.
+3. In `build.py` legt `PAGE_PHOTOS` fest, welche Fotos auf welcher Seite erscheinen (erstes Foto = Titelbild) und mit welcher Bildunterschrift.
+4. `python3 build.py` erzeugt die Seiten. Jede Seite bekommt unten eine nummerierte Liste „Bildnachweis“ (Titel, Quelle, Urheber, Lizenz, Link zum Original), dazu gibt es die Gesamtliste `bildnachweise.html`.
+
+Eigene Fotos (z. B. vom Seminarfach) sind ebenso möglich: Datei nach `assets/fotos/` legen und in `bildnachweise.json` einen Eintrag mit Urheber und Lizenz ergänzen.
+
+Hinweis: Bei CC BY-SA muss die Lizenz genannt und verlinkt werden. Das Verkleinern ist als Änderung vermerkt.
 
 ## Interaktive Karte (OpenStreetMap)
 
@@ -56,7 +65,7 @@ Die HTML-Dateien lassen sich auch direkt bearbeiten. Ein erneuter Lauf von `buil
 
 Der Pfad funktioniert nach dem ersten Besuch auch ohne Handyempfang. Möglich macht das ein Service Worker.
 
-- Beim ersten Besuch werden automatisch gespeichert: alle Seiten, CSS/JS, Leaflet und alle Titelbilder.
+- Beim ersten Besuch werden automatisch gespeichert: alle Seiten, CSS/JS, Leaflet und das Titelbild der Startseite.
 - Die Galeriebilder speichert der Button „Alle Bilder speichern“ auf der Startseite. Bereits angesehene Bilder werden ohnehin gespeichert.
 - Seiten, CSS und JS kommen zuerst aus dem Netz (maximal 3 s), sonst aus dem Speicher. Mit Netz ist also immer die aktuelle Version zu sehen.
 - OSM-Kartenkacheln werden nur gespeichert, wenn sie schon einmal angezeigt wurden (maximal 300). Ein Vorab-Download ist laut OSM-Nutzungsrichtlinie nicht erlaubt.
@@ -89,4 +98,5 @@ Diese Website wurde vom Seminarfach SF3 des Gymnasiums Tostedt unter der Leitung
 
 - Texte fachlich prüfen lassen (alle Inhalte sind Platzhalter).
 - Impressum und Datenschutz ausfüllen.
-- Koordinaten eintragen und echte Fotos einsetzen.
+- Koordinaten eintragen.
+- Eigene Fotos der Stationen ergänzen (bisher gibt es nur von der Butterbergbrücke ein echtes Foto der Stelle).
