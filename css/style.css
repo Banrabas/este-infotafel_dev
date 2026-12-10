@@ -548,7 +548,6 @@ strong { font-weight: 700; }
 .st-ja { background: var(--moss-tint); border-color: var(--moss); }
 .st-offen { background: var(--tint); border-color: var(--line); }
 .st-nein { background: var(--clay-tint); border-color: var(--clay); }
-.more-link { margin-top: 1.4rem !important; }
 .src-list { margin: .6rem 0 0; padding-left: 1.6rem; font-size: .92rem; }
 .src-list li { margin: .7rem 0; padding-left: .2rem; overflow-wrap: anywhere; scroll-margin-top: 5rem; }
 .src-list li:target { background: var(--clay-tint); border-radius: 4px; }
@@ -564,4 +563,21 @@ strong { font-weight: 700; }
 @media (min-width: 720px) {
   .animal-gal { grid-template-columns: 1fr 1fr; }
   .animal-gal.one { grid-template-columns: minmax(0, 2fr) 1fr; }
+}
+
+/* Startseite: Karte zur Seite „Tiere an der Este“ */
+.animal-teaser { display: grid; gap: 1rem; margin-top: 1.8rem; padding: 1rem; border-radius: calc(var(--r) * 1.5);
+  background: var(--moss-tint); color: var(--ink); text-decoration: none; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.animal-teaser:hover { transform: translateY(-2px); }
+.at-pics { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+.at-pic { display: flex; flex-direction: column; align-items: center; gap: .3rem; font-size: .75rem; color: var(--ink-2); }
+.at-pic img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 3px solid var(--surface); }
+.at-txt { display: flex; flex-direction: column; gap: .3rem; }
+.at-k { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--moss); }
+.at-txt strong { font-family: var(--serif); font-weight: 500; font-size: clamp(1.5rem, 6vw, 1.9rem); line-height: 1.15; color: var(--head); }
+.at-txt small { font-size: .95rem; line-height: 1.45; color: var(--ink-2); }
+.at-go { margin-top: .4rem; font-weight: 700; color: var(--clay); }
+.animal-teaser:hover .at-go { text-decoration: underline; }
+@media (min-width: 720px) {
+  .animal-teaser { grid-template-columns: 1.1fr 1fr; align-items: center; padding: 1.4rem 1.6rem; gap: 1.6rem; }
 }

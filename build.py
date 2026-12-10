@@ -1099,6 +1099,22 @@ def tcards(topics, cls="tcards"):
         for t in topics) + "</ul>"
 
 
+TEASER_ANIMALS = [("aesche-aquarium", "Äsche"), ("groppe", "Groppe"),
+                  ("graureiher", "Graureiher"), ("kormoran-baum", "Kormoran")]
+
+
+def animal_teaser():
+    """Große Karte auf der Startseite, die zur Seite „Tiere an der Este“ führt."""
+    ph = [(k, n) for k, n in TEASER_ANIMALS if k in PHOTOS]
+    pics = "".join(f'<span class="at-pic">{pic(k, "")}<span>{e(n)}</span></span>' for k, n in ph)
+    return f'''<a class="animal-teaser" href="tiere.html">
+      {f'<span class="at-pics" aria-hidden="true">{pics}</span>' if pics else ""}
+      <span class="at-txt"><span class="at-k">Neu: Steckbriefe</span><strong>Wer lebt in der Este?</strong>
+      <small>Bachneunauge, Äsche, Groppe, Kormoran, Graureiher und Wasserinsekten – mit Fotos und Quellen.</small>
+      <span class="at-go">Tiere entdecken <span aria-hidden="true">→</span></span></span>
+    </a>'''
+
+
 def amounts_html(s):
     les, kies, feld = s["amounts"]
     rows = [("Gesiebte Lesesteine", les, "stabiler Untergrund, Verstecke"),
@@ -1439,7 +1455,7 @@ def home_page():
     <h2 id="h-th">Tiere, Pflanzen und Themen</h2>
     <p>Allgemeine Informationen, die Ihnen an mehreren Stationen begegnen:</p>
     {tcards(TOPICS)}
-    <p class="more-link"><a class="btn" href="tiere.html">Alle Tiere an der Este →</a></p>
+    {animal_teaser()}
   </section>
 
   <section class="blk why" aria-labelledby="h-rules">
@@ -1576,6 +1592,8 @@ def credits_page():
     where = {}
     for o in [dict(slug="index", title="Startseite")] + STATIONS + TOPICS + [dict(slug="tiere", title="Tiere an der Este")]:
         keys = [HOME_HERO[0]] if o["slug"] == "index" and HOME_HERO[0] in PHOTOS else [k for k, _ in photos_of(o)]
+        if o["slug"] == "index":
+            keys += [k for k, _ in TEASER_ANIMALS if k in PHOTOS]
         if o["slug"] == "tiere":
             keys += [k for ph in ANIMAL_PHOTOS.values() for k, _ in ph if k in PHOTOS]
         for k in keys:
