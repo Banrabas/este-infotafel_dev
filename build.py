@@ -1279,7 +1279,7 @@ def topic_page(t):
 
   {measures_table() if t["slug"] == "kiesbett" else ""}
 
-  {trout_section() if t["slug"] == "forelle" else ""}
+  {trout_section() if t["slug"] == "forelle" else wood_section() if t["slug"] == "totholz" else ""}
 
   <section class="blk why" aria-labelledby="h-why">
     <h2 id="h-why">Warum ist das wichtig?</h2>
@@ -1306,7 +1306,7 @@ def topic_page(t):
     {tcards(others)}
   </section>
 
-  {credits_html(trout_sources() if t["slug"] == "forelle" else "")}
+  {credits_html(trout_sources() if t["slug"] == "forelle" else wood_sources() if t["slug"] == "totholz" else "")}
 
   {stnav_html()}
 </div>
@@ -1672,6 +1672,18 @@ SOURCES = {
                            url="https://de.wikipedia.org/wiki/Bachforelle"),
     "wp-meerforelle": dict(abg="12.12.2026", who="Wikipedia", title="Meerforelle", date="", kind="Lexikon",
                            url="https://de.wikipedia.org/wiki/Meerforelle"),
+    "nlwkn-wrrl10": dict(abg="12.12.2026", who="NLWKN",
+                         title="Leitfaden Maßnahmenplanung Oberflächengewässer, Teil A Fließgewässer-Hydromorphologie – Ergänzungsband 2017 (Wasserrahmenrichtlinie Band 10), Maßnahme 5.3: Einbau bzw. gezieltes Belassen von Totholz",
+                         date="2017", kind="Behörde",
+                         url="https://www.nlwkn.niedersachsen.de/download/127011"),
+    "lubw-totholz": dict(abg="12.12.2026", who="LUBW Landesanstalt für Umwelt Baden-Württemberg / WBW Fortbildungsgesellschaft für Gewässerentwicklung",
+                         title="Vitale Gewässer in Baden-Württemberg – Bausteckbrief 4: Totholzstrukturen anlegen/sichern",
+                         date="September 2022", kind="Behörde",
+                         url="https://wasserundboden.kea-bw.de/sites/default/files/2025-03/BS%204%20-%20Totholzstrukturen%20anlegen.pdf"),
+    "lubw-fisch": dict(abg="12.12.2026", who="LUBW Landesanstalt für Umwelt Baden-Württemberg / WBW Fortbildungsgesellschaft für Gewässerentwicklung",
+                       title="Vitale Gewässer in Baden-Württemberg – Kompaktinfo 3: Fischlebensräume erhalten, entwickeln, anlegen",
+                       date="Oktober 2021", kind="Behörde",
+                       url="https://wasserundboden.kea-bw.de/sites/default/files/2022-01/10261-Kompaktinfo_3__-_Fischlebensr%C3%A4ume_erhalten__entwickeln__anlegen.pdf"),
     "nlwkn-ffh036": dict(who="NLWKN",
                          title="FFH-Gebiet 036 „Este, Bötersheimer Heide, Glüsinger Bruch und Osterbruch“",
                          date="ohne Datum", kind="Behörde",
@@ -1887,6 +1899,86 @@ def trout_section():
 '''
 
 
+# Seite „Totholz“: vertiefender Abschnitt mit Quellen
+WOOD_INTRO = ("Für Fachleute ist Totholz kein Abfall, sondern ein wichtiger Baustein naturnaher Bäche und Flüsse: "
+              "Es ist in allen Gewässertypen unverzichtbar für die Vielfalt der Strukturen und dient sehr vielen "
+              "Wassertieren als Lebensraum und Nahrungsquelle.", ["nlwkn-wrrl10", "lubw-totholz"])
+WOOD_GROUPS = [
+    ("So formt Totholz den Fluss", [
+        ("Stämme, starke Äste und Wurzelteller lenken die Strömung um. Dadurch entstehen auf engem Raum Kolke "
+         "(tief ausgespülte Stellen), ruhige Rückstau- und Ablagerungszonen, Sand- und Kiesbänke, manchmal kleine "
+         "Inseln sowie Uferabbrüche und Steilufer.", ["nlwkn-wrrl10"]),
+        ("Wie wichtig das ist, zeigen Untersuchungen aus den USA: Dort gingen in verschiedenen Bächen 65 bis 86 "
+         "Prozent der Kolke auf Totholz zurück.", ["nlwkn-wrrl10"]),
+        ("Totholz sorgt dafür, dass Wasser besser durch die Lücken im Kies am Gewässergrund strömt. Dieses "
+         "Kieslückensystem ist ein wichtiger Lebensraum; auch die Eier der Forellen entwickeln sich dort und brauchen "
+         "viel Sauerstoff.", ["nlwkn-wrrl10", "nlwkn-meer"]),
+        ("Große Holzstrukturen können verhindern, dass sich ein Bach immer tiefer in seine Sohle eingräbt.", ["nlwkn-wrrl10"]),
+    ]),
+    ("Lebensraum und Nahrung", [
+        ("Das Holz selbst ist oft sehr dicht mit Kleintieren und feinen Algen bewachsen.", ["nlwkn-wrrl10"]),
+        ("In den Ästen verfangen sich Laub und Pflanzenreste. Sie sind Nahrung für viele Kleintiere und Baumaterial "
+         "für die Köcher der Köcherfliegenlarven.", ["nlwkn-wrrl10"]),
+        ("Zwischen Ästen und angeschwemmtem Material finden Kleintiere und Jungfische Schutz vor Fressfeinden und "
+         "bei Hochwasser.", ["nlwkn-wrrl10"]),
+        ("Totholzansammlungen und Kolke an Wurzeln sind wichtige Aufenthaltsorte für Fische, vor allem für "
+         "erwachsene Tiere bei der Nahrungssuche und im Sommer.", ["lubw-fisch"]),
+        ("In totholzreichen Abschnitten leben leicht zehnmal so viele Tiere wie in vergleichbaren Strecken ohne "
+         "Totholz, und die Zahl der Arten ist meist zwei- bis dreimal so hoch.", ["nlwkn-wrrl10"]),
+    ]),
+    ("Wie lange hält Totholz?", [
+        ("Äste halten im Wasser meist nur wenige Jahre. Dauerhafte Strukturen bilden vor allem Baumstämme, sehr "
+         "starke Äste und Wurzelteller.", ["nlwkn-wrrl10"]),
+        ("Am besten eignen sich Holzarten, die natürlicherweise am Gewässer wachsen, vor allem Erle und Esche.", ["nlwkn-wrrl10"]),
+        ("Damit immer wieder neues Holz ins Wasser gelangt, braucht ein Bach Bäume am Ufer. Wo sie fehlen, sollen "
+         "Ufergehölze aufgebaut werden.", ["nlwkn-wrrl10"]),
+    ]),
+    ("Liegen lassen oder einbauen?", [
+        ("Wo Bäume am Ufer stehen, hat es Vorrang, natürlich hineingefallenes Holz liegen zu lassen. Gezielt "
+         "eingebaut wird Totholz vor allem dort, wo es fehlt.", ["nlwkn-wrrl10", "lubw-totholz"]),
+        ("Kann Holz Brücken oder Durchlässe verstopfen, wird es mit Pfählen, Seilen oder Steinen befestigt oder "
+         "vorher aufgefangen. Entfernt werden soll es nur, wenn das nicht möglich ist und größere Schäden drohen.", ["lubw-totholz"]),
+    ]),
+]
+WOOD_ESTE = [
+    ("Bei Dierstorf hat FUN e.V. die Este auf 550 Metern mit Totholz, Strömungslenkern und Sohlsubstrat aus "
+     "regionalen Ackerlesesteinen aufgewertet.", ["mu24", "wb24"]),
+    ("Das Totholz dient dort als Strömungslenker, Sandfang und Unterstand für Kleinstlebewesen.", ["avn24"]),
+    ("Der anhaltenden Versandung der Gewässersohle konnte so erfolgreich entgegengewirkt werden.", ["mu24"]),
+]
+
+
+def _wood_blocks():
+    return [WOOD_INTRO[1]] + [r for _, pts in WOOD_GROUPS for _, r in pts] + [r for _, r in WOOD_ESTE]
+
+
+def wood_section():
+    num, _ = _src_numbers(_wood_blocks())
+    R = lambda refs: _refs(refs, num)
+    groups = "".join(f'<h3>{e(h)}</h3><ul class="animal-pts">' + "".join(f'<li>{e(t)} {R(r)}</li>' for t, r in pts) + "</ul>"
+                     for h, pts in WOOD_GROUPS)
+    este = "".join(f'<p>{e(t)} {R(r)}</p>' for t, r in WOOD_ESTE)
+    return f'''<section class="blk" id="mehr-wissen" aria-labelledby="h-wood">
+    <h2 id="h-wood">Totholz genauer erklärt</h2>
+    <p>{e(WOOD_INTRO[0])} {R(WOOD_INTRO[1])}</p>
+    {groups}
+  </section>
+
+  <section class="blk why" aria-labelledby="h-wood-este">
+    <h2 id="h-wood-este">Totholz an der Este</h2>
+    {este}
+  </section>
+'''
+
+
+def wood_sources():
+    _, order = _src_numbers(_wood_blocks())
+    return f'''<h3 id="h-wood-q">Quellen zu „Totholz genauer erklärt“</h3>
+    <p class="hint">Das Abrufdatum steht bei jeder Quelle. Alle Quellen der Website: <a href="quellen.html">Quellenverzeichnis</a>.</p>
+    <ol class="src-list">{"".join(_src_item(k) for k in order)}</ol>
+    <h3>Fotos</h3>'''
+
+
 def trout_sources():
     """Quellenliste des Forellen-Vergleichs; erscheint auf forelle.html zusammen mit dem Bildnachweis."""
     blocks = [TROUT_INTRO[1]] + [x for r in TROUT_ROWS for x in (r[2], r[4])] + [r for _, r in TROUT_POINTS] + [r for _, r in TROUT_ESTE]
@@ -2009,12 +2101,16 @@ def quellen_page():
     for rr in [TROUT_INTRO[1]] + [y for x in TROUT_ROWS for y in (x[2], x[4])] + [x for _, x in TROUT_POINTS] + [x for _, x in TROUT_ESTE]:
         for r in rr:
             used.setdefault(r, set()).add("Bachforelle oder Meerforelle?")
+    for rr in _wood_blocks():
+        for r in rr:
+            used.setdefault(r, set()).add("Totholz genauer erklärt")
     kinds = ["Behörde", "Verband", "Zeitung", "Lexikon"]
     heads = dict(Behörde="Behörden und Ministerien", Verband="Natur- und Anglerverbände",
                  Zeitung="Presse", Lexikon="Nachschlagewerke")
     body = (f'<p class="lead">Woher stammen die Informationen? Hier stehen alle Quellen der Seite '
             f'<a href="tiere.html">Tiere an der Este</a> und des Vergleichs '
-            f'<a href="forelle.html#meerforelle">Bachforelle oder Meerforelle?</a>. Jede Angabe wurde mit mindestens einer dieser Quellen abgeglichen '
+            f'<a href="forelle.html#meerforelle">Bachforelle oder Meerforelle?</a> und '
+            f'<a href="totholz.html#mehr-wissen">Totholz genauer erklärt</a>. Jede Angabe wurde mit mindestens einer dieser Quellen abgeglichen '
             f'(Stand: {ABGERUFEN}). Behörden und Fachverbände haben Vorrang vor Lexika.</p>')
     for kd in kinds:
         ks = [k for k in SOURCES if SOURCES[k]["kind"] == kd and k in used]
