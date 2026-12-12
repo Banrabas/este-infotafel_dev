@@ -7,7 +7,7 @@
  *   kein Vorab-Download (OSM-Nutzungsrichtlinie)
  */
 "use strict";
-var VERSION = "0d0d957c5b";
+var VERSION = "6bced7e08d";
 var CACHE = "este-" + VERSION;
 var TILES = "este-tiles";
 var TILE_MAX = 300;

@@ -318,8 +318,8 @@ TOPICS = [
         stations=[1, 3],
         intro="Umgestürzte Bäume und Äste im Wasser wirken auf den ersten Blick unordentlich. "
               "Tatsächlich sind sie ein Treffpunkt der Artenvielfalt – und ganz bewusst gewollt.",
-        facts=[("Verweildauer", "mehrere Jahrzehnte"), ("Funktion", "Strömungsvielfalt"),
-               ("Bewohner", "Hunderte Arten")],
+        facts=[("Haltbarkeit", "Äste wenige Jahre, Stämme länger"), ("Funktion", "Strömungsvielfalt"),
+               ("Artenzahl", "oft zwei-\u00a0bis dreimal höher")],
         main=[
             ("Struktur im Fluss",
              "Totholz bremst die Strömung und lenkt das Wasser um. So entstehen auf engem Raum "
@@ -328,8 +328,8 @@ TOPICS = [
              "Auf dem nassen Holz wachsen Algen und Pilze, die von Insektenlarven abgeweidet "
              "werden. Fische finden unter Wurzeln und Ästen Schutz vor Fressfeinden und Hochwasser."),
             ("Langsamer Abbau",
-             "Bis ein Stamm vollständig zersetzt ist, vergehen viele Jahre. In jedem Stadium des "
-             "Abbaus leben andere Spezialisten im und am Holz."),
+             "Äste zersetzen sich im Wasser meist innerhalb weniger Jahre. Dicke Stämme, sehr starke "
+             "Äste und Wurzelteller halten deutlich länger und bilden die dauerhaften Strukturen im Bach."),
         ],
         why="Naturnahe Fließgewässer brauchen Totholz. Ohne die Vielfalt an Strömungen und "
             "Verstecken verarmt der Lebensraum. Deshalb bleibt Holz im Fluss liegen, solange es "
@@ -337,7 +337,8 @@ TOPICS = [
         species=[("Bachforelle", "fisch"), ("Eisvogel", "vogel"), ("Köcherfliegenlarve", "insekt"),
                  ("Holzkäfer", "insekt"), ("Baumpilze", "pilz"), ("Moose", "pflanze"),
                  ("Schwarz-Erle", "pflanze")],
-        fact="Ein einziger Baumstamm im Wasser kann mehrere Jahrzehnte lang Lebensraum bieten.",
+        fact="In totholzreichen Bachabschnitten leben oft zehnmal so viele Tiere wie in vergleichbaren "
+             "Strecken ohne Totholz.",
     ),
     dict(
         slug="springkraut", pic="springkraut",
