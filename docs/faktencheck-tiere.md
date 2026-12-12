@@ -49,3 +49,9 @@ Legende: ✅ bestätigt · ✏️ bestätigt, aber auf der Website genauer formu
 2. Gibt es neuere Nachweise der Groppe in der Este? Falls ja, mit Quelle, dann ändern wir den Hinweis.
 3. Leben Äschen im Abschnitt des Pfads? Gibt es eine Wiederansiedlung, und wo ist sie dokumentiert?
 4. Die Wasserinsekten sind bisher nur mit Wikipedia belegt. Eine Fachquelle (z. B. Umweltbundesamt oder NLWKN zum Makrozoobenthos) wäre besser.
+
+## Nachtrag 12.12.2026
+
+- **Groppe:** Der Hinweis „In der Este bisher nicht nachgewiesen“ (NLWKN 2011) wurde auf Wunsch von der Tierseite entfernt. Die Groppe steht weiter in den Artenlisten der Stationen 1 und 3. Der Widerspruch zur NLWKN-Angabe ist damit nicht geklärt – bitte mit FuN abstimmen.
+- **Bachforelle / Meerforelle:** Neuer Vergleich auf `forelle.html#meerforelle`. Hauptquelle: NLWKN/LAVES, Vollzugshinweise Meerforelle (Nov. 2011, https://www.nlwkn.niedersachsen.de/download/26047). Daraus: eine Art, zwei Lebensweisen; Smolts ab 15–20 cm; Rückkehr mit 50–70 cm; Laichwanderung Sept.–Dez.; Rote Liste Nds. 2008: stark gefährdet; Este als Vorranggewässer, FFH 190 „Este-Unterlauf“ als bedeutendes Gebiet. Ergänzend: NLWKN-Seite FFH 190, Wikipedia „Bachforelle“ (Größe, Färbung) und „Meerforelle“ (Färbung).
+- Nicht übernommen, weil nicht belegt: die Aussage, dass heute regelmäßig Meerforellen im Abschnitt des Pfads laichen. Das sollte FuN bestätigen (z. B. aus Laichgrubenzählungen oder Befischungen).

@@ -588,3 +588,18 @@ strong { font-weight: 700; }
 .sp-link:hover .sp-n { text-decoration-thickness: 2px; }
 .sp-arr { display: inline-block; transition: transform .2s; }
 .sp-link:hover .sp-arr { transform: translateX(3px); }
+
+/* Vergleichstabelle Bachforelle / Meerforelle */
+.cmp-wrap { margin: 1rem 0 1.2rem; }
+.cmp { width: 100%; border-collapse: collapse; font-size: .95rem; line-height: 1.45; }
+.cmp thead th { font-family: var(--serif); font-weight: 500; font-size: 1.15rem; color: var(--head); text-align: left; padding: .5rem .6rem; border-bottom: 2px solid var(--line); }
+.cmp tbody th { text-align: left; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); padding: .9rem .6rem .2rem; }
+.cmp td { vertical-align: top; padding: .6rem; border-bottom: 1px solid var(--line); }
+.cmp td:nth-child(3) { background: var(--tint); }
+@media (max-width: 559px) {
+  .cmp thead th:first-child { display: none; }
+  .cmp tbody tr { display: grid; grid-template-columns: 1fr 1fr; }
+  .cmp tbody th { grid-column: 1 / -1; padding-left: 0; }
+  .cmp thead tr { display: grid; grid-template-columns: 1fr 1fr; }
+  .cmp td { padding: .3rem .5rem .8rem; font-size: .9rem; }
+}

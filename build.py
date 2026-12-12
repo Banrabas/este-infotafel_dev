@@ -1058,7 +1058,7 @@ def gallery_html(s):
 
 # Arten in den Listen „Tiere und Pflanzen in diesem Lebensraum“, zu denen es eine eigene Seite gibt
 SPECIES_LINKS = {
-    "Bachforelle": "forelle.html", "Eisvogel": "eisvogel.html", "Fischotter": "fischotter.html",
+    "Bachforelle": "forelle.html", "Meerforelle": "forelle.html#meerforelle", "Eisvogel": "eisvogel.html", "Fischotter": "fischotter.html",
     "Springkraut (eingewandert)": "springkraut.html",
     "Bachneunauge": "tiere.html#bachneunauge", "Groppe": "tiere.html#groppe",
     "Eintagsfliegenlarve": "tiere.html#eintagsfliegen", "Steinfliegenlarve": "tiere.html#steinfliegen",
@@ -1277,6 +1277,8 @@ def topic_page(t):
   </section>
 
   {measures_table() if t["slug"] == "kiesbett" else ""}
+
+  {trout_section() if t["slug"] == "forelle" else ""}
 
   <section class="blk why" aria-labelledby="h-why">
     <h2 id="h-why">Warum ist das wichtig?</h2>
@@ -1657,6 +1659,18 @@ SOURCES = {
                          title="Vollzugshinweise zum Schutz von Fischarten in Niedersachsen: Äsche (Thymallus thymallus)",
                          date="November 2011", kind="Behörde",
                          url="https://nlwkn.niedersachsen.de/download/26043"),
+    "nlwkn-meer": dict(who="NLWKN / LAVES (Niedersächsische Strategie zum Arten- und Biotopschutz)",
+                       title="Vollzugshinweise zum Schutz von Fischarten in Niedersachsen: Meerforelle (Salmo trutta, anadrome Wanderform)",
+                       date="November 2011", kind="Behörde",
+                       url="https://www.nlwkn.niedersachsen.de/download/26047"),
+    "nlwkn-ffh190": dict(who="NLWKN",
+                         title="FFH-Gebiet 190 „Este-Unterlauf“",
+                         date="ohne Datum", kind="Behörde",
+                         url="https://www.nlwkn.niedersachsen.de/ffh-gebiete/ffh-gebiet-190-este-unterlauf-198165.html"),
+    "wp-bachforelle": dict(who="Wikipedia", title="Bachforelle", date="", kind="Lexikon",
+                           url="https://de.wikipedia.org/wiki/Bachforelle"),
+    "wp-meerforelle": dict(who="Wikipedia", title="Meerforelle", date="", kind="Lexikon",
+                           url="https://de.wikipedia.org/wiki/Meerforelle"),
     "nlwkn-ffh036": dict(who="NLWKN",
                          title="FFH-Gebiet 036 „Este, Bötersheimer Heide, Glüsinger Bruch und Osterbruch“",
                          date="ohne Datum", kind="Behörde",
@@ -1731,7 +1745,7 @@ ANIMALS = [
                  ("Braucht saubere, sauerstoffreiche und sommerkühle Bäche. Sie reagiert empfindlich auf Verschmutzung und gilt daher als Bioindikator.", ["nabu-groppe", "nlwkn-groppe"]),
                  ("Schon 15 bis 20 cm hohe Abstürze kann sie nicht überwinden.", ["nlwkn-groppe"]),
              ],
-             este=("nein", "Laut NLWKN (Stand 2011) kommt die Groppe in der Este aktuell nicht vor; auch für früher gibt es keine Nachweise. Sie zeigt, welche Lebensräume ein naturnaher Heidebach bieten kann.", ["nlwkn-groppe"])),
+             este=None),
     ]),
     dict(group="Vögel", items=[
         dict(id="kormoran", name="Kormoran", latin="Phalacrocorax carbo",
@@ -1817,6 +1831,65 @@ def _src_item(k, extra=""):
 
 ESTE_BADGE = dict(ja=("An der Este nachgewiesen", "st-ja"), offen=("Vorkommen am Pfad noch offen", "st-offen"),
                   nein=("In der Este bisher nicht nachgewiesen", "st-nein"))
+
+
+# Seite „Die Forelle“: Bachforelle und Meerforelle im Vergleich (jede Zeile mit Quellen)
+TROUT_INTRO = ("Bachforelle und Meerforelle sind keine zwei Arten, sondern dieselbe Fischart (Salmo trutta) mit "
+               "zwei Lebensweisen. Welche Lebensweise ein Fisch wählt, hängt vor allem davon ab, wie viel Platz und "
+               "Nahrung sein Gewässer bietet.", ["nlwkn-meer"])
+TROUT_ROWS = [  # (Merkmal, Bachforelle, Quellen, Meerforelle, Quellen)
+    ("Lebensweise", "Bleibt ihr ganzes Leben im Fluss oder Bach und wird dort geschlechtsreif.", ["nlwkn-meer"],
+     "Wandert als junger Fisch ins Meer, frisst sich dort groß und kommt zum Laichen zurück in den Fluss.", ["nlwkn-meer"]),
+    ("Wanderung", "Kaum: Mit dem Alter zieht sie allenfalls weiter flussabwärts.", ["nlwkn-meer"],
+     "Junge Forellen von etwa 15 bis 20 cm wandern als „Smolts“ ins Meer. Zum Laichen kehren die meisten in den Fluss zurück, in dem sie aufgewachsen sind.", ["nlwkn-meer"]),
+    ("Größe", "Je nach Nahrungsangebot 20 bis 80 cm, meist bis 2 kg.", ["wp-bachforelle"],
+     "Bei der Rückkehr zum Laichen meist 50 bis 70 cm.", ["nlwkn-meer"]),
+    ("Aussehen", "Rücken olivbraun, an den Seiten rote Flecken mit hellem Rand.", ["wp-bachforelle"],
+     "Im Meer silbrig: grausilberne Seiten, graugrüner Rücken, weißer Bauch. Zum Laichen wird sie braun.", ["wp-meerforelle"]),
+]
+TROUT_POINTS = [
+    ("Gerade in kleinen Flüssen im küstennahen Tiefland wandern viele junge Forellen ins Meer ab; nur ein kleinerer Teil bleibt als Bachforelle im Fluss.", ["nlwkn-meer"]),
+    ("Die Laichwanderung der Meerforellen findet vor allem von September bis Dezember statt. Nach dem Laichen schwimmen die meisten zurück ins Meer und kommen im nächsten Herbst wieder.", ["nlwkn-meer"]),
+    ("Beide brauchen zum Laichen lockeren, gut durchströmten Kies mit wenig Schlamm. Darin schlägt das Weibchen Laichgruben; die Eier liegen meist 10 bis 15 cm tief im Kies.", ["nlwkn-meer"]),
+    ("In Niedersachsen gilt die Meerforelle als stark gefährdet (Rote Liste, Stand 2008).", ["nlwkn-meer"]),
+    ("Gefährdet ist die Meerforelle vor allem durch Wehre und andere Hindernisse, die ihr den Weg zu den Laichplätzen versperren, und durch verschlammte oder zerstörte Kiesbänke.", ["nlwkn-meer"]),
+]
+TROUT_ESTE = [
+    ("Das Land Niedersachsen zählt die Este zu den Vorranggewässern für den Schutz der Meerforelle; das FFH-Gebiet „Este-Unterlauf“ gehört zu den für sie bedeutenden Schutzgebieten.", ["nlwkn-meer"]),
+    ("Die Este ist weitgehend durchgängig und über die Elbe mit der Nordsee verbunden. Flussaufwärts, im Gebiet des Pfads, liegen geeignete Laich- und Aufwuchsgebiete für wandernde Fischarten.", ["nlwkn-ffh190"]),
+]
+
+
+def trout_section():
+    """Vergleich Bachforelle / Meerforelle für die Seite forelle.html, mit eigener Quellenliste."""
+    blocks = [TROUT_INTRO[1]] + [x for r in TROUT_ROWS for x in (r[2], r[4])] + [r for _, r in TROUT_POINTS] + [r for _, r in TROUT_ESTE]
+    num, order = _src_numbers(blocks)
+    R = lambda refs: _refs(refs, num)
+    rows = "".join(f'<tr><th scope="row">{e(k)}</th><td>{e(b)} {R(br)}</td><td>{e(m)} {R(mr)}</td></tr>'
+                   for k, b, br, m, mr in TROUT_ROWS)
+    pts = "".join(f'<li>{e(t)} {R(r)}</li>' for t, r in TROUT_POINTS)
+    este = "".join(f'<p>{e(t)} {R(r)}</p>' for t, r in TROUT_ESTE)
+    srcs = "".join(_src_item(k) for k in order)
+    return f'''<section class="blk" id="meerforelle" aria-labelledby="h-trout">
+    <h2 id="h-trout">Bachforelle oder Meerforelle?</h2>
+    <p>{e(TROUT_INTRO[0])} {R(TROUT_INTRO[1])}</p>
+    <div class="cmp-wrap"><table class="cmp">
+      <thead><tr><th scope="col"><span class="vh">Merkmal</span></th><th scope="col">Bachforelle</th><th scope="col">Meerforelle</th></tr></thead>
+      <tbody>{rows}</tbody>
+    </table></div>
+    <ul class="animal-pts">{pts}</ul>
+  </section>
+
+  <section class="blk why" aria-labelledby="h-trout-este">
+    <h2 id="h-trout-este">Meerforellen in der Este</h2>
+    {este}
+  </section>
+
+  <section class="blk sources" aria-labelledby="h-trout-q">
+    <h2 id="h-trout-q">Quellen zum Vergleich</h2>
+    <p class="hint">Aufgerufen am {ABGERUFEN}. Alle Quellen der Website: <a href="quellen.html">Quellenverzeichnis</a>.</p>
+    <ol class="src-list">{srcs}</ol>
+  </section>'''
 
 
 def tiere_page():
@@ -1928,11 +2001,15 @@ def quellen_page():
             used.setdefault(r, set()).add("Renaturierung bei Dierstorf")
     for r in INSECT_NOTE[1]:
         used.setdefault(r, set()).add("Wasserinsekten")
+    for rr in [TROUT_INTRO[1]] + [y for x in TROUT_ROWS for y in (x[2], x[4])] + [x for _, x in TROUT_POINTS] + [x for _, x in TROUT_ESTE]:
+        for r in rr:
+            used.setdefault(r, set()).add("Bachforelle oder Meerforelle?")
     kinds = ["Behörde", "Verband", "Zeitung", "Lexikon"]
     heads = dict(Behörde="Behörden und Ministerien", Verband="Natur- und Anglerverbände",
                  Zeitung="Presse", Lexikon="Nachschlagewerke")
     body = (f'<p class="lead">Woher stammen die Informationen? Hier stehen alle Quellen der Seite '
-            f'<a href="tiere.html">Tiere an der Este</a>. Jede Angabe wurde mit mindestens einer dieser Quellen abgeglichen '
+            f'<a href="tiere.html">Tiere an der Este</a> und des Vergleichs '
+            f'<a href="forelle.html#meerforelle">Bachforelle oder Meerforelle?</a>. Jede Angabe wurde mit mindestens einer dieser Quellen abgeglichen '
             f'(Stand: {ABGERUFEN}). Behörden und Fachverbände haben Vorrang vor Lexika.</p>')
     for kd in kinds:
         ks = [k for k in SOURCES if SOURCES[k]["kind"] == kd and k in used]
