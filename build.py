@@ -941,9 +941,9 @@ def credit_line(key):
     return f'Foto: {e(p["author"])} · {e(p["license"])}'
 
 
-def credits_html():
+def credits_html(sources=""):
     """Bildnachweis für alle Fotos der aktuellen Seite (Titel, Quelle, Urheber, Lizenz, Link)."""
-    if not _USED:
+    if not _USED and not sources:
         return ""
     items = "".join(
         f'''<li><p class="cr-t">{e(PHOTOS[k]["object"])}</p><dl>
@@ -955,7 +955,8 @@ def credits_html():
         for k in _USED)
     _USED.clear()
     return f'''<section class="blk credits" aria-labelledby="h-cr">
-    <h2 id="h-cr">Bildnachweis</h2>
+    <h2 id="h-cr">{"Quellen und Bildnachweis" if sources else "Bildnachweis"}</h2>
+    {sources}
     <p class="hint">Alle Fotos auf dieser Seite sind frei lizenziert. Vielen Dank an die Fotografinnen und Fotografen.</p>
     <ol class="cr-list">{items}</ol>
   </section>'''
@@ -1305,7 +1306,7 @@ def topic_page(t):
     {tcards(others)}
   </section>
 
-  {credits_html()}
+  {credits_html(trout_sources() if t["slug"] == "forelle" else "")}
 
   {stnav_html()}
 </div>
@@ -1659,17 +1660,17 @@ SOURCES = {
                          title="Vollzugshinweise zum Schutz von Fischarten in Niedersachsen: Äsche (Thymallus thymallus)",
                          date="November 2011", kind="Behörde",
                          url="https://nlwkn.niedersachsen.de/download/26043"),
-    "nlwkn-meer": dict(who="NLWKN / LAVES (Niedersächsische Strategie zum Arten- und Biotopschutz)",
+    "nlwkn-meer": dict(abg="12.12.2026", who="NLWKN / LAVES (Niedersächsische Strategie zum Arten- und Biotopschutz)",
                        title="Vollzugshinweise zum Schutz von Fischarten in Niedersachsen: Meerforelle (Salmo trutta, anadrome Wanderform)",
                        date="November 2011", kind="Behörde",
                        url="https://www.nlwkn.niedersachsen.de/download/26047"),
-    "nlwkn-ffh190": dict(who="NLWKN",
+    "nlwkn-ffh190": dict(abg="12.12.2026", who="NLWKN",
                          title="FFH-Gebiet 190 „Este-Unterlauf“",
                          date="ohne Datum", kind="Behörde",
                          url="https://www.nlwkn.niedersachsen.de/ffh-gebiete/ffh-gebiet-190-este-unterlauf-198165.html"),
-    "wp-bachforelle": dict(who="Wikipedia", title="Bachforelle", date="", kind="Lexikon",
+    "wp-bachforelle": dict(abg="12.12.2026", who="Wikipedia", title="Bachforelle", date="", kind="Lexikon",
                            url="https://de.wikipedia.org/wiki/Bachforelle"),
-    "wp-meerforelle": dict(who="Wikipedia", title="Meerforelle", date="", kind="Lexikon",
+    "wp-meerforelle": dict(abg="12.12.2026", who="Wikipedia", title="Meerforelle", date="", kind="Lexikon",
                            url="https://de.wikipedia.org/wiki/Meerforelle"),
     "nlwkn-ffh036": dict(who="NLWKN",
                          title="FFH-Gebiet 036 „Este, Bötersheimer Heide, Glüsinger Bruch und Osterbruch“",
@@ -1826,7 +1827,7 @@ def _src_item(k, extra=""):
     date = f' ({e(s["date"])})' if s["date"] and s["date"] != "ohne Datum" else ""
     return (f'<li id="q-{k}"><span class="src-who">{e(s["who"])}</span>{date}: '
             f'<a href="{e(s["url"])}" rel="noopener">{e(s["title"])}</a>'
-            f'<span class="src-meta">{e(s["kind"])} · abgerufen am {ABGERUFEN}</span>{extra}</li>')
+            f'<span class="src-meta">{e(s["kind"])} · abgerufen am {s.get("abg", ABGERUFEN)}</span>{extra}</li>')
 
 
 ESTE_BADGE = dict(ja=("An der Este nachgewiesen", "st-ja"), offen=("Vorkommen am Pfad noch offen", "st-offen"),
@@ -1869,7 +1870,6 @@ def trout_section():
                    for k, b, br, m, mr in TROUT_ROWS)
     pts = "".join(f'<li>{e(t)} {R(r)}</li>' for t, r in TROUT_POINTS)
     este = "".join(f'<p>{e(t)} {R(r)}</p>' for t, r in TROUT_ESTE)
-    srcs = "".join(_src_item(k) for k in order)
     return f'''<section class="blk" id="meerforelle" aria-labelledby="h-trout">
     <h2 id="h-trout">Bachforelle oder Meerforelle?</h2>
     <p>{e(TROUT_INTRO[0])} {R(TROUT_INTRO[1])}</p>
@@ -1884,12 +1884,17 @@ def trout_section():
     <h2 id="h-trout-este">Meerforellen in der Este</h2>
     {este}
   </section>
+'''
 
-  <section class="blk sources" aria-labelledby="h-trout-q">
-    <h2 id="h-trout-q">Quellen zum Vergleich</h2>
-    <p class="hint">Aufgerufen am {ABGERUFEN}. Alle Quellen der Website: <a href="quellen.html">Quellenverzeichnis</a>.</p>
-    <ol class="src-list">{srcs}</ol>
-  </section>'''
+
+def trout_sources():
+    """Quellenliste des Forellen-Vergleichs; erscheint auf forelle.html zusammen mit dem Bildnachweis."""
+    blocks = [TROUT_INTRO[1]] + [x for r in TROUT_ROWS for x in (r[2], r[4])] + [r for _, r in TROUT_POINTS] + [r for _, r in TROUT_ESTE]
+    _, order = _src_numbers(blocks)
+    return f'''<h3 id="h-trout-q">Quellen zum Vergleich Bachforelle / Meerforelle</h3>
+    <p class="hint">Aufgerufen am 12.12.2026. Alle Quellen der Website: <a href="quellen.html">Quellenverzeichnis</a>.</p>
+    <ol class="src-list">{"".join(_src_item(k) for k in order)}</ol>
+    <h3>Fotos</h3>'''
 
 
 def tiere_page():
