@@ -152,8 +152,8 @@ STATIONS = [
         topics=["springkraut", "kiesbett"],
         special_title="Besonderheit: Drüsiges Springkraut",
         special="Am Ufer wächst hier das eingewanderte Springkraut in dichten Beständen. Im Sommer "
-                "summen Hummeln und Bienen um die rosa Blüten – doch die Pflanze verdrängt "
-                "heimische Arten und lässt die Ufer im Winter kahl zurück.",
+                "summen Hummeln und Bienen um die rosa Blüten – doch die Pflanze kann die Ufervegetation "
+                "verändern und lässt die Ufer im Winter kahl zurück.",
         intro="Am Steinwehr wurde die Este 2019 mit Steinen und Kies aufgewertet. Gleichzeitig "
               "zeigt dieser Ort ein Problem vieler Flussufer: das eingewanderte Springkraut.",
         main=[
@@ -162,7 +162,8 @@ STATIONS = [
              "Feldsteine wurden 2019 eingebracht. [Platzhalter: Details ergänzen.]"),
             ("Das Springkraut am Ufer",
              "Das Springkraut wächst sehr schnell und bildet dichte Bestände. Wirksam ist das "
-             "Ausreißen vor der Samenreife im Juni und Juli – mehrere Jahre hintereinander."),
+             "Ausreißen oder Abschneiden vor der Samenreife, ab Juni in mehreren Durchgängen bis "
+             "September – drei bis fünf Jahre hintereinander."),
         ],
         why="Gesunde Ufer mit heimischen Pflanzen schützen vor Abtrag bei Hochwasser und bieten "
             "Insekten über das ganze Jahr Nahrung. Deshalb wird das Springkraut hier im Blick behalten.",
@@ -290,16 +291,16 @@ TOPICS = [
         stations=[2],
         intro="Ein blauer Blitz über dem Wasser: Der Eisvogel ist scheu und schnell, aber an der "
               "Este zu Hause. Mit etwas Geduld und Ruhe haben Sie Chancen auf eine Begegnung.",
-        facts=[("Größe", "ca. 16 cm"), ("Nahrung", "kleine Fische"), ("Brutzeit", "April – August")],
+        facts=[("Größe", "17–19,5 cm"), ("Nahrung", "kleine Fische"), ("Brutbeginn", "ab März")],
         main=[
             ("Jäger mit Sturzflug",
              "Von einem Ast über dem Wasser aus beobachtet der Eisvogel seine Beute. Dann stürzt er "
              "sich kopfüber hinein und fängt kleine Fische von bis zu etwa sieben Zentimetern Länge."),
             ("Brutröhre in der Uferwand",
-             "Zum Brüten gräbt das Paar eine bis zu einem Meter lange Röhre in steile Lehm- oder "
+             "Zum Brüten gräbt das Paar eine bis zu 90 Zentimeter lange Röhre in steile Lehm- oder "
              "Sandwände. Natürliche Uferabbrüche sind für ihn daher besonders wertvoll."),
             ("So erkennen Sie ihn",
-             "Achten Sie auf einen hohen, durchdringenden Pfiff „tiiit“ und einen geraden, "
+             "Achten Sie auf einen hellen, durchdringenden Ruf „ziii“ und einen geraden, "
              "pfeilschnellen Flug dicht über der Wasseroberfläche."),
         ],
         why="Der Eisvogel zeigt an, dass ein Gewässer sauber, fischreich und strukturreich ist. "
@@ -349,7 +350,7 @@ TOPICS = [
               "eingeschleppte Drüsige Springkraut (Impatiens glandulifera), auch Indisches Springkraut "
               "genannt, breitet sich an der Este stark aus – mit Folgen für "
               "heimische Pflanzen und das Ufer.",
-        facts=[("Herkunft", "Himalaya"), ("Wuchshöhe", "bis 2,5 m"), ("Bekämpfung", "Juni – Juli")],
+        facts=[("Herkunft", "Himalaya"), ("Wuchshöhe", "bis 2,5 m"), ("Bekämpfung", "Juni – September")],
         main=[
             ("Wie es sich ausbreitet",
              "Eine einzige Pflanze bildet weit über tausend Samen. Die reifen Kapseln platzen bei "
@@ -362,12 +363,13 @@ TOPICS = [
              "seltener bestäubt, und wo das Springkraut alles überwuchert, fehlen später im Jahr "
              "andere Blüten. Für viele spezialisierte Wildbienen ist es keine Hilfe."),
             ("Was dagegen hilft",
-             "Wirksam ist das Ausreißen oder Mähen vor der Samenreife, meist im Juni und Juli – "
-             "und das mehrere Jahre hintereinander. Das Pflanzenmaterial darf nicht am Gewässer "
-             "liegen bleiben."),
+             "Wirksam ist das Ausreißen oder Abschneiden vor der Samenreife: ab Juni, wenn die Pflanzen "
+             "etwa einen Meter hoch sind, in mehreren Durchgängen bis September – und das drei bis fünf "
+             "Jahre hintereinander. Pflanzen mit Samenkapseln müssen entsorgt werden; Pflanzen ohne "
+             "Kapseln trocken ablegen, damit sie nicht wieder anwachsen."),
         ],
-        why="Das Springkraut bildet dichte Bestände und verdrängt die heimische Ufervegetation. "
-            "Weil die Pflanze im Herbst abstirbt, liegt der Boden im Winter kahl – die Ufer "
+        why="Das Springkraut bildet dichte Bestände und kann die Zusammensetzung der Ufervegetation "
+            "verändern. Weil die Pflanze im Herbst abstirbt, liegt der Boden im Winter kahl – die Ufer "
             "werden bei Hochwasser leichter abgetragen.",
         species=[("Springkraut (eingewandert)", "pflanze"), ("Große Brennnessel", "pflanze"),
                  ("Echtes Mädesüß", "pflanze"), ("Blutweiderich", "pflanze"),
@@ -1273,6 +1275,8 @@ def topic_page(t):
   {warn_box() if t.get("warn") else ""}
   <p class="lead">{e(t["intro"])}</p>
 
+  {profile_section(t["slug"]) if t["slug"] in PROFILES else ""}
+
   <section class="blk" aria-labelledby="h-info">
     <h2 id="h-info">Das sollten Sie wissen</h2>
     {main}
@@ -1280,7 +1284,7 @@ def topic_page(t):
 
   {measures_table() if t["slug"] == "kiesbett" else ""}
 
-  {trout_section() if t["slug"] == "forelle" else wood_section() if t["slug"] == "totholz" else ""}
+  {topic_extra(t["slug"])}
 
   <section class="blk why" aria-labelledby="h-why">
     <h2 id="h-why">Warum ist das wichtig?</h2>
@@ -1307,7 +1311,7 @@ def topic_page(t):
     {tcards(others)}
   </section>
 
-  {credits_html(trout_sources() if t["slug"] == "forelle" else wood_sources() if t["slug"] == "totholz" else "")}
+  {credits_html(topic_extra_sources(t["slug"]))}
 
   {stnav_html()}
 </div>
@@ -1685,6 +1689,40 @@ SOURCES = {
                        title="Vitale Gewässer in Baden-Württemberg – Kompaktinfo 3: Fischlebensräume erhalten, entwickeln, anlegen",
                        date="Oktober 2021", kind="Behörde",
                        url="https://wasserundboden.kea-bw.de/sites/default/files/2022-01/10261-Kompaktinfo_3__-_Fischlebensr%C3%A4ume_erhalten__entwickeln__anlegen.pdf"),
+    "nlwkn-otter": dict(abg="12.12.2026", who="NLWKN (Niedersächsische Strategie zum Arten- und Biotopschutz)",
+                        title="Vollzugshinweise zum Schutz von Säugetierarten in Niedersachsen: Fischotter (Lutra lutra)",
+                        date="November 2011", kind="Behörde",
+                        url="https://nlwkn.niedersachsen.de/download/25876"),
+    "rlz-otter": dict(abg="12.12.2026", who="Rote-Liste-Zentrum",
+                      title="Artensteckbrief Fischotter (Lutra lutra) – nach: Meinig et al. (2020), Rote Liste und Gesamtartenliste der Säugetiere Deutschlands",
+                      date="2020", kind="Behörde",
+                      url="https://www.rote-liste-zentrum.de/detail/pdf/53984"),
+    "hlnug-otter": dict(abg="12.12.2026", who="Hessisches Landesamt für Naturschutz, Umwelt und Geologie (HLNUG)",
+                        title="Artensteckbrief Fischotter (Lutra lutra)",
+                        date="2019", kind="Behörde",
+                        url="https://www.hlnug.de/fileadmin/dokumente/naturschutz/artenschutz/steckbriefe/Saeugetiere/Steckbriefe/Artensteckbrief_2019_Fischotter_Lutra_lutra.pdf"),
+    "nlwkn-eisvogel": dict(abg="12.12.2026", who="NLWKN (Niedersächsische Strategie zum Arten- und Biotopschutz)",
+                           title="Vollzugshinweise zum Schutz von Brutvogelarten in Niedersachsen: Eisvogel (Alcedo atthis)",
+                           date="November 2011", kind="Behörde",
+                           url="https://nlwkn.niedersachsen.de/download/25993"),
+    "nlwkn-eisvogel19": dict(abg="12.12.2026", who="NLWKN",
+                             title="Leitfaden Artenschutz – Gewässerunterhaltung, Artensteckbrief Eisvogel (Alcedo atthis)",
+                             date="Juli 2019", kind="Behörde",
+                             url="https://www.nlwkn.niedersachsen.de/download/175264/Eisvogel_-_Alcedo_atthis.pdf"),
+    "nabu-eisvogel": dict(abg="12.12.2026", who="NABU – Naturschutzbund Deutschland e.\u00a0V.",
+                          title="Vogelporträt: Eisvogel",
+                          date="ohne Datum", kind="Verband",
+                          url="https://www.nabu.de/tiere-und-pflanzen/voegel/portraets/eisvogel/"),
+    "lana-springkraut": dict(abg="12.12.2026", who="Bund/Länder-Arbeitsgemeinschaft Naturschutz (LANA), Expertengruppe „invasive Arten“",
+                             title="Drüsiges Springkraut – Management- und Maßnahmenblatt zu VO (EU) Nr. 1143/2014",
+                             date="Mai 2019", kind="Behörde",
+                             url="https://www.hlnug.de/fileadmin/dokumente/naturschutz/Neobiota/Druesiges_Springkraut__MMB_05_2019_UAKend.pdf"),
+    "nlwkn-invasiv": dict(abg="12.12.2026", who="NLWKN",
+                          title="Invasive Arten (Unionsliste der Verordnung (EU) Nr. 1143/2014)",
+                          date="ohne Datum", kind="Behörde",
+                          url="https://www.nlwkn.niedersachsen.de/cites/invasive_arten/invasive-arten-164705.html"),
+    "wp-springkraut": dict(abg="12.12.2026", who="Wikipedia", title="Drüsiges Springkraut", date="", kind="Lexikon",
+                           url="https://de.wikipedia.org/wiki/Dr%C3%BCsiges_Springkraut"),
     "nlwkn-ffh036": dict(who="NLWKN",
                          title="FFH-Gebiet 036 „Este, Bötersheimer Heide, Glüsinger Bruch und Osterbruch“",
                          date="ohne Datum", kind="Behörde",
@@ -1980,6 +2018,114 @@ def wood_sources():
     <h3>Fotos</h3>'''
 
 
+# Kurze Steckbriefe auf den Themenseiten (jede Angabe mit Quellen)
+PROFILES = {
+    "fischotter": dict(
+        name="Fischotter", latin="Lutra lutra",
+        facts=[("Länge", "100–120 cm, davon ein Drittel Schwanz"), ("Gewicht", "7–10 kg"),
+               ("Aktiv", "vor allem nachts"), ("Rote Liste D", "gefährdet (2020)")],
+        facts_src=["nlwkn-otter", "rlz-otter"],
+        points=[
+            ("Lebt an Flüssen, Bächen und Seen mit dichter Ufervegetation, Gehölzen und vielen ungestörten Verstecken.", ["nlwkn-otter"]),
+            ("Braucht große Reviere: mindestens etwa 25 km², eine Mutter mit Jungen etwa 40 km². Männchen legen pro Nacht 10 bis 20 km zurück, meist entlang der Gewässer.", ["nlwkn-otter"]),
+            ("Frisst vor allem Fische, daneben Vögel, Mäuse, Amphibien und Weichtiere. Er jagt bevorzugt leichte Beute.", ["nlwkn-otter"]),
+            ("Statt einer Fettschicht schützt ihn ein sehr dichtes Fell aus Wollhaaren und darüberliegenden Grannenhaaren vor dem kalten Wasser.", ["hlnug-otter"]),
+            ("Ein bis drei Junge kommen nach etwa zwei Monaten Tragzeit zur Welt; selbstständig sind sie frühestens mit einem Jahr.", ["nlwkn-otter"]),
+            ("Streng geschützt. Häufigste nachgewiesene Todesursache in Deutschland ist der Straßenverkehr, gefolgt von Fischreusen.", ["nlwkn-otter", "rlz-otter"]),
+            ("Der Bestand nimmt wieder zu: In Niedersachsen breitet er sich seit den 1990er-Jahren von der Elbe nach Westen und Süden aus.", ["nlwkn-otter", "rlz-otter"]),
+        ],
+        este=("ja", "Das FFH-Gebiet „Este, Bötersheimer Heide …“ gehört zu den Gebieten mit besonderer Bedeutung für den Fischotter; dort wurde eine kleine Population nachgewiesen.", ["nlwkn-otter", "nlwkn-ffh036"]),
+    ),
+    "eisvogel": dict(
+        name="Eisvogel", latin="Alcedo atthis",
+        facts=[("Größe", "17–19,5 cm"), ("Nahrung", "kleine Fische"),
+               ("Brut", "ab März, 1–3 Bruten"), ("Rote Liste Nds.", "Vorwarnliste (2015)")],
+        facts_src=["nabu-eisvogel", "nlwkn-eisvogel", "nlwkn-eisvogel19"],
+        points=[
+            ("Oberseite schillernd azur- bis kobaltblau, Unterseite rostorange, weiße Flecken an Kehle und Hals. Sein Ruf ist ein helles, durchdringendes „ziii“.", ["nabu-eisvogel"]),
+            ("Lebt an sauberen, kleinfischreichen Bächen, Flüssen und Teichen. Zum Fischen braucht er klares, ruhiges Wasser und überhängende Äste als Ansitz.", ["nlwkn-eisvogel"]),
+            ("Fängt vor allem kleine Süßwasserfische im Sturzflug, daneben Insekten und Kaulquappen.", ["nlwkn-eisvogel"]),
+            ("Gräbt seine bis zu 90 cm lange Brutröhre in mindestens 50 cm hohe Steilufer aus Sand oder Lehm, manchmal auch in Wurzelteller umgestürzter Bäume.", ["nlwkn-eisvogel"]),
+            ("6 bis 7 Eier, etwa 18 bis 21 Tage Brutzeit; die Jungen bleiben rund 23 bis 27 Tage in der Höhle.", ["nlwkn-eisvogel"]),
+            ("Bedroht durch Uferverbau, begradigte Gewässer und regelmäßiges Ausräumen der Ufer. In strengen Wintern mit zugefrorenen Gewässern sterben viele Eisvögel.", ["nlwkn-eisvogel"]),
+            ("Streng geschützt und im Anhang I der EU-Vogelschutzrichtlinie aufgeführt.", ["nlwkn-eisvogel19"]),
+        ],
+        este=("offen", "Ein eigener Nachweis für die Este steht in den hier genutzten Quellen nicht. Der NLWKN nennt die Lüneburger Heide, in der die Este entspringt, als einen Verbreitungsschwerpunkt in Niedersachsen.", ["nlwkn-eisvogel", "wp-este"]),
+    ),
+    "springkraut": dict(
+        name="Drüsiges Springkraut", latin="Impatiens glandulifera",
+        facts=[("Herkunft", "Himalaya"), ("Höhe", "bis über 2,5 m"),
+               ("Lebensdauer", "einjährig"), ("Samen", "1.600–4.300 je Pflanze")],
+        facts_src=["wp-springkraut"],
+        points=[
+            ("Kam um 1840 als Zierpflanze nach Deutschland und ist heute bundesweit verbreitet, vor allem an Ufern und in Auen.", ["lana-springkraut", "wp-springkraut"]),
+            ("Blüten purpurrot, rosa oder weiß, 3 bis 4 cm lang und stark süßlich duftend; sie werden vor allem von Honigbienen besucht.", ["wp-springkraut"]),
+            ("Die reifen Kapseln schleudern die Samen bis zu 7 m weit. Fließgewässer und Hochwasser tragen sie weiter flussabwärts.", ["lana-springkraut", "wp-springkraut"]),
+            ("Seit 2017 steht es auf der Liste invasiver Arten der EU (Unionsliste).", ["nlwkn-invasiv", "lana-springkraut"]),
+            ("Weil dichte Bestände im Herbst absterben und nur flach wurzeln, können Ufer stärker abgetragen werden.", ["lana-springkraut"]),
+            ("Ob es die heimische Pflanzenvielfalt verringert, ist umstritten: Manche Studien fanden einen Rückgang, andere nicht.", ["lana-springkraut"]),
+            ("Bekämpfung: ab Juni (Pflanzen etwa 1 m hoch) ausreißen oder unter dem untersten Knoten abschneiden, mehrmals bis September und über 3 bis 5 Jahre. Am besten am Oberlauf beginnen. Pflanzen mit Samenkapseln gehören nicht auf den Kompost.", ["lana-springkraut"]),
+        ],
+        este=None,
+    ),
+}
+
+
+def _profile_blocks(slug):
+    p = PROFILES[slug]
+    return [p["facts_src"]] + [r for _, r in p["points"]] + ([p["este"][2]] if p["este"] else [])
+
+
+def profile_section(slug):
+    p = PROFILES[slug]
+    num, _ = _src_numbers(_profile_blocks(slug))
+    R = lambda refs: _refs(refs, num)
+    facts = "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in p["facts"])
+    pts = "".join(f'<li>{e(t)} {R(r)}</li>' for t, r in p["points"])
+    st = ""
+    if p["este"]:
+        kind, text, refs = p["este"]
+        label, cls = ESTE_BADGE[kind]
+        st = f'<p class="este-st {cls}"><strong>{label}.</strong> {e(text)} {R(refs)}</p>'
+    return f'''<section class="blk" id="steckbrief" aria-labelledby="h-sb">
+    <h2 id="h-sb">Steckbrief</h2>
+    <article class="animal profile">
+      <h3>{e(p["name"])} <span class="latin">{e(p["latin"])}</span></h3>
+      <dl class="facts facts-sm">{facts}</dl>
+      <p class="facts-src">Steckbrief: {R(p["facts_src"])}</p>
+      <ul class="animal-pts">{pts}</ul>
+      {st}
+    </article>
+  </section>'''
+
+
+def profile_sources(slug):
+    _, order = _src_numbers(_profile_blocks(slug))
+    return f'''<h3 id="h-sb-q">Quellen zum Steckbrief</h3>
+    <p class="hint">Das Abrufdatum steht bei jeder Quelle. Alle Quellen der Website: <a href="quellen.html">Quellenverzeichnis</a>.</p>
+    <ol class="src-list">{"".join(_src_item(k) for k in order)}</ol>
+    <h3>Fotos</h3>'''
+
+
+def topic_extra(slug):
+    """Zusätzlicher Abschnitt mit Quellen auf einer Themenseite."""
+    if slug == "forelle":
+        return trout_section()
+    if slug == "totholz":
+        return wood_section()
+    return ""
+
+
+def topic_extra_sources(slug):
+    if slug == "forelle":
+        return trout_sources()
+    if slug == "totholz":
+        return wood_sources()
+    if slug in PROFILES:
+        return profile_sources(slug)
+    return ""
+
+
 def trout_sources():
     """Quellenliste des Forellen-Vergleichs; erscheint auf forelle.html zusammen mit dem Bildnachweis."""
     blocks = [TROUT_INTRO[1]] + [x for r in TROUT_ROWS for x in (r[2], r[4])] + [r for _, r in TROUT_POINTS] + [r for _, r in TROUT_ESTE]
@@ -2105,13 +2251,19 @@ def quellen_page():
     for rr in _wood_blocks():
         for r in rr:
             used.setdefault(r, set()).add("Totholz genauer erklärt")
+    for slug, pr in PROFILES.items():
+        for rr in _profile_blocks(slug):
+            for r in rr:
+                used.setdefault(r, set()).add(f'Steckbrief {pr["name"]}')
     kinds = ["Behörde", "Verband", "Zeitung", "Lexikon"]
     heads = dict(Behörde="Behörden und Ministerien", Verband="Natur- und Anglerverbände",
                  Zeitung="Presse", Lexikon="Nachschlagewerke")
     body = (f'<p class="lead">Woher stammen die Informationen? Hier stehen alle Quellen der Seite '
             f'<a href="tiere.html">Tiere an der Este</a> und des Vergleichs '
             f'<a href="forelle.html#meerforelle">Bachforelle oder Meerforelle?</a> und '
-            f'<a href="totholz.html#mehr-wissen">Totholz genauer erklärt</a>. Jede Angabe wurde mit mindestens einer dieser Quellen abgeglichen '
+            f'<a href="totholz.html#mehr-wissen">Totholz genauer erklärt</a> sowie der Steckbriefe zu '
+            f'<a href="fischotter.html#steckbrief">Fischotter</a>, <a href="eisvogel.html#steckbrief">Eisvogel</a> und '
+            f'<a href="springkraut.html#steckbrief">Drüsigem Springkraut</a>. Jede Angabe wurde mit mindestens einer dieser Quellen abgeglichen '
             f'(Stand: {ABGERUFEN}). Behörden und Fachverbände haben Vorrang vor Lexika.</p>')
     for kd in kinds:
         ks = [k for k in SOURCES if SOURCES[k]["kind"] == kd and k in used]
