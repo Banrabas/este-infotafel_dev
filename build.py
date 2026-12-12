@@ -281,8 +281,8 @@ TOPICS = [
             "ist das Gewässer sauber, fischreich und gut vernetzt.",
         species=[("Fischotter", "saeuger"), ("Bachforelle", "fisch"), ("Groppe", "fisch"),
                  ("Edelkrebs", "krebs"), ("Grasfrosch", "sonstige")],
-        fact="Das Fell des Otters ist extrem dicht: Auf einem Quadratzentimeter wachsen zehntausende "
-             "Haare. Eingeschlossene Luft hält ihn auch im kalten Wasser warm.",
+        fact="Wasser leitet Wärme etwa 23-mal besser als Luft. Damit der Otter trotzdem nicht auskühlt, "
+             "hat er ein besonders dichtes Fell – eine Fettschicht wie der Seehund hat er nicht.",
     ),
     dict(
         slug="eisvogel", pic="eisvogel",
@@ -357,11 +357,10 @@ TOPICS = [
              "Berührung auf und schleudern sie mehrere Meter weit. Das Wasser trägt sie dann "
              "flussabwärts zu neuen Standorten."),
             ("Hummeln und Bienen",
-             "Von Juli bis in den Herbst bietet das Springkraut sehr viel Nektar. Hummeln und "
-             "Honigbienen fliegen es deshalb gern an – oft sieht man sie mit weiß bepudertem "
-             "Rücken aus den Blüten krabbeln. Das hat eine Kehrseite: Heimische Pflanzen werden "
-             "seltener bestäubt, und wo das Springkraut alles überwuchert, fehlen später im Jahr "
-             "andere Blüten. Für viele spezialisierte Wildbienen ist es keine Hilfe."),
+             "Die Blüten bilden reichlich süßen Nektar. Besucht werden sie vor allem von Honigbienen, "
+             "seltener von Hummeln. Deshalb wurde das Springkraut früher auch gezielt als Bienenweide "
+             "ausgesät – das hat seine Ausbreitung gefördert. Heute steht es auf der EU-Liste invasiver "
+             "Arten; auch für Imker gelten deshalb Beschränkungen."),
             ("Was dagegen hilft",
              "Wirksam ist das Ausreißen oder Abschneiden vor der Samenreife: ab Juni, wenn die Pflanzen "
              "etwa einen Meter hoch sind, in mehreren Durchgängen bis September – und das drei bis fünf "
@@ -2061,6 +2060,7 @@ PROFILES = {
             ("Kam um 1840 als Zierpflanze nach Deutschland und ist heute bundesweit verbreitet, vor allem an Ufern und in Auen.", ["lana-springkraut", "wp-springkraut"]),
             ("Blüten purpurrot, rosa oder weiß, 3 bis 4 cm lang und stark süßlich duftend; sie werden vor allem von Honigbienen besucht.", ["wp-springkraut"]),
             ("Die reifen Kapseln schleudern die Samen bis zu 7 m weit. Fließgewässer und Hochwasser tragen sie weiter flussabwärts.", ["lana-springkraut", "wp-springkraut"]),
+            ("Früher wurde es auch gezielt als Bienenweide ausgesät, was seine Ausbreitung gefördert hat.", ["lana-springkraut"]),
             ("Seit 2017 steht es auf der Liste invasiver Arten der EU (Unionsliste).", ["nlwkn-invasiv", "lana-springkraut"]),
             ("Weil dichte Bestände im Herbst absterben und nur flach wurzeln, können Ufer stärker abgetragen werden.", ["lana-springkraut"]),
             ("Ob es die heimische Pflanzenvielfalt verringert, ist umstritten: Manche Studien fanden einen Rückgang, andere nicht.", ["lana-springkraut"]),
