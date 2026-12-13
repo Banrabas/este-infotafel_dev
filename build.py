@@ -24,9 +24,9 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 SITE = "Infopfad Este"
 PARTNER = "Fliegenfischer und Naturschutzgemeinschaft Nordheide e.V."
 PARTNER_SHORT = "FUN e.V."
-CREDIT_SHORT = ("Ein Projekt des Seminarfachs SF3 des Gymnasiums Tostedt (Herr Tibke) "
+CREDIT_SHORT = ("Ein Projekt des Seminarfachs SF3 (Abiturjahrgang 2027) des Gymnasiums Tostedt (Herr Tibke) "
                 "in Zusammenarbeit mit FUN e.V.")
-CREDIT_LONG = ("Diese Website wurde vom Seminarfach SF3 des Gymnasiums Tostedt unter der Leitung "
+CREDIT_LONG = ("Diese Website wurde vom Seminarfach SF3 des Abiturjahrgangs 2027 am Gymnasium Tostedt unter der Leitung "
                "von Herrn Tibke in Zusammenarbeit mit der Fliegenfischer und "
                "Naturschutzgemeinschaft Nordheide e.V. (FUN e.V.) erstellt.")
 
@@ -1439,7 +1439,7 @@ def home_page():
   <section class="partners" aria-label="Projektpartner">
     <p class="partners-k">Ein gemeinsames Projekt von</p>
     <div class="partners-row">
-      <p><strong>Gymnasium Tostedt</strong><span>Seminarfach SF3 · Herr Tibke</span></p>
+      <p><strong>Gymnasium Tostedt</strong><span>Seminarfach SF3 · Abiturjahrgang&nbsp;2027 · Herr Tibke</span></p>
       <p class="partners-amp" aria-hidden="true">&amp;</p>
       <p><strong>FUN e.V.</strong><span>Fliegenfischer und Naturschutz&shy;gemeinschaft Nordheide e.V.</span></p>
     </div>

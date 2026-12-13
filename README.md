@@ -89,7 +89,7 @@ Die Seite folgt der Systemeinstellung des Geräts (`prefers-color-scheme`). Der 
 
 ## Projekt
 
-Diese Website wurde vom Seminarfach SF3 des Gymnasiums Tostedt unter der Leitung von Herrn Tibke erstellt. Die Texte dazu stehen in `build.py` (`CREDIT_SHORT`, `CREDIT_LONG`).
+Diese Website wurde vom Seminarfach SF3 des Abiturjahrgangs 2027 am Gymnasium Tostedt unter der Leitung von Herrn Tibke erstellt. Die Texte dazu stehen in `build.py` (`CREDIT_SHORT`, `CREDIT_LONG`).
 
 ## Veröffentlichen auf GitHub Pages
 
