@@ -1794,7 +1794,7 @@ ANIMALS = [
                  ("Frisst vor allem Insekten und Bachflohkrebse.", ["nabu-aesche"]),
                  ("Stark gefährdet, vor allem weil Sand und Schlamm die Kiesbänke verstopfen, auf denen sie laicht.", ["nlwkn-aesche"]),
              ],
-             este=("offen", "Das FFH-Gebiet der Este zählt laut NLWKN zu den für die Äsche bedeutenden Gebieten. Ob und wo Äschen heute im Abschnitt des Pfads leben, klären wir noch mit FuN e. V.", ["nlwkn-aesche"])),
+             este=None),
         dict(id="groppe", name="Groppe (Mühlkoppe)", latin="Cottus gobio",
              facts=[("Größe", "bis 15 cm"), ("Lebt", "am Grund"), ("Rote Liste Nds.", "gefährdet")],
              facts_src=["nabu-groppe", "nlwkn-groppe"],
