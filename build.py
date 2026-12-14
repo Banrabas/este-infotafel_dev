@@ -1783,7 +1783,7 @@ ANIMALS = [
                  ("Die erwachsenen Tiere fressen nichts mehr. Sie laichen und sterben danach.", ["nlwkn-neun", "wp-bachneunauge"]),
                  ("Es lebt vor allem in sauerstoffreichen, sommerkühlen Bächen mit guter Wasserqualität. Ein Vorkommen spricht deshalb für einen wertvollen Lebensraum.", ["nlwkn-neun"]),
              ],
-             este=("ja", "Das FFH-Schutzgebiet „Este, Bötersheimer Heide …“ ist unter anderem für das Bachneunauge ausgewiesen.", ["nlwkn-ffh036", "nlwkn-neun", "wp-este"])),
+             este=None),
         dict(id="aesche", name="Äsche", latin="Thymallus thymallus",
              facts=[("Größe", "meist bis 50 cm"), ("Laichzeit", "März bis Mai"), ("Rote Liste Nds.", "stark gefährdet")],
              facts_src=["nlwkn-aesche", "nabu-aesche"],
