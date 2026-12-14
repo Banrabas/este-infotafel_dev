@@ -943,9 +943,19 @@ def credit_line(key):
     return f'Foto: {e(p["author"])} · {e(p["license"])}'
 
 
-def credits_html(sources=""):
-    """Bildnachweis für alle Fotos der aktuellen Seite (Titel, Quelle, Urheber, Lizenz, Link)."""
-    if not _USED and not sources:
+def credits_html(sources="", full=False):
+    """Ende einer Seite: Textquellen (falls vorhanden). Die ausführliche Fotoliste (Titel, Quelle, Urheber,
+    Lizenz, Link) erscheint nur auf bildnachweise.html (full=True)."""
+    if not full:
+        _USED.clear()
+        if not sources:
+            return ""
+        return f'''<section class="blk sources" aria-labelledby="h-cr">
+    <h2 id="h-cr">Quellen</h2>
+    {sources}
+    <p class="hint">Urheber und Lizenzen der Fotos: <a href="bildnachweise.html">Bildnachweise</a>.</p>
+  </section>'''
+    if not _USED:
         return ""
     items = "".join(
         f'''<li><p class="cr-t">{e(PHOTOS[k]["object"])}</p><dl>
@@ -957,9 +967,8 @@ def credits_html(sources=""):
         for k in _USED)
     _USED.clear()
     return f'''<section class="blk credits" aria-labelledby="h-cr">
-    <h2 id="h-cr">{"Quellen und Bildnachweis" if sources else "Bildnachweis"}</h2>
-    {sources}
-    <p class="hint">Alle Fotos auf dieser Seite sind frei lizenziert. Vielen Dank an die Fotografinnen und Fotografen.</p>
+    <h2 id="h-cr">Bildnachweis</h2>
+    <p class="hint">Alle Fotos dieser Website sind frei lizenziert. Vielen Dank an die Fotografinnen und Fotografen.</p>
     <ol class="cr-list">{items}</ol>
   </section>'''
 
@@ -1623,7 +1632,7 @@ def credits_page():
             where.setdefault(k, []).append(f'<a href="{o["slug"]}.html">{e(o["title"])}</a>')
     for k in where:
         use(k)
-    lst = credits_html().replace('<h2 id="h-cr">Bildnachweis</h2>', '<h2 id="h-cr">Alle Fotos</h2>')
+    lst = credits_html(full=True).replace('<h2 id="h-cr">Bildnachweis</h2>', '<h2 id="h-cr">Alle Fotos</h2>')
     for k, pages in where.items():
         lst = lst.replace(f'<p class="cr-t">{e(PHOTOS[k]["object"])}</p>',
                           f'<p class="cr-t">{e(PHOTOS[k]["object"])}</p><p class="cr-where">Verwendet auf: {", ".join(pages)}</p>', 1)
@@ -2013,8 +2022,7 @@ def wood_sources():
     _, order = _src_numbers(_wood_blocks())
     return f'''<h3 id="h-wood-q">Quellen zu „Totholz genauer erklärt“</h3>
     <p class="hint">Das Abrufdatum steht bei jeder Quelle. Alle Quellen der Website: <a href="quellen.html">Quellenverzeichnis</a>.</p>
-    <ol class="src-list">{"".join(_src_item(k) for k in order)}</ol>
-    <h3>Fotos</h3>'''
+    <ol class="src-list">{"".join(_src_item(k) for k in order)}</ol>'''
 
 
 # Kurze Steckbriefe auf den Themenseiten (jede Angabe mit Quellen)
@@ -2103,8 +2111,7 @@ def profile_sources(slug):
     _, order = _src_numbers(_profile_blocks(slug))
     return f'''<h3 id="h-sb-q">Quellen zum Steckbrief</h3>
     <p class="hint">Das Abrufdatum steht bei jeder Quelle. Alle Quellen der Website: <a href="quellen.html">Quellenverzeichnis</a>.</p>
-    <ol class="src-list">{"".join(_src_item(k) for k in order)}</ol>
-    <h3>Fotos</h3>'''
+    <ol class="src-list">{"".join(_src_item(k) for k in order)}</ol>'''
 
 
 def topic_extra(slug):
@@ -2132,8 +2139,7 @@ def trout_sources():
     _, order = _src_numbers(blocks)
     return f'''<h3 id="h-trout-q">Quellen zum Vergleich Bachforelle / Meerforelle</h3>
     <p class="hint">Aufgerufen am 12.12.2026. Alle Quellen der Website: <a href="quellen.html">Quellenverzeichnis</a>.</p>
-    <ol class="src-list">{"".join(_src_item(k) for k in order)}</ol>
-    <h3>Fotos</h3>'''
+    <ol class="src-list">{"".join(_src_item(k) for k in order)}</ol>'''
 
 
 def tiere_page():
