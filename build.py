@@ -943,18 +943,11 @@ def credit_line(key):
     return f'Foto: {e(p["author"])} · {e(p["license"])}'
 
 
-def credits_html(sources="", full=False):
-    """Ende einer Seite: Textquellen (falls vorhanden). Die ausführliche Fotoliste (Titel, Quelle, Urheber,
-    Lizenz, Link) erscheint nur auf bildnachweise.html (full=True)."""
+def credits_html(full=False):
+    """Die ausführliche Fotoliste (Titel, Quelle, Urheber, Lizenz, Link) erscheint nur auf bildnachweise.html."""
     if not full:
         _USED.clear()
-        if not sources:
-            return ""
-        return f'''<section class="blk sources" aria-labelledby="h-cr">
-    <h2 id="h-cr">Quellen</h2>
-    {sources}
-    <p class="hint">Urheber und Lizenzen der Fotos: <a href="bildnachweise.html">Bildnachweise</a>.</p>
-  </section>'''
+        return ""
     if not _USED:
         return ""
     items = "".join(
@@ -1319,7 +1312,7 @@ def topic_page(t):
     {tcards(others)}
   </section>
 
-  {credits_html(topic_extra_sources(t["slug"]))}
+  {credits_html()}
 
   {stnav_html()}
 </div>
@@ -1865,20 +1858,32 @@ RENAT_FACTS = [
 ]
 
 
-def _src_numbers(blocks):
-    """Nummeriert die Quellen in der Reihenfolge, in der sie auf der Seite zuerst vorkommen."""
-    order = []
-    for refs in blocks:
-        for r in refs:
-            if r not in order:
-                order.append(r)
-    return {k: i + 1 for i, k in enumerate(order)}, order
-
-
 def _refs(refs, num, page=""):
     refs = sorted(refs, key=lambda r: num[r])
     links = ",".join(f'<a href="{page}#q-{r}" aria-label="Quelle {num[r]}">{num[r]}</a>' for r in refs)
     return f'<sup class="ref">[{links}]</sup>'
+
+
+SRC_KINDS = ["Behörde", "Verband", "Zeitung", "Lexikon"]
+_GNUM = {}
+
+
+def _gnum():
+    """Globale Quellennummern in der Reihenfolge des Quellenverzeichnisses (quellen.html)."""
+    if not _GNUM:
+        used = _used_sources()
+        n = 0
+        for kd in SRC_KINDS:
+            for k in SOURCES:
+                if SOURCES[k]["kind"] == kd and k in used:
+                    n += 1
+                    _GNUM[k] = n
+    return _GNUM
+
+
+def R(refs):
+    """Quellenverweis: Zahl verlinkt auf den Eintrag im Quellenverzeichnis."""
+    return _refs(refs, _gnum(), "quellen.html")
 
 
 def _src_item(k, extra=""):
@@ -1922,9 +1927,6 @@ TROUT_ESTE = [
 
 def trout_section():
     """Vergleich Bachforelle / Meerforelle für die Seite forelle.html, mit eigener Quellenliste."""
-    blocks = [TROUT_INTRO[1]] + [x for r in TROUT_ROWS for x in (r[2], r[4])] + [r for _, r in TROUT_POINTS] + [r for _, r in TROUT_ESTE]
-    num, order = _src_numbers(blocks)
-    R = lambda refs: _refs(refs, num)
     rows = "".join(f'<tr><th scope="row">{e(k)}</th><td>{e(b)} {R(br)}</td><td>{e(m)} {R(mr)}</td></tr>'
                    for k, b, br, m, mr in TROUT_ROWS)
     pts = "".join(f'<li>{e(t)} {R(r)}</li>' for t, r in TROUT_POINTS)
@@ -2000,8 +2002,6 @@ def _wood_blocks():
 
 
 def wood_section():
-    num, _ = _src_numbers(_wood_blocks())
-    R = lambda refs: _refs(refs, num)
     groups = "".join(f'<h3>{e(h)}</h3><ul class="animal-pts">' + "".join(f'<li>{e(t)} {R(r)}</li>' for t, r in pts) + "</ul>"
                      for h, pts in WOOD_GROUPS)
     este = "".join(f'<p>{e(t)} {R(r)}</p>' for t, r in WOOD_ESTE)
@@ -2017,12 +2017,6 @@ def wood_section():
   </section>
 '''
 
-
-def wood_sources():
-    _, order = _src_numbers(_wood_blocks())
-    return f'''<h3 id="h-wood-q">Quellen zu „Totholz genauer erklärt“</h3>
-    <p class="hint">Das Abrufdatum steht bei jeder Quelle. Alle Quellen der Website: <a href="quellen.html">Quellenverzeichnis</a>.</p>
-    <ol class="src-list">{"".join(_src_item(k) for k in order)}</ol>'''
 
 
 # Kurze Steckbriefe auf den Themenseiten (jede Angabe mit Quellen)
@@ -2086,8 +2080,6 @@ def _profile_blocks(slug):
 
 def profile_section(slug):
     p = PROFILES[slug]
-    num, _ = _src_numbers(_profile_blocks(slug))
-    R = lambda refs: _refs(refs, num)
     facts = "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in p["facts"])
     pts = "".join(f'<li>{e(t)} {R(r)}</li>' for t, r in p["points"])
     st = ""
@@ -2107,12 +2099,6 @@ def profile_section(slug):
   </section>'''
 
 
-def profile_sources(slug):
-    _, order = _src_numbers(_profile_blocks(slug))
-    return f'''<h3 id="h-sb-q">Quellen zum Steckbrief</h3>
-    <p class="hint">Das Abrufdatum steht bei jeder Quelle. Alle Quellen der Website: <a href="quellen.html">Quellenverzeichnis</a>.</p>
-    <ol class="src-list">{"".join(_src_item(k) for k in order)}</ol>'''
-
 
 def topic_extra(slug):
     """Zusätzlicher Abschnitt mit Quellen auf einer Themenseite."""
@@ -2123,37 +2109,10 @@ def topic_extra(slug):
     return ""
 
 
-def topic_extra_sources(slug):
-    if slug == "forelle":
-        return trout_sources()
-    if slug == "totholz":
-        return wood_sources()
-    if slug in PROFILES:
-        return profile_sources(slug)
-    return ""
-
-
-def trout_sources():
-    """Quellenliste des Forellen-Vergleichs; erscheint auf forelle.html zusammen mit dem Bildnachweis."""
-    blocks = [TROUT_INTRO[1]] + [x for r in TROUT_ROWS for x in (r[2], r[4])] + [r for _, r in TROUT_POINTS] + [r for _, r in TROUT_ESTE]
-    _, order = _src_numbers(blocks)
-    return f'''<h3 id="h-trout-q">Quellen zum Vergleich Bachforelle / Meerforelle</h3>
-    <p class="hint">Aufgerufen am 12.12.2026. Alle Quellen der Website: <a href="quellen.html">Quellenverzeichnis</a>.</p>
-    <ol class="src-list">{"".join(_src_item(k) for k in order)}</ol>'''
 
 
 def tiere_page():
     _USED.clear()
-    blocks = [r for _, r in ESTE_FACTS]
-    for g in ANIMALS:
-        for a in g["items"]:
-            blocks.append(a["facts_src"])
-            blocks += [r for _, r in a["points"]]
-            if a["este"]:
-                blocks.append(a["este"][2])
-    blocks += [INSECT_NOTE[1]] + [r for _, r in RENAT_FACTS]
-    num, order = _src_numbers(blocks)
-    R = lambda refs: _refs(refs, num)
 
     toc = "".join(f'<li><a href="#{a["id"]}">{e(a["name"])}</a></li>' for g in ANIMALS for a in g["items"])
     groups = ""
@@ -2194,7 +2153,6 @@ def tiere_page():
 
     este = "".join(f'<p>{e(t)} {R(r)}</p>' for t, r in ESTE_FACTS)
     renat = "".join(f'<li>{e(t)} {R(r)}</li>' for t, r in RENAT_FACTS)
-    srcs = "".join(_src_item(k) for k in order)
     more = [t for t in TOPICS if t["slug"] in ("forelle", "eisvogel", "fischotter")]
     page = dict(slug="tiere", title="Tiere an der Este", short="Wer im und am Fluss lebt – vom Bachneunauge bis zum Graureiher.")
     return head(f"Tiere an der Este – {SITE}",
@@ -2202,7 +2160,7 @@ def tiere_page():
 {hero_html(page, "Lebensraum Este")}
 
 <div class="wrap">
-  <p class="lead">Fische, Neunaugen, Vögel und Insekten: Die Este ist Lebensraum für viele Tiere. Jede Angabe auf dieser Seite ist mit einer Quelle belegt – die kleinen Zahlen führen zum Quellenverzeichnis unten.</p>
+  <p class="lead">Fische, Neunaugen, Vögel und Insekten: Die Este ist Lebensraum für viele Tiere. Jede Angabe auf dieser Seite ist mit einer Quelle belegt – die kleinen Zahlen führen zum <a href="quellen.html">Quellenverzeichnis</a>.</p>
 
   <nav class="blk toc" aria-label="Tiere auf dieser Seite"><ul>{toc}</ul></nav>
 
@@ -2223,12 +2181,6 @@ def tiere_page():
     {tcards(more)}
   </section>
 
-  <section class="blk sources" aria-labelledby="h-q">
-    <h2 id="h-q">Quellen dieser Seite</h2>
-    <p class="hint">Alle Quellen wurden am {ABGERUFEN} aufgerufen und die Angaben damit abgeglichen. Alle Quellen der Website: <a href="quellen.html">Quellenverzeichnis</a>.</p>
-    <ol class="src-list">{srcs}</ol>
-  </section>
-
   {credits_html()}
 
   {stnav_html()}
@@ -2237,7 +2189,7 @@ def tiere_page():
 ''' + FOOT
 
 
-def quellen_page():
+def _used_sources():
     used = {}
     for g in ANIMALS:
         for a in g["items"]:
@@ -2261,7 +2213,12 @@ def quellen_page():
         for rr in _profile_blocks(slug):
             for r in rr:
                 used.setdefault(r, set()).add(f'Steckbrief {pr["name"]}')
-    kinds = ["Behörde", "Verband", "Zeitung", "Lexikon"]
+    return used
+
+
+def quellen_page():
+    used = _used_sources()
+    num = _gnum()
     heads = dict(Behörde="Behörden und Ministerien", Verband="Natur- und Anglerverbände",
                  Zeitung="Presse", Lexikon="Nachschlagewerke")
     body = (f'<p class="lead">Woher stammen die Informationen? Hier stehen alle Quellen der Seite '
@@ -2269,14 +2226,14 @@ def quellen_page():
             f'<a href="forelle.html#meerforelle">Bachforelle oder Meerforelle?</a> und '
             f'<a href="totholz.html#mehr-wissen">Totholz genauer erklärt</a> sowie der Steckbriefe zu '
             f'<a href="fischotter.html#steckbrief">Fischotter</a>, <a href="eisvogel.html#steckbrief">Eisvogel</a> und '
-            f'<a href="springkraut.html#steckbrief">Drüsigem Springkraut</a>. Jede Angabe wurde mit mindestens einer dieser Quellen abgeglichen '
-            f'(Stand: {ABGERUFEN}). Behörden und Fachverbände haben Vorrang vor Lexika.</p>')
-    for kd in kinds:
+            f'<a href="springkraut.html#steckbrief">Drüsigem Springkraut</a>. Jede Angabe wurde mit mindestens einer dieser Quellen abgeglichen; '
+            f'die kleinen Zahlen auf diesen Seiten führen direkt zum passenden Eintrag, das Abrufdatum steht bei jeder Quelle. Behörden und Fachverbände haben Vorrang vor Lexika.</p>')
+    for kd in SRC_KINDS:
         ks = [k for k in SOURCES if SOURCES[k]["kind"] == kd and k in used]
         if not ks:
             continue
         items = "".join(_src_item(k, f'<span class="src-meta">Belegt: {e(", ".join(sorted(used[k])))}</span>') for k in ks)
-        body += f'<section class="blk sources"><h2>{heads[kd]}</h2><ul class="src-list src-plain">{items}</ul></section>'
+        body += f'<section class="blk sources"><h2>{heads[kd]}</h2><ol class="src-list" start="{num[ks[0]]}">{items}</ol></section>'
     body += ('<section class="blk"><h2>Fotos</h2><p>Urheber und Lizenzen aller Fotos stehen unter '
              '<a href="bildnachweise.html">Bildnachweise</a>.</p></section>')
     return simple_page("quellen", "Quellenverzeichnis", body)
