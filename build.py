@@ -183,7 +183,7 @@ MEASURES = [
     ("Kakenstorf West", 2020, 320, 155, 30, 1),
 ]
 TOTALS = dict(lesesteine=5290, kies=1190, feldsteine=346)   # insgesamt bisher, ganze Strecke
-STRETCH = "Von Cordshagen bis Perlbach – 16 km Este"
+STRETCH = "16 km Este"
 
 # ---------------------------------------------------------------------------
 # THEMEN = allgemeine Informationen; von Stationen und Startseite verlinkt.
@@ -1473,7 +1473,7 @@ def home_page():
 
   <section class="blk tally" aria-labelledby="h-tally">
     <h2 id="h-tally">Was FUN e.V. für die Este tut</h2>
-    <p>Auf 16 Kilometern Este, von Cordshagen bis Perlbach, bringen die Ehrenamtlichen seit Jahren
+    <p>Auf 16 Kilometern Este bringen die Ehrenamtlichen seit Jahren
     Steine und Kies in den Fluss, damit Forellen wieder Laichplätze finden. Bisher eingebracht:</p>
     <dl class="tally-row">
       <div><dt>Lesesteine</dt><dd>{fmt_t(TOTALS["lesesteine"])}</dd></div>
